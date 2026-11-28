@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "phases": [
+    {
+      "phase": 1,
+      "title": {
+        "ar": "الْمُقَدِّمَاتُ وَالْإِعْرَابُ",
+        "en": "Foundations & Inflection"
+      }
+    },
+    {
+      "phase": 2,
+      "title": {
+        "ar": "الْأَفْعَالُ وَالْمَرْفُوعَاتُ",
+        "en": "Verbs & The Nominatives"
+      }
+    },
+    {
+      "phase": 3,
+      "title": {
+        "ar": "التَّوَابِعُ وَالْمَنْصُوبَاتُ ١",
+        "en": "The Follower Cases & Accusatives I"
+      }
+    },
+    {
+      "phase": 4,
+      "title": {
+        "ar": "الْمَنْصُوبَاتُ ٢ وَالْمَخْفُوضَاتُ",
+        "en": "Accusatives II & Genitives"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "m01",
+      "number": 1,
+      "phase": 1,
+      "available": true,
+      "path": "data/modules/m01.json",
+      "title": {
+        "ar": "بَابُ الْكَلَامِ وَأَقْسَامِهِ",
+        "en": "Speech & Word Classification"
+      }
+    },
+    {
+      "id": "m02",
+      "number": 2,
+      "phase": 1,
+      "available": true,
+      "path": "data/modules/m02.json",
+      "title": {
+        "ar": "بَابُ الْإِعْرَابِ",
+        "en": "Inflection & Its Four Categories"
+      }
+    },
+    {
+      "id": "m03",
+      "number": 3,
+      "phase": 1,
+      "available": true,
+      "path": "data/modules/m03.json",
+      "title": {
+        "ar": "بَابُ مَعْرِفَةِ عَلَامَاتِ الْإِعْرَابِ",
+        "en": "Signs of Inflection"
+      }
+    },
+    {
+      "id": "m04",
+      "number": 4,
+      "phase": 2,
+      "available": true,
+      "path": "data/modules/m04.json",
+      "title": {
+        "ar": "بَابُ الْأَفْعَالِ",
+        "en": "Verbs & Their Governing Rules"
+      }
+    },
+    {
+      "id": "m05",
+      "number": 5,
+      "phase": 2,
+      "available": true,
+      "path": "data/modules/m05.json",
+      "title": {
+        "ar": "بَابُ الْفَاعِلِ وَنَائِبِ الْفَاعِلِ",
+        "en": "The Doer & Deputy Doer"
+      }
+    },
+    {
+      "id": "m06",
+      "number": 6,
+      "phase": 2,
+      "available": true,
+      "path": "data/modules/m06.json",
+      "title": {
+        "ar": "بَابُ الْمُبْتَدَإِ وَالْخَبَرِ وَنَوَاسِخِهِمَا",
+        "en": "Subject, Predicate & Governing Cancelers"
+      }
+    },
+    {
+      "id": "m07",
+      "number": 7,
+      "phase": 3,
+      "available": true,
+      "path": "data/modules/m07.json",
+      "title": {
+        "ar": "بَابُ الْمَنْصُوبَاتِ ١: الْمَفَاعِيلُ وَالظَّرْفُ",
+        "en": "Accusatives I: Objects, Verbal Noun & Adverbs"
+      }
+    },
+    {
+      "id": "m08",
+      "number": 8,
+      "phase": 3,
+      "available": true,
+      "path": "data/modules/m08.json",
+      "title": {
+        "ar": "بَابُ الْحَالِ وَالتَّمْيِيزِ",
+        "en": "Accusatives II: Circumstantial Qualifier & Specification"
+      }
+    },
+    {
+      "id": "m09",
+      "number": 9,
+      "phase": 3,
+      "available": true,
+      "path": "data/modules/m09.json",
+      "title": {
+        "ar": "بَابُ الِاسْتِثْنَاءِ وَلَا وَالْمُنَادَى",
+        "en": "Accusatives III: Exception, Categorical Negation & Vocative"
+      }
+    },
+    {
+      "id": "m10",
+      "number": 10,
+      "phase": 4,
+      "available": true,
+      "path": "data/modules/m10.json",
+      "title": {
+        "ar": "بَابُ مَخْفُوضَاتِ الْأَسْمَاءِ",
+        "en": "The Genitive Nouns (Makhfudat)"
+      }
+    },
+    {
+      "id": "m11",
+      "number": 11,
+      "phase": 4,
+      "available": true,
+      "path": "data/modules/m11.json",
+      "title": {
+        "ar": "بَابُ التَّوَابِعِ: النَّعْتُ وَالْعَطْفُ وَالتَّوْكِيدُ وَالْبَدَلُ",
+        "en": "The Four Grammatical Followers (Tawabi')"
+      }
+    },
+    {
+      "id": "m12",
+      "number": 12,
+      "phase": 4,
+      "available": true,
+      "path": "data/modules/m12.json",
+      "title": {
+        "ar": "التَّطْبِيقُ الْإِعْرَابِيُّ: الْفَاتِحَةُ وَحَدِيثُ جِبْرِيلَ وَالتَّشْكِيلُ",
+        "en": "Capstone: Al-Fatihah, Hadith Jibril & Tashkil Practice"
+      }
+    }
+  ]
+}

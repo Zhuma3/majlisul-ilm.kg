@@ -1,0 +1,330 @@
+{
+ "courses_video.json": {
+  "source": "lessons_data.js",
+  "symbol": "COURSES_VIDEO_DATA",
+  "records": 10,
+  "sha256": "e38789b03b0f014e79f3f2d991ddd3186e6289a4ff7e01d0fa7227d98416d0fd",
+  "bytes": 175777,
+  "source_literal_mentions_functions": 0
+ },
+ "subtitles.json": {
+  "source": "subtitles_data.js",
+  "symbol": "SUBTITLES_BY_VIDEO_ID",
+  "records": 6,
+  "sha256": "646806af5fb7c507ab3f89347234fcf96d7c7869cba0145e8a82599c8b516ff4",
+  "bytes": 72939,
+  "source_literal_mentions_functions": 0
+ },
+ "books/lubab_pages.json": {
+  "source": "lubab_book_data.js",
+  "symbol": "LUBAB_BOOK_PAGES",
+  "records": 203,
+  "sha256": "7ff2357c53531fef8335351c771b0a07bea418a26d015eb476aba1f1804f399e",
+  "bytes": 438987,
+  "source_literal_mentions_functions": 0
+ },
+ "books/hidayah_pages.json": {
+  "source": "hidayah_book_data.js",
+  "symbol": "HIDAYAH_BOOK_PAGES",
+  "records": 240,
+  "sha256": "9260ba2da5ba30b6fb6caf8a5980ca1fc3c75d8bae1062b64afd210922adfca3",
+  "bytes": 557457,
+  "source_literal_mentions_functions": 0
+ },
+ "books/mantiq_pages.json": {
+  "source": "mantiq_book_data.js",
+  "symbol": "MANTIQ_BOOK_PAGES",
+  "records": 185,
+  "sha256": "33a5137880eadd9c12b29161b1cebe71139f5b3d9e486a001429320fc241b902",
+  "bytes": 980670,
+  "source_literal_mentions_functions": 0
+ },
+ "books/munazara_pages.json": {
+  "source": "munazara_book_data.js",
+  "symbol": "MUHYI_AL_DIN_BOOK_PAGES",
+  "records": 107,
+  "sha256": "9c1b312c6d70fe47a96b04e137a167b168d3f41bd6f349a1af18a3d89150cfec",
+  "bytes": 189340,
+  "source_literal_mentions_functions": 0
+ },
+ "books/alfiyyah_corpus.json": {
+  "source": "alfiyyah_book_data.js",
+  "symbol": "ALFIYYAH_CORPUS",
+  "records": 4,
+  "sha256": "0ee92040419ecff55f8b1892e99188769339936d6c22363f7e2b55f12396a732",
+  "bytes": 9133317,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/qawaid_matched.json": {
+  "source": "lubab_qawaid_data.js",
+  "symbol": "LUBAB_QAWAID_MATCHED",
+  "records": 6,
+  "sha256": "cf8c9910c9d7815a5ef0c13a4e92e9d8cb89f15b0e16718c0f88e936389730d2",
+  "bytes": 8047,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/qawaid_unmatched.json": {
+  "source": "lubab_qawaid_data.js",
+  "symbol": "LUBAB_QAWAID_UNMATCHED",
+  "records": 93,
+  "sha256": "f4ebc19b96d7f6517510ea347265b35bf995b9accf0216272d0e4cbdebb20cde",
+  "bytes": 44125,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/lessons_1_76.json": {
+  "source": "lubab_academic_core.js",
+  "symbol": "LUBAB_30_LESSONS",
+  "records": 31,
+  "sha256": "163ed7cab0fbf26bee102c9c526ecc4af0c1a3c272f343231d71942b8380818d",
+  "bytes": 157914,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/lessons_77_97.json": {
+  "source": "lubab_academic_core.js",
+  "symbol": "LUBAB_LESSONS_77_97",
+  "records": 21,
+  "sha256": "6c9a10fa91e3d81770f0c8a0b9563a845f9fcf021775ea8f24f735671bfd31d9",
+  "bytes": 270201,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/lessons_98_117.json": {
+  "source": "lubab_academic_core.js",
+  "symbol": "LUBAB_LESSONS_98_117",
+  "records": 20,
+  "sha256": "770f71351bd946f2845461c102a1ebd84fec549171ca51f57406d88465a5c8ca",
+  "bytes": 354132,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/hashiya_sources.json": {
+  "source": "lubab_academic_core.js",
+  "symbol": "HANAFI_HASHIYA_SOURCES",
+  "records": 3,
+  "sha256": "fa8c73fa3c03275d739457727a866a3e35fed369ad0b9f7d9062e7ec269e5b84",
+  "bytes": 1006,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/hashiya_topics.json": {
+  "source": "lubab_academic_core.js",
+  "symbol": "HANAFI_HASHIYA_TOPICS",
+  "records": 11,
+  "sha256": "3c4181137efd3b42c983309a86a1a44eb0762b04087b88193d159c3ca39bef40",
+  "bytes": 48099,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/lessons.json": {
+  "source": "munazara_academic_core.js",
+  "symbol": "MUNAZARA_10_LESSONS",
+  "records": 10,
+  "sha256": "0e009fb0237c13366360a91b3df870929ad47b5810e72ad8cd902f5fb3f8ad36",
+  "bytes": 160607,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/sources.json": {
+  "source": "munazara_academic_core.js",
+  "symbol": "MUNAZARA_SOURCES_REGISTRY",
+  "records": 20,
+  "sha256": "f6142f7e78ae5fe8ecbee81295e6ceb95b79203e1a0f6cee178c9772ab2318b0",
+  "bytes": 35665,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/debate_simulator.json": {
+  "source": "munazara_academic_core.js",
+  "symbol": "MUNAZARA_DEBATE_SIMULATOR",
+  "records": 3,
+  "sha256": "16c3d24967c2d3c0f01cab503a305381fe7fff6ffd52a83decf7f8ad548835b8",
+  "bytes": 13724,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/slides10.json": {
+  "source": "munazara_academic_core.js",
+  "symbol": "MUNAZARA_10_SLIDES",
+  "records": 10,
+  "sha256": "01ea05da65fd8d2030ac3de733b52ee1aa7c0c4ebdbfe1e5a41982f5837d3ab2",
+  "bytes": 11754,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/lesson_book_pages_map.json": {
+  "source": "munazara_academic_core.js",
+  "symbol": "LESSON_BOOK_PAGES_MAP",
+  "records": 10,
+  "sha256": "0619d34fa97a6f5498bbc68fa133101a54ab6d36541b7a489a6f3b83df83e090",
+  "bytes": 1401,
+  "source_literal_mentions_functions": 0
+ },
+ "munazara/course_slides.json": {
+  "source": "munazara_slides.js",
+  "symbol": "MUNAZARA_COURSE_SLIDES",
+  "records": 6,
+  "sha256": "ee250f186338e8fa6e38fe23ebec0171a08c2719dd3cb645c2e17ac5c1f27cc3",
+  "bytes": 55307,
+  "source_literal_mentions_functions": 0
+ },
+ "mantiq/tahdhib_diplomatic_pages.json": {
+  "source": "mantiq_book_reader.js",
+  "symbol": "TAHDHIB_DIPLOMATIC_PAGES",
+  "records": 20,
+  "sha256": "8a8ad7dcad378929cb28a7feca6003781b740b5df6ff8f06e4813ff5ed323044",
+  "bytes": 75205,
+  "source_literal_mentions_functions": 0
+ },
+ "mantiq/tahdhib_collation_rows.json": {
+  "source": "mantiq_book_reader.js",
+  "symbol": "TAHDHIB_COLLATION_ROWS",
+  "records": 32,
+  "sha256": "425989181a4add0ebe13b09c0a14c6e78ebc48be581b6c820102e1f7b35e2199",
+  "bytes": 59604,
+  "source_literal_mentions_functions": 0
+ },
+ "mantiq/tahdhib_muqaddimah_order.json": {
+  "source": "mantiq_book_reader.js",
+  "symbol": "TAHDHIB_MUQADDIMAH_PAGES_ORDER",
+  "records": 20,
+  "sha256": "42abfa4e97f6b8be66b84035fa8b6c55f77c49cd0d6d5f31d420359a94a69aac",
+  "bytes": 61,
+  "source_literal_mentions_functions": 0
+ },
+ "mantiq/tahdhib_glossary.json": {
+  "source": "mantiq_book_reader.js",
+  "symbol": "TAHDHIB_GLOSSARY",
+  "records": 16,
+  "sha256": "da5680526fd1faef309c3be7c1190130dbb36297a7bf4cc9cb0d499ab95d1cd6",
+  "bytes": 9587,
+  "source_literal_mentions_functions": 0
+ },
+ "mantiq/tahdhib_quiz.json": {
+  "source": "mantiq_book_reader.js",
+  "symbol": "TAHDHIB_QUIZ_QUESTIONS",
+  "records": 8,
+  "sha256": "070a25d2674527c09a21c27ccefb2a65b86b46086d10101b2bc524da3f3b0beb",
+  "bytes": 9798,
+  "source_literal_mentions_functions": 0
+ },
+ "app/builtin_courses.json": {
+  "source": "app.js",
+  "symbol": "BUILTIN_COURSES",
+  "records": 10,
+  "sha256": "b69c50e42839fe2249e8702239a9185ed02c219e3e0cb8b39d1ecef063350205",
+  "bytes": 326977,
+  "source_literal_mentions_functions": 0
+ },
+ "app/discipline_config.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "DISCIPLINE_CONFIG",
+  "records": 10,
+  "sha256": "857c775f471c209b3be1a498db52e6046e296df35908570fdd539cbe7414b608",
+  "bytes": 2230,
+  "source_literal_mentions_functions": 0
+ },
+ "majallah/books_index.json": {
+  "source": "ilm_academic_library_ui.js",
+  "symbol": "MAJALLAH_BOOKS_INDEX",
+  "records": 18,
+  "sha256": "4c70eec42447fc86579ca7a78781337274e4f0753ab7a8fb1a19edecea1c5942",
+  "bytes": 21014,
+  "source_literal_mentions_functions": 0
+ },
+ "majallah/adaleh_outline.json": {
+  "source": "ilm_academic_library_ui.js",
+  "symbol": "ADALEH_MAJALLAH_OUTLINE",
+  "records": 17,
+  "sha256": "78937ecec4b76d2f752e07a61876361b5b7de59c18c8f9b0fcfb365c77259f42",
+  "bytes": 18217,
+  "source_literal_mentions_functions": 0
+ },
+ "app/glossary.json": {
+  "source": "app.js",
+  "symbol": "GLOSSARY_DATA",
+  "records": 43,
+  "sha256": "cd741a5f89743036e0e275d438704b1e2f4f08844816fbe1d0bce2fe96f33bdd",
+  "bytes": 23295,
+  "source_literal_mentions_functions": 0
+ },
+ "app/course_quiz_banks.json": {
+  "source": "app.js",
+  "symbol": "COURSE_QUIZ_BANKS",
+  "records": 7,
+  "sha256": "3ec10b4ce8026cb5d4dd1baf78619ef25b26cbcc544b954c477af223e6d1e88e",
+  "bytes": 18547,
+  "source_literal_mentions_functions": 0
+ },
+ "app/routine_modes.json": {
+  "source": "app.js",
+  "symbol": "ROUTINE_MODES",
+  "records": 3,
+  "sha256": "1c9c2b738b650d04df2b4276bba5ad1572712e81dd77e5cefaac717a22ec88b7",
+  "bytes": 3032,
+  "source_literal_mentions_functions": 0
+ },
+ "labs/fiqh_majlis.json": {
+  "source": "interactive_academy_lab.js",
+  "symbol": "FIQH_MAJLIS_DATA",
+  "records": 6,
+  "sha256": "ac91c73ed27a068f792fceb95018588520186832bdaee5900aad5fc1698e6e2c",
+  "bytes": 52035,
+  "source_literal_mentions_functions": 0
+ },
+ "umrah/canva_slides.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "CANVA_UMRAH_SLIDES",
+  "records": 24,
+  "sha256": "88797b7fec444258bc1713b4e2c4d44d8fc15b4af6d76086b1e72489c5351edf",
+  "bytes": 52094,
+  "source_literal_mentions_functions": 0
+ },
+ "umrah/hajj_lessons_roadmap.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "HAJJ_LESSONS_ROADMAP",
+  "records": 16,
+  "sha256": "a3e5730eb17b66c9a36806a9351f97915b0388c4236eef72489e7d3f66f89d81",
+  "bytes": 4768,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/buyu_lessons_roadmap.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "BUYU_LESSONS_ROADMAP",
+  "records": 22,
+  "sha256": "48ffe0cb9e3ed016d2658cf122eee1c4a1db1e62a3ed08ca5f4abaaa77538530",
+  "bytes": 8671,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/buyu_chapter_sequence.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "BUYU_CHAPTER_SEQUENCE",
+  "records": 10,
+  "sha256": "9a4be583a30dd1fbd7dd5df457517f7ac58d8a47807bfb8dc0a956ae0075deec",
+  "bytes": 5273,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/buyu_examples.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "BUYU_EDUCATIONAL_EXAMPLES",
+  "records": 6,
+  "sha256": "cc50922a0bf021fb8ec7982392157c6e8ac7bdfbe7e49eec7ed5fff0235e047e",
+  "bytes": 5162,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/buyu_qawaid_links.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "BUYU_QAWAID_LINKS",
+  "records": 7,
+  "sha256": "4d8b947d7e628ebb5250bcf5a25eefe96810b8e597341049b8742a9139480f54",
+  "bytes": 4115,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/lesson76_selfcheck.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "LUBAB_LESSON_76_SELFCHECK",
+  "records": 3,
+  "sha256": "4d9b559c5745541cd70ed87a0c8a7a411454ed5a77773a7ed3fdf3409e5b0f43",
+  "bytes": 6170,
+  "source_literal_mentions_functions": 0
+ },
+ "lubab/lesson76_terms.json": {
+  "source": "unified_lesson_tabs.js",
+  "symbol": "LUBAB_LESSON_76_TERMS",
+  "records": 6,
+  "sha256": "9e5793e888833d9b713b104dd6126db18fc57629748527ba8facf3ba13daa937",
+  "bytes": 3674,
+  "source_literal_mentions_functions": 0
+ }
+}

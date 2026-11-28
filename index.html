@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com; object-src 'self' blob:; connect-src 'self'; base-uri 'self'">
+  <title>عِلْم — أكاديمية العلوم الشرعية والعقلية</title>
+  <meta name="theme-color" content="#164433">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="عِلْم">
+  <link rel="icon" type="image/svg+xml" href="public/media/icon.svg">
+  <link rel="apple-touch-icon" href="public/media/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#view">انتقل إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark">عِلْم</span>
+      <span class="brand-sub">أكاديمية العلوم الشرعية والعقلية</span>
+    </a>
+    <button id="navToggle" class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-controls="mainNav" aria-expanded="false"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+    <nav id="mainNav" class="nav" aria-label="التنقل الرئيسي">
+      <a data-nav="/" href="#/">الدروس</a>
+      <a data-nav="/library" href="#/library">المكتبة</a>
+      <a data-nav="/majallah" href="#/majallah">مجلة الأحكام</a>
+      <a data-nav="/glossary" href="#/glossary">المصطلحات</a>
+      <a data-nav="/labs" href="#/labs">المختبر</a>
+      <a data-nav="/umrah" href="#/umrah">الحج والعمرة</a>
+      <a data-nav="/backup" href="#/backup">النسخ الاحتياطي</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">◐</button>
+  </header>
+  <main id="view" tabindex="-1" aria-live="polite"></main>
+  <footer class="footer">عِلْم · الإصدار الجديد · البيانات الأصلية محفوظة دون تعديل</footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

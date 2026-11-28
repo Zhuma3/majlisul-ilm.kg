@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All subjects · Ajurumiyah Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-header: #08130f;
+      --bg-quickbar: #0a1712;
+      --bg-page: #0a1511;
+      --bg-card: #111e19;
+      --bg-card-hover: #152620;
+      --bg-surface: #13211c;
+      --bg-pill: #13221c;
+      --bg-pill-hover: #1a2f27;
+      --hero-start: #174c39;
+      --hero-mid: #1d5d46;
+      --hero-end: #19523e;
+      --accent-emerald: #2f8f69;
+      --accent-emerald-bright: #46be8f;
+      --accent-emerald-soft: rgba(47, 143, 105, 0.18);
+      --accent-gold: #d5b268;
+      --accent-gold-strong: #c79e4f;
+      --accent-gold-soft: rgba(213, 178, 104, 0.18);
+      --text-primary: #eef4f1;
+      --text-secondary: #a8bbb1;
+      --text-muted: #7f978c;
+      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-hover: rgba(213, 178, 104, 0.36);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.28);
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
+      --font-ar: "Noto Naskh Arabic", "Amiri", serif;
+      --container-max: 1380px;
+    }
+
+    html[dir="rtl"] {
+      --font-sans: "Noto Naskh Arabic", "Inter", sans-serif;
+      --font-serif: "Amiri", "Noto Naskh Arabic", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.032' stroke-width='0.9'%3E%3Cpath d='M48 4 L60 36 L92 48 L60 60 L48 92 L36 60 L4 48 L36 36 Z'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Cpath d='M0 0 L22 22 M96 0 L74 22 M0 96 L22 74 M96 96 L74 74'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    /* ================= Top Header ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(8, 19, 15, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #21664c, #133c2d);
+      border: 1px solid rgba(213, 178, 104, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #d6e2dc;
+      padding: 6px 2px;
+      transition: color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      color: var(--accent-emerald-bright);
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-emerald-bright);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      flex-shrink: 0;
+    }
+
+    .header-utils {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .util-gold-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(145deg, #dfbe78, #bd9449);
+      color: #161d17;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .util-gold-circle:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #10201a;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius-pill);
+      padding: 6px 26px 6px 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    html[dir="rtl"] .lang-select {
+      padding: 6px 30px 6px 26px;
+    }
+
+    .lang-select:hover, .lang-select:focus {
+      outline: none;
+      border-color: rgba(213, 178, 104, 0.45);
+      background: #162a22;
+    }
+
+    .lang-globe {
+      position: absolute;
+      inset-inline-start: 10px;
+      pointer-events: none;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+    }
+
+    .lang-caret {
+      position: absolute;
+      inset-inline-end: 9px;
+      pointer-events: none;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cfe0d7;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-subtle);
+      color: #ffffff;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-emerald-soft);
+      border-color: rgba(70, 190, 143, 0.4);
+      color: var(--accent-emerald-bright);
+    }
+
+    .login-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-emerald-bright);
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .login-link:hover {
+      background: rgba(70, 190, 143, 0.1);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 240, 196, 0.28);
+      background: linear-gradient(135deg, #dec07c, #c59b4e);
+      color: #141a14;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+
+    .cta-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ================= Quick Topics Bar ================= */
+    .quick-topics-bar {
+      background: var(--bg-quickbar);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      padding-bottom: 12px;
+    }
+
+    .quick-topics-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-topics-scroll {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+      scroll-behavior: smooth;
+    }
+
+    .quick-topics-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #12211b;
+      color: #e4ede8;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .topic-pill svg {
+      color: var(--accent-gold);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .topic-pill:hover {
+      background: #192d25;
+      border-color: rgba(213, 178, 104, 0.34);
+    }
+
+    .topic-pill.active {
+      background: rgba(47, 143, 105, 0.24);
+      border-color: rgba(70, 190, 143, 0.65);
+      color: #ffffff;
+    }
+
+    .topic-pill.active svg {
+      color: #f0d38c;
+      opacity: 1;
+    }
+
+    .quick-progress-track {
+      width: 100%;
+      max-width: 980px;
+      height: 4px;
+      border-radius: 999px;
+      background: #142821;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-progress-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 48%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2b8b66, #3cae81);
+      transition: transform 0.16s ease, width 0.2s ease;
+    }
+
+    /* ================= Hero Band ================= */
+    .hero-band {
+      position: relative;
+      background: linear-gradient(125deg, var(--hero-start) 0%, var(--hero-mid) 52%, var(--hero-end) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M60 6 L75 45 L114 60 L75 75 L60 114 L45 75 L6 60 L45 45 Z'/%3E%3Crect x='28' y='28' width='64' height='64' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Ccircle cx='0' cy='0' r='18'/%3E%3Ccircle cx='120' cy='0' r='18'/%3E%3Ccircle cx='0' cy='120' r='18'/%3E%3Ccircle cx='120' cy='120' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding-block: 36px 42px;
+    }
+
+    .breadcrumbs {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumbs a {
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumbs .crumb-sep {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .breadcrumbs .crumb-current {
+      color: #c2d6cc;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.55rem);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    /* ================= Catalog Controls ================= */
+    .catalog-section {
+      padding-block: 32px 68px;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      background: #13211c;
+      color: var(--text-primary);
+      font-size: 0.87rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    html[dir="rtl"] .search-input {
+      padding: 11px 42px 11px 38px;
+    }
+
+    .search-input::placeholder {
+      color: #748c81;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: rgba(70, 190, 143, 0.55);
+      background: #162721;
+      box-shadow: 0 0 0 3px rgba(47, 143, 105, 0.18);
+    }
+
+    .search-clear {
+      position: absolute;
+      inset-inline-end: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .level-pill {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-pill);
+      color: #d6e3dc;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .level-pill:hover {
+      background: var(--bg-pill-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .level-pill.active {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald-bright);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(47, 143, 105, 0.3);
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .clear-filters-btn {
+      background: none;
+      border: none;
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .clear-filters-btn:hover {
+      background: var(--accent-gold-soft);
+    }
+
+    /* ================= 5-Column Subjects Grid ================= */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .subjects-grid.compact-mode {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1240px) {
+      .subjects-grid,
+      .subjects-grid.compact-mode {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .subjects-grid,
+      .subjects-grid.compact-mode {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .main-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .subjects-grid,
+      .subjects-grid.compact-mode {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .container {
+        padding-inline: 16px;
+      }
+      .util-gold-circle,
+      .login-link {
+        display: none;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .subjects-grid,
+      .subjects-grid.compact-mode {
+        grid-template-columns: 1fr;
+      }
+      .cta-btn {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* ================= Subject Card ================= */
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .card-banner {
+      position: relative;
+      height: 138px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Banner color themes */
+    .theme-emerald {
+      background: radial-gradient(circle at 50% 25%, #166047 0%, #0d3a2b 58%, #092119 100%);
+    }
+    .theme-teal {
+      background: radial-gradient(circle at 50% 25%, #12586a 0%, #0b3642 58%, #071e26 100%);
+    }
+    .theme-navy {
+      background: radial-gradient(circle at 50% 25%, #233c84 0%, #152554 58%, #0c1430 100%);
+    }
+    .theme-olive {
+      background: radial-gradient(circle at 50% 25%, #55631c 0%, #374011 58%, #1e230a 100%);
+    }
+    .theme-burgundy {
+      background: radial-gradient(circle at 50% 25%, #731830 0%, #490f1f 58%, #260811 100%);
+    }
+    .theme-slate {
+      background: radial-gradient(circle at 50% 25%, #2d424e 0%, #1c2a33 58%, #10191f 100%);
+    }
+    .theme-terracotta {
+      background: radial-gradient(circle at 50% 25%, #6f3c16 0%, #48260e 58%, #241307 100%);
+    }
+
+    .card-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.095' stroke-width='0.75'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .card-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(7, 15, 12, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .banner-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .arch-svg {
+      position: relative;
+      z-index: 2;
+      width: 170px;
+      height: 132px;
+      display: block;
+      transition: transform 0.24s ease;
+    }
+
+    .subject-card:hover .arch-svg {
+      transform: scale(1.035);
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.99rem;
+      font-weight: 700;
+      color: #f3f7f5;
+      line-height: 1.38;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-meta.stacked {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-item svg {
+      color: var(--accent-gold);
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+
+    .meta-prep {
+      color: #8fa69b;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .details-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-emerald-bright);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .details-link .arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .subject-card:hover .details-link .arrow {
+      transform: translateX(3px);
+    }
+
+    html[dir="rtl"] .subject-card:hover .details-link .arrow {
+      transform: translateX(-3px);
+    }
+
+    .featured-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(213, 178, 104, 0.28);
+    }
+
+    /* ================= Empty State ================= */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: var(--radius-card);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      background: rgba(17, 30, 25, 0.7);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= Mobile Drawer ================= */
+    .mobile-drawer {
+      display: none;
+      background: #0c1a15;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px 16px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ================= Details Modal ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 10, 8, 0.74);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #111f1a;
+      border: 1px solid rgba(213, 178, 104, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #172a23;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #20392f;
+      color: #ffffff;
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .modal-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #172b23;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cfe0d7;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: #162620;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #1e332b;
+    }
+  
+    /* ---------- Phones & small tablets (added) ---------- */
+    img, svg, video, canvas, iframe, embed, object { max-width: 100%; }
+    @media (max-width: 760px) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { overflow-wrap: break-word; }
+      button, select, input[type=text], input[type=search], input[type=email], input[type=number], input[type=file] { min-height: 44px; }
+      select, input[type=text], input[type=search], input[type=email], input[type=number] { font-size: 16px; max-width: 100%; }
+      table { max-width: 100%; }
+      .icon-btn, .modal-close { width: 44px; height: 44px; }
+      .search-clear { width: 44px; height: 44px; inset-inline-end: 0; }
+      html[dir] .search-input, .search-input { padding-inline-end: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= Top Navigation Header ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" id="brandLink">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L19 7V15C19 18.2 15.8 20.4 12 21.5C8.2 20.4 5 18.2 5 15V7L12 3Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8.5 11.5C9.8 10.6 11.2 10.8 12 12C12.8 10.8 14.2 10.6 15.5 11.5V16C14.2 15.3 12.8 15.4 12 16.4C11.2 15.4 9.8 15.3 8.5 16V11.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">Dars e Ashrafi</span>
+          <span class="brand-sub" data-i18n="brandSub">Ajurumiyah &amp; Classical Institute</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#live" class="nav-link" data-nav="live">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="navLive">Live classes</span>
+        </a>
+        <a href="#catalog" class="nav-link active" data-nav="courses" data-i18n="navCourses">Courses</a>
+        <a href="index.html" class="nav-link" data-nav="maktab" data-i18n="navMaktab">Ajurumiyah</a>
+        <a href="#alimiyyah" class="nav-link" data-nav="alimiyyah" data-i18n="navAlimiyyah">Alimiyyah</a>
+        <a href="#resources" class="nav-link" data-nav="resources" data-i18n="navResources">Resources</a>
+        <a href="#about" class="nav-link" data-nav="about" data-i18n="navAbout">About Us</a>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="util-gold-circle" id="quickHelpBtn" title="Academic Advisor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M9.5 9.5h5"/>
+            <path d="M9.5 13h3"/>
+          </svg>
+        </button>
+
+        <div class="lang-wrap">
+          <span class="lang-globe" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>
+            </svg>
+          </span>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+            <option value="ru">RU</option>
+          </select>
+          <span class="lang-caret" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+
+        <button type="button" class="icon-btn" id="headerSearchBtn" title="Focus search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="viewModeBtn" title="Toggle grid density">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="13" rx="2"/>
+            <path d="M8 20h8M12 17v3"/>
+          </svg>
+        </button>
+
+        <a href="index.html" class="login-link" data-i18n="login">Login</a>
+        <a href="index.html" class="cta-btn" data-i18n="startLearning">Start Learning</a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#live" class="nav-link"><span class="live-dot"></span><span data-i18n="navLive">Live classes</span></a>
+        <a href="#catalog" class="nav-link active" data-i18n="navCourses">Courses</a>
+        <a href="index.html" class="nav-link" data-i18n="navMaktab">Ajurumiyah</a>
+        <a href="#alimiyyah" class="nav-link" data-i18n="navAlimiyyah">Alimiyyah</a>
+        <a href="#resources" class="nav-link" data-i18n="navResources">Resources</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">About Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Quick Categories Bar ================= -->
+  <section class="quick-topics-bar" aria-label="Quick subjects">
+    <div class="container quick-topics-inner">
+      <div class="quick-topics-scroll" id="quickTopicsScroll"></div>
+      <div class="quick-progress-track" aria-hidden="true">
+        <div class="quick-progress-thumb" id="quickProgressThumb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Hero Band ================= -->
+  <section class="hero-band">
+    <div class="container hero-inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="crumbHome">Home</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current" data-i18n="crumbAll">All subjects</span>
+      </nav>
+      <h1 class="hero-title" data-i18n="heroTitle">All subjects</h1>
+    </div>
+  </section>
+
+  <!-- ================= Catalog & Grid ================= -->
+  <main class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="controls-stack">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.6-3.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search in English, Urdu or Arabic"
+            autocomplete="off"
+          />
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filters-row">
+          <div class="level-pills" id="levelPills" role="group" aria-label="Filter by level"></div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCounter">14 of 14 subjects</span>
+          <button type="button" id="resetFiltersBtn" class="clear-filters-btn" hidden data-i18n="resetFilters">Reset filters</button>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </div>
+  </main>
+
+  <!-- ================= Subject Details Modal ================= -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div id="modalBannerWrap"></div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-badges" id="modalBadges"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          dir: "ltr",
+          brandName: "Dars e Ashrafi",
+          brandSub: "Qist · Ajurumiyah Institute",
+          navLive: "Live classes",
+          navCourses: "Courses",
+          navMaktab: "Ajurumiyah",
+          navAlimiyyah: "Alimiyyah",
+          navResources: "Resources",
+          navAbout: "About Us",
+          login: "Login",
+          startLearning: "Start Learning",
+          crumbHome: "Home",
+          crumbAll: "All subjects",
+          heroTitle: "All subjects",
+          searchPlaceholder: "Search in English, Urdu or Arabic",
+          resetFilters: "Reset filters",
+          seeDetails: "See details",
+          courseOne: "course",
+          courseMany: "courses",
+          lessonsWord: "lessons",
+          lessonsPrep: "Lessons in preparation",
+          countOf: (shown, total) => `${shown} of ${total} subjects`,
+          emptyTitle: "No matching subjects found",
+          emptyDesc: "Try another keyword or switch back to all levels.",
+          close: "Close",
+          openAcademy: "Open Ajurumiyah Academy",
+          exploreCurriculum: "Browse Syllabus",
+          featured: "12 Modules Live",
+          levels: {
+            all: "All levels",
+            foundation: "Foundation",
+            middle: "Middle",
+            higher: "Higher",
+            advanced: "Advanced"
+          }
+        },
+        ar: {
+          dir: "rtl",
+          brandName: "درس أشرفي",
+          brandSub: "معهد الآجرومية والعلوم الشرعية",
+          navLive: "دروس مباشرة",
+          navCourses: "المقررات",
+          navMaktab: "الآجرومية",
+          navAlimiyyah: "العالمية",
+          navResources: "المصادر",
+          navAbout: "عن المعهد",
+          login: "تسجيل الدخول",
+          startLearning: "ابدأ التعلّم",
+          crumbHome: "الرئيسية",
+          crumbAll: "جميع المواد",
+          heroTitle: "جميع المواد الدراسية",
+          searchPlaceholder: "ابحث بالعربية أو الإنجليزية أو الروسية",
+          resetFilters: "إعادة ضبط الفلاتر",
+          seeDetails: "عرض التفاصيل",
+          courseOne: "مقرر",
+          courseMany: "مقررات",
+          lessonsWord: "درسًا",
+          lessonsPrep: "الدروس قيد الإعداد",
+          countOf: (shown, total) => `${shown} من أصل ${total} مادة`,
+          emptyTitle: "لم يتم العثور على مواد مطابقة",
+          emptyDesc: "جرّب كلمة بحث أخرى أو اختر «جميع المستويات».",
+          close: "إغلاق",
+          openAcademy: "افتح أكاديمية الآجرومية",
+          exploreCurriculum: "استعراض المنهج",
+          featured: "١٢ وحدة جاهزة",
+          levels: {
+            all: "جميع المستويات",
+            foundation: "تأسيسي",
+            middle: "متوسط",
+            higher: "متقدم",
+            advanced: "تخصصي"
+          }
+        },
+        ru: {
+          dir: "ltr",
+          brandName: "Dars e Ashrafi",
+          brandSub: "Институт Аль-Аджуррумия",
+          navLive: "Онлайн-уроки",
+          navCourses: "Курсы",
+          navMaktab: "Аджуррумия",
+          navAlimiyyah: "Алимийя",
+          navResources: "Материалы",
+          navAbout: "О проекте",
+          login: "Войти",
+          startLearning: "Начать обучение",
+          crumbHome: "Главная",
+          crumbAll: "Все предметы",
+          heroTitle: "Все предметы",
+          searchPlaceholder: "Поиск на английском, русском или арабском",
+          resetFilters: "Сбросить фильтры",
+          seeDetails: "Подробнее",
+          courseOne: "курс",
+          courseMany: "курсов",
+          lessonsWord: "уроков",
+          lessonsPrep: "Уроки в разработке",
+          countOf: (shown, total) => `${shown} из ${total} предметов`,
+          emptyTitle: "Предметы не найдены",
+          emptyDesc: "Попробуйте изменить поисковый запрос или выбрать все уровни.",
+          close: "Закрыть",
+          openAcademy: "Открыть Ajurumiyah Academy",
+          exploreCurriculum: "Смотреть программу",
+          featured: "12 модулей",
+          levels: {
+            all: "Все уровни",
+            foundation: "Начальный",
+            middle: "Средний",
+            higher: "Высший",
+            advanced: "Продвинутый"
+          }
+        }
+      };
+
+      const QUICK_TOPICS = [
+        { id: "tajweed", icon: "book", label: { en: "Qur'an & Tajweed", ar: "القرآن والتجويد", ru: "Коран и Таджвид" } },
+        { id: "arabic", icon: "globe", label: { en: "Arabic Language", ar: "اللغة العربية", ru: "Арабский язык" } },
+        { id: "seerah", icon: "star", label: { en: "Seerat al-Anbiya", ar: "قصص الأنبياء", ru: "Сира пророков" } },
+        { id: "mantiq", icon: "logic", label: { en: "Mantiq", ar: "المنطق", ru: "Мантик" } },
+        { id: "kalam", icon: "star", label: { en: "Kalam & Philosophy", ar: "الكلام والفلسفة", ru: "Калам и философия" } },
+        { id: "usul-fiqh", icon: "book", label: { en: "Usul al-Fiqh", ar: "أصول الفقه", ru: "Усуль аль-фикх" } },
+        { id: "usul-hadith", icon: "chain", label: { en: "Usul al-Hadith", ar: "أصول الحديث", ru: "Усуль аль-хадис" } },
+        { id: "fiqh", icon: "scale", label: { en: "Fiqh", ar: "الفقه", ru: "Фикх" } },
+        { id: "nature", icon: "atom", label: { en: "Study of Nature", ar: "العلوم الطبيعية", ru: "Естествознание" } },
+        { id: "math", icon: "compass", label: { en: "Mathematics", ar: "الرياضيات", ru: "Математика" } },
+        { id: "skills", icon: "gear", label: { en: "Professional Skills", ar: "المهارات المهنية", ru: "Проф. навыки" } },
+        { id: "writing", icon: "quill", label: { en: "Writing & Urdu", ar: "الكتابة والأردية", ru: "Письмо и Урду" } }
+      ];
+
+      const SUBJECTS = [
+        {
+          id: "tajweed",
+          topic: "tajweed",
+          theme: "theme-emerald",
+          icon: "tajweed",
+          courses: 3,
+          lessons: 93,
+          levels: ["foundation", "middle"],
+          title: { en: "Tajweed", ar: "التَّجْوِيدُ", ru: "Таджвид" },
+          keywords: "quran tajwid tilawah recitation تجويد قرآن",
+          desc: {
+            en: "Master Qur'anic articulation points (makharij), letter qualities (sifat), and applied recitation rules step by step.",
+            ar: "إتقان مخارج الحروف وصفاتها وأحكام التلاوة التطبيقية بأسلوب منهجي متدرج.",
+            ru: "Поэтапное освоение махраджей, качеств букв и практических правил чтения Корана."
+          }
+        },
+        {
+          id: "arabic",
+          topic: "arabic",
+          theme: "theme-teal",
+          icon: "arabic",
+          courses: 5,
+          lessons: 970,
+          levels: ["foundation", "middle", "higher", "advanced"],
+          featuredLink: "index.html",
+          title: { en: "Arabic Learning", ar: "تَعَلُّمُ اللُّغَةِ الْعَرَبِيَّةِ", ru: "Изучение арабского языка" },
+          keywords: "nahw sarf ajurumiyah grammar arabic نحو صرف آجرومية لغة عربية",
+          desc: {
+            en: "Complete classical Arabic track featuring Al-Ajurumiyah Academy (12 interactive modules with full tashkil, i'rab models, and drills).",
+            ar: "مسار متكامل في اللغة العربية يضم أكاديمية متن الآجرومية (١٢ وحدة تفاعلية بالنماذج الإعرابية والتدريبات).",
+            ru: "Полная программа классического арабского языка, включая интерактивную академию Аль-Аджуррумия (12 модулей)."
+          }
+        },
+        {
+          id: "mantiq",
+          topic: "mantiq",
+          theme: "theme-navy",
+          icon: "mantiq",
+          courses: 6,
+          lessons: 100,
+          levels: ["middle", "higher"],
+          title: { en: "Mantiq", ar: "عِلْمُ الْمَنْطِقِ", ru: "Мантик (Логика)" },
+          keywords: "logic syllogism qiyas isagoge منطق قياس تصور تصديق",
+          desc: {
+            en: "Classical Aristotelian and Islamic logic: definitions, propositions, syllogistic figures, and disciplined argumentation.",
+            ar: "علم المنطق الكلاسيكي: التصورات والتصديقات، القضايا، الأشكال القياسية، وآداب البحث.",
+            ru: "Классическая исламская логика: определения, суждения, силлогизмы и культура аргументации."
+          }
+        },
+        {
+          id: "usul-fiqh",
+          topic: "usul-fiqh",
+          theme: "theme-olive",
+          icon: "usul-fiqh",
+          courses: 3,
+          lessons: null,
+          levels: ["higher", "advanced"],
+          title: { en: "Usul al-Fiqh", ar: "أُصُولُ الْفِقْهِ", ru: "Усуль аль-фикх" },
+          keywords: "jurisprudence methodology qiyas ijma أصول الفقه دلالة",
+          desc: {
+            en: "Principles of Islamic legal theory: scriptural hermeneutics, consensus, analogical reasoning, and juristic methodology.",
+            ar: "قواعد الاستنباط الشرعي ودلالات الألفاظ والإجماع والقياس ومقاصد الشريعة.",
+            ru: "Основы исламского права: методология выведения норм, иджма и кияс."
+          }
+        },
+        {
+          id: "usul-hadith",
+          topic: "usul-hadith",
+          theme: "theme-navy",
+          icon: "usul-hadith",
+          courses: 3,
+          lessons: null,
+          levels: ["higher", "advanced"],
+          title: { en: "Usul al-Hadith", ar: "أُصُولُ الْحَدِيثِ", ru: "Усуль аль-хадис" },
+          keywords: "mustalah isnad sahih hadith مصطلح الحديث سند متن",
+          desc: {
+            en: "Hadith sciences and transmission criticism: chains (isnad), text evaluation (matn), and classical classification.",
+            ar: "علوم مصطلح الحديث ودراسة الأسانيد والمتون ومناهج المحدثين في النقد والتصحيح.",
+            ru: "Наука о хадисах: анализ цепочек передатчиков (иснад), текста (матн) и классификация."
+          }
+        },
+        {
+          id: "kalam",
+          topic: "kalam",
+          theme: "theme-burgundy",
+          icon: "kalam",
+          courses: 5,
+          lessons: 9,
+          levels: ["higher", "advanced"],
+          title: { en: "Kalam & Philosophy", ar: "عِلْمُ الْكَلَامِ وَالْفَلْسَفَةِ", ru: "Калам и философия" },
+          keywords: "aqidah theology philosophy theology عقيدة كلام فلسفة",
+          desc: {
+            en: "Rational theology and philosophical inquiry grounded in classical Sunni kalam texts and contemporary questions.",
+            ar: "مباحث العقيدة وعلم الكلام والفلسفة وفق المتون السنية المعتبرة والأسئلة المعاصرة.",
+            ru: "Рациональное богословие (калам) и классическая философия в диалоге с современностью."
+          }
+        },
+        {
+          id: "nature",
+          topic: "nature",
+          theme: "theme-teal",
+          icon: "nature",
+          courses: 9,
+          lessons: 144,
+          levels: ["foundation", "middle"],
+          title: { en: "Study of Nature", ar: "دِرَاسَةُ الطَّبِيعَةِ", ru: "Естествознание" },
+          keywords: "science physics biology chemistry طبيعة علوم فيزياء",
+          desc: {
+            en: "Foundational natural sciences exploring matter, motion, living systems, and scientific observation.",
+            ar: "مبادئ العلوم الطبيعية والفيزياء والأحياء ومنهجية الملاحظة والتجريب.",
+            ru: "Основы естественных наук: физика, химия, биология и научный метод наблюдения."
+          }
+        },
+        {
+          id: "math",
+          topic: "math",
+          theme: "theme-slate",
+          icon: "math",
+          courses: 19,
+          lessons: 120,
+          levels: ["foundation", "middle", "higher"],
+          title: { en: "Mathematics", ar: "الرِّيَاضِيَّاتُ", ru: "Математика" },
+          keywords: "algebra geometry arithmetic رياضيات جبر هندسة",
+          desc: {
+            en: "Structured arithmetic, algebra, and classical Euclidean geometry designed to sharpen analytical thinking.",
+            ar: "الحساب والجبر والهندسة لبناء التفكير التحليلي والبرهاني المنظم.",
+            ru: "Системный курс арифметики, алгебры и геометрии для развития аналитического мышления."
+          }
+        },
+        {
+          id: "prophets",
+          topic: "seerah",
+          theme: "theme-emerald",
+          icon: "prophets",
+          courses: 9,
+          lessons: 84,
+          levels: ["foundation", "middle"],
+          title: { en: "The Life of the Prophets", ar: "سِيرَةُ الْأَنْبِيَاءِ", ru: "Жизнеописание пророков" },
+          keywords: "seerah anbiya qisas history سيرة أنبياء قصص",
+          desc: {
+            en: "Authentic narratives of the Prophets from Adam to the Seal of the Prophets, with historical and moral lessons.",
+            ar: "سير الأنبياء والمرسلين ومواقف الدعوة والعبر التاريخية والتربوية.",
+            ru: "Достоверные истории пророков и их историко-нравственные уроки."
+          }
+        },
+        {
+          id: "fiqh",
+          topic: "fiqh",
+          theme: "theme-terracotta",
+          icon: "fiqh",
+          courses: 5,
+          lessons: null,
+          levels: ["foundation", "middle", "higher"],
+          title: { en: "Fiqh", ar: "الْفِقْهُ الْإِسْلَامِيُّ", ru: "Фикх" },
+          keywords: "ibadat muamalat shariah law فقه عبادات معاملات",
+          desc: {
+            en: "Systematic jurisprudence of worship (ibadat) and transactions (muamalat) based on classical primers.",
+            ar: "فقه العبادات والمعاملات بأسلوب ميسر ومبني على المتون الفقهية المعتمدة.",
+            ru: "Систематическое изучение фикха поклонения и взаимоотношений по классическим текстам."
+          }
+        },
+        {
+          id: "skills",
+          topic: "skills",
+          theme: "theme-slate",
+          icon: "skills",
+          courses: 9,
+          lessons: 130,
+          levels: ["middle", "higher"],
+          title: { en: "Professional Skills", ar: "الْمَهَارَاتُ الْمِهْنِيَّةُ", ru: "Профессиональные навыки" },
+          keywords: "research leadership productivity communication مهارات بحث إدارة",
+          desc: {
+            en: "Research methods, communication, digital literacy, and academic study workflows for modern scholars.",
+            ar: "مهارات البحث العلمي والتواصل والإنتاجية وتنظيم الدراسة لطلبة العلم.",
+            ru: "Навыки академического исследования, коммуникации, продуктивности и организации учёбы."
+          }
+        },
+        {
+          id: "islam-india",
+          topic: "seerah",
+          theme: "theme-burgundy",
+          icon: "islam-india",
+          courses: 4,
+          lessons: null,
+          levels: ["middle", "higher"],
+          title: { en: "Islam in India", ar: "الْإِسْلَامُ فِي الْهِنْدِ", ru: "Ислам в Индии" },
+          keywords: "history subcontinent heritage scholars تاريخ الهند حضارة",
+          desc: {
+            en: "Historical survey of Islamic scholarship, institutions, and cultural heritage across the Indian subcontinent.",
+            ar: "دراسة تاريخية للعلم الإسلامي والمؤسسات العلمية والتراث الحضاري في شبه القارة الهندية.",
+            ru: "Исторический обзор исламской науки, школ и культурного наследия Индийского субконтинента."
+          }
+        },
+        {
+          id: "writing",
+          topic: "writing",
+          theme: "theme-navy",
+          icon: "writing",
+          courses: 3,
+          lessons: null,
+          levels: ["foundation"],
+          title: { en: "Writing Practice", ar: "تَدْرِيبَاتُ الْكِتَابَةِ", ru: "Практика письма" },
+          keywords: "calligraphy essay composition khat كتابة خط إنشاء",
+          desc: {
+            en: "Guided composition, clear scholarly writing, and foundational penmanship exercises.",
+            ar: "تمارين الإنشاء والتعبير العلمي الواضح وأساسيات حسن الكتابة والخط.",
+            ru: "Практика академического письма, композиции и основы каллиграфического почерка."
+          }
+        },
+        {
+          id: "urdu",
+          topic: "writing",
+          theme: "theme-olive",
+          icon: "urdu",
+          courses: 1,
+          lessons: 34,
+          levels: ["foundation", "middle"],
+          title: { en: "Urdu", ar: "اللُّغَةُ الْأُرْدِيَّةُ", ru: "Язык урду" },
+          keywords: "urdu language literature reading أردو أردية",
+          desc: {
+            en: "Reading, vocabulary, and grammar fundamentals for accessing classical South Asian Islamic scholarship in Urdu.",
+            ar: "أساسيات القراءة والمفردات والقواعد في اللغة الأردية للاستفادة من التراث العلمي.",
+            ru: "Основы чтения, лексики и грамматики урду для работы с классическими текстами."
+          }
+        }
+      ];
+
+      const LEVEL_KEYS = ["all", "foundation", "middle", "higher", "advanced"];
+
+      const state = {
+        lang: "en",
+        search: "",
+        level: "all",
+        topic: null,
+        compact: false
+      };
+
+      function getTopicIconSvg(kind) {
+        const s = 'width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+        switch (kind) {
+          case "book": return `<svg ${s}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+          case "globe": return `<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`;
+          case "star": return `<svg ${s}><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>`;
+          case "logic": return `<svg ${s}><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M10.8 7L7.2 16M13.2 7l3.6 9M8.2 18h7.6"/></svg>`;
+          case "chain": return `<svg ${s}><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.1-1.1"/></svg>`;
+          case "scale": return `<svg ${s}><path d="M12 3v18M5 7h14M6 7l-3 6h6l-3-6zm12 0l-3 6h6l-3-6z"/></svg>`;
+          case "atom": return `<svg ${s}><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/></svg>`;
+          case "compass": return `<svg ${s}><path d="M12 3l6 17M12 3L6 20M7.5 14h9"/><circle cx="12" cy="4" r="1.5"/></svg>`;
+          case "gear": return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+          default: return `<svg ${s}><path d="M20 4c-4.5 1-8.5 4.2-11.2 9.2L6 18l4.8-2.8C15.8 12.5 19 8.5 20 4z"/><path d="M6 18l-2 2"/></svg>`;
+        }
+      }
+
+      function getSubjectEmblem(kind) {
+        switch (kind) {
+          case "tajweed":
+            return `
+              <path d="M64 62 Q74 56 85 62 Q96 56 106 62 L106 87 Q96 81 85 87 Q74 81 64 87 Z" fill="rgba(213,178,104,0.08)" stroke="#d9b971" stroke-width="1.35" stroke-linejoin="round"/>
+              <line x1="85" y1="62" x2="85" y2="87" stroke="#d9b971" stroke-width="1.2"/>
+              <path d="M68 69 Q76 66 82 69 M68 75 Q76 72 82 75 M88 69 Q94 66 102 69 M88 75 Q94 72 102 75" stroke="#d9b971" stroke-width="0.95" stroke-opacity="0.7"/>
+              <path d="M67 98 L85 89 L103 98 M71 89 L99 102 M99 89 L71 102" stroke="#d9b971" stroke-width="1.3" stroke-linecap="round"/>
+            `;
+          case "arabic":
+            return `
+              <circle cx="85" cy="57" r="4" fill="rgba(213,178,104,0.2)" stroke="#e4c782" stroke-width="1.2"/>
+              <path d="M85 48v3M85 63v3M76 57h3M91 57h3M78.5 50.5l2 2M89.5 61.5l2 2M91.5 50.5l-2 2M80.5 61.5l-2 2" stroke="#e4c782" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M64 72 Q74 67 85 73 Q96 67 106 72 L106 96 Q96 91 85 97 Q74 91 64 96 Z" fill="rgba(213,178,104,0.08)" stroke="#d9b971" stroke-width="1.35" stroke-linejoin="round"/>
+              <line x1="85" y1="73" x2="85" y2="97" stroke="#d9b971" stroke-width="1.2"/>
+              <path d="M69 79h11M69 85h11M90 79h11M90 85h11" stroke="#d9b971" stroke-width="1" stroke-opacity="0.72"/>
+            `;
+          case "mantiq":
+            return `
+              <path d="M69 65 L101 65 L85 95 Z" fill="rgba(213,178,104,0.07)" stroke="#d9b971" stroke-width="1.35" stroke-linejoin="round"/>
+              <circle cx="69" cy="65" r="5" fill="#172756" stroke="#e4c782" stroke-width="1.4"/>
+              <circle cx="101" cy="65" r="5" fill="#172756" stroke="#e4c782" stroke-width="1.4"/>
+              <circle cx="85" cy="95" r="5.5" fill="rgba(213,178,104,0.35)" stroke="#e4c782" stroke-width="1.4"/>
+              <circle cx="85" cy="76" r="2.2" fill="#e4c782"/>
+            `;
+          case "usul-fiqh":
+            return `
+              <path d="M85 62 L85 96" stroke="#d9b971" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M85 78 L72 68 M85 74 L98 64 M85 84 L96 76" stroke="#d9b971" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="71" cy="66" r="5.5" fill="rgba(213,178,104,0.12)" stroke="#e4c782" stroke-width="1.2"/>
+              <circle cx="85" cy="57" r="6" fill="rgba(213,178,104,0.15)" stroke="#e4c782" stroke-width="1.2"/>
+              <circle cx="99" cy="64" r="5.5" fill="rgba(213,178,104,0.12)" stroke="#e4c782" stroke-width="1.2"/>
+              <path d="M74 101 Q85 94 96 101 M79 104 Q85 99 91 104" stroke="#d9b971" stroke-width="1.1" stroke-opacity="0.75" fill="none"/>
+            `;
+          case "usul-hadith":
+            return `
+              <rect x="80" y="51" width="10" height="16" rx="5" fill="rgba(213,178,104,0.1)" stroke="#e4c782" stroke-width="1.4"/>
+              <rect x="80" y="69" width="10" height="16" rx="5" fill="rgba(213,178,104,0.18)" stroke="#e4c782" stroke-width="1.4"/>
+              <rect x="80" y="87" width="10" height="16" rx="5" fill="rgba(213,178,104,0.1)" stroke="#e4c782" stroke-width="1.4"/>
+              <line x1="85" y1="64" x2="85" y2="72" stroke="#e4c782" stroke-width="1.5"/>
+              <line x1="85" y1="82" x2="85" y2="90" stroke="#e4c782" stroke-width="1.5"/>
+              <circle cx="67" cy="77" r="1.8" fill="#d9b971"/>
+              <circle cx="103" cy="77" r="1.8" fill="#d9b971"/>
+            `;
+          case "kalam":
+            return `
+              <rect x="70" y="61" width="30" height="30" fill="rgba(213,178,104,0.08)" stroke="#e4c782" stroke-width="1.35"/>
+              <rect x="70" y="61" width="30" height="30" transform="rotate(45 85 76)" fill="rgba(213,178,104,0.08)" stroke="#e4c782" stroke-width="1.35"/>
+              <circle cx="85" cy="76" r="7.5" fill="rgba(213,178,104,0.22)" stroke="#f0d38c" stroke-width="1.2"/>
+              <circle cx="85" cy="76" r="2.5" fill="#f0d38c"/>
+            `;
+          case "nature":
+            return `
+              <ellipse cx="85" cy="77" rx="22" ry="9" fill="none" stroke="#d9b971" stroke-width="1.25"/>
+              <ellipse cx="85" cy="77" rx="22" ry="9" transform="rotate(60 85 77)" fill="none" stroke="#d9b971" stroke-width="1.25"/>
+              <ellipse cx="85" cy="77" rx="22" ry="9" transform="rotate(-60 85 77)" fill="none" stroke="#d9b971" stroke-width="1.25"/>
+              <circle cx="85" cy="77" r="4.5" fill="rgba(213,178,104,0.45)" stroke="#f0d38c" stroke-width="1.2"/>
+            `;
+          case "math":
+            return `
+              <circle cx="85" cy="83" r="16" fill="rgba(213,178,104,0.06)" stroke="#d9b971" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+              <path d="M85 55 L70 100 M85 55 L100 100" stroke="#e4c782" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="85" cy="54" r="3.5" fill="#1e2d36" stroke="#e4c782" stroke-width="1.4"/>
+              <path d="M75 84 Q85 90 95 84" fill="none" stroke="#d9b971" stroke-width="1.2"/>
+            `;
+          case "prophets":
+            return `
+              <path d="M85 55 C82.5 55 81.5 58 83.2 60 C84.5 61 86.5 60.5 87.4 59.4 C85.5 59.5 84.5 57.5 85 55 Z" fill="#f0d38c"/>
+              <path d="M68 88 C68 74 75 67 85 64 C95 67 102 74 102 88 Z" fill="rgba(213,178,104,0.12)" stroke="#e4c782" stroke-width="1.35"/>
+              <path d="M60 100 L60 76 L64 76 L64 100 M106 100 L106 76 L110 76 L110 100" stroke="#d9b971" stroke-width="1.25"/>
+              <rect x="64" y="88" width="42" height="12" fill="rgba(213,178,104,0.08)" stroke="#d9b971" stroke-width="1.25"/>
+              <path d="M81 100 L81 93 Q85 89 89 93 L89 100" fill="none" stroke="#e4c782" stroke-width="1.2"/>
+            `;
+          case "fiqh":
+            return `
+              <line x1="85" y1="54" x2="85" y2="99" stroke="#e4c782" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="74" y1="99" x2="96" y2="99" stroke="#e4c782" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="65" y1="64" x2="105" y2="64" stroke="#e4c782" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M67 64 L61 81 L73 81 Z M103 64 L97 81 L109 81 Z" fill="rgba(213,178,104,0.12)" stroke="#d9b971" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M59 81 Q67 87 75 81 M95 81 Q103 87 111 81" fill="none" stroke="#e4c782" stroke-width="1.3"/>
+            `;
+          case "skills":
+            return `
+              <circle cx="85" cy="77" r="14" fill="rgba(213,178,104,0.08)" stroke="#e4c782" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+              <circle cx="85" cy="77" r="9.5" fill="rgba(213,178,104,0.12)" stroke="#d9b971" stroke-width="1.3"/>
+              <path d="M80.5 77.5 L83.8 80.8 L90.2 73.5" fill="none" stroke="#f0d38c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            `;
+          case "islam-india":
+            return `
+              <path d="M72 84 C72 72 80 68 85 60 C90 68 98 72 98 84 Z" fill="rgba(213,178,104,0.14)" stroke="#e4c782" stroke-width="1.35"/>
+              <line x1="85" y1="54" x2="85" y2="60" stroke="#f0d38c" stroke-width="1.3"/>
+              <rect x="65" y="84" width="40" height="15" fill="rgba(213,178,104,0.08)" stroke="#d9b971" stroke-width="1.25"/>
+              <path d="M62 99 L62 72 M108 99 L108 72" stroke="#d9b971" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M79 99 L79 90 Q85 85 91 90 L91 99" fill="none" stroke="#e4c782" stroke-width="1.2"/>
+            `;
+          case "writing":
+          case "urdu":
+            return `
+              <path d="M104 53 C92 56 82 66 76 82 L83 84 C93 77 101 66 104 53 Z" fill="rgba(213,178,104,0.22)" stroke="#e4c782" stroke-width="1.35" stroke-linejoin="round"/>
+              <path d="M76 82 L72 90 L83 84" fill="none" stroke="#e4c782" stroke-width="1.3"/>
+              <rect x="70" y="90" width="22" height="10" rx="2.5" fill="rgba(213,178,104,0.14)" stroke="#d9b971" stroke-width="1.3"/>
+              <line x1="66" y1="100" x2="104" y2="100" stroke="#d9b971" stroke-width="1.2" stroke-opacity="0.75"/>
+            `;
+          default:
+            return `<circle cx="85" cy="77" r="14" stroke="#e4c782" stroke-width="1.4" fill="none"/>`;
+        }
+      }
+
+      function buildBannerHtml(sub) {
+        return `
+          <div class="card-banner ${sub.theme}">
+            <svg class="banner-sparkles" viewBox="0 0 260 138" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="28" cy="24" r="1.4" fill="#e6c882" fill-opacity="0.5"/>
+              <circle cx="232" cy="28" r="1.5" fill="#e6c882" fill-opacity="0.45"/>
+              <circle cx="42" cy="108" r="1.1" fill="#e6c882" fill-opacity="0.4"/>
+              <circle cx="218" cy="102" r="1.2" fill="#e6c882" fill-opacity="0.4"/>
+            </svg>
+            <svg class="arch-svg" viewBox="0 0 170 132" aria-hidden="true">
+              <path
+                d="M36 132 L36 62 C36 37 58 21 85 8 C112 21 134 37 134 62 L134 132"
+                fill="rgba(7, 16, 13, 0.28)"
+                stroke="#d6b46a"
+                stroke-width="1.55"
+              />
+              <path
+                d="M42 132 L42 64 C42 42 61 27 85 15 C109 27 128 42 128 64 L128 132"
+                fill="none"
+                stroke="#d6b46a"
+                stroke-width="0.75"
+                stroke-opacity="0.55"
+              />
+              <circle cx="85" cy="8" r="2.2" fill="#f0d38c"/>
+              ${getSubjectEmblem(sub.icon)}
+            </svg>
+          </div>
+        `;
+      }
+
+      function getFilteredSubjects() {
+        const q = state.search.trim().toLowerCase();
+        return SUBJECTS.filter((sub) => {
+          if (state.level !== "all" && !sub.levels.includes(state.level)) {
+            return false;
+          }
+          if (state.topic && sub.topic !== state.topic) {
+            return false;
+          }
+          if (q) {
+            const haystack = [
+              sub.title.en,
+              sub.title.ar,
+              sub.title.ru,
+              sub.keywords,
+              sub.desc.en,
+              sub.desc.ar,
+              sub.desc.ru
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderStaticTranslations() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (typeof t[key] === "string") {
+            el.textContent = t[key];
+          }
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        searchInput.placeholder = t.searchPlaceholder;
+        document.title = `${t.heroTitle} · Ajurumiyah Academy`;
+      }
+
+      function renderQuickTopics() {
+        const container = document.getElementById("quickTopicsScroll");
+        container.innerHTML = QUICK_TOPICS.map((item) => `
+          <button
+            type="button"
+            class="topic-pill ${state.topic === item.id ? "active" : ""}"
+            data-topic="${item.id}"
+          >
+            ${getTopicIconSvg(item.icon)}
+            <span>${item.label[state.lang]}</span>
+          </button>
+        `).join("");
+
+        container.querySelectorAll(".topic-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-topic");
+            state.topic = state.topic === id ? null : id;
+            renderQuickTopics();
+            renderGrid();
+          });
+        });
+        updateScrollProgress();
+      }
+
+      function renderLevelPills() {
+        const t = I18N[state.lang];
+        const wrap = document.getElementById("levelPills");
+        wrap.innerHTML = LEVEL_KEYS.map((key) => `
+          <button
+            type="button"
+            class="level-pill ${state.level === key ? "active" : ""}"
+            data-level="${key}"
+            aria-pressed="${state.level === key ? "true" : "false"}"
+          >${t.levels[key]}</button>
+        `).join("");
+
+        wrap.querySelectorAll(".level-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.level = btn.getAttribute("data-level");
+            renderLevelPills();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const t = I18N[state.lang];
+        const filtered = getFilteredSubjects();
+        const grid = document.getElementById("subjectsGrid");
+        const counter = document.getElementById("resultsCounter");
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        const clearBtn = document.getElementById("searchClearBtn");
+
+        grid.classList.toggle("compact-mode", state.compact);
+        counter.textContent = t.countOf(filtered.length, SUBJECTS.length);
+        const hasActiveFilter = state.level !== "all" || Boolean(state.topic) || state.search.trim().length > 0;
+        resetBtn.hidden = !hasActiveFilter;
+        clearBtn.classList.toggle("visible", state.search.length > 0);
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>${t.emptyTitle}</h3>
+              <p>${t.emptyDesc}</p>
+              <button type="button" class="cta-btn" id="emptyResetBtn">${t.resetFilters}</button>
+            </div>
+          `;
+          document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+          return;
+        }
+
+        const coursesIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/></svg>`;
+        const lessonsIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 15V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 15V5.5z"/></svg>`;
+        const arrowChar = t.dir === "rtl" ? "←" : "→";
+
+        grid.innerHTML = filtered.map((sub) => {
+          const courseLabel = `${sub.courses} ${sub.courses === 1 ? t.courseOne : t.courseMany}`;
+          const isPrep = sub.lessons === null;
+          const lessonHtml = isPrep
+            ? `<span class="meta-item meta-prep">${lessonsIcon}<span>${t.lessonsPrep}</span></span>`
+            : `<span class="meta-item">${lessonsIcon}<span>${sub.lessons} ${t.lessonsWord}</span></span>`;
+
+          return `
+            <article class="subject-card" data-subject-id="${sub.id}">
+              ${buildBannerHtml(sub)}
+              <div class="card-body">
+                <h2 class="card-title">${sub.title[state.lang]}</h2>
+                <div class="card-meta ${isPrep ? "stacked" : ""}">
+                  <span class="meta-item">${coursesIcon}<span>${courseLabel}</span></span>
+                  ${lessonHtml}
+                </div>
+                <div class="card-footer">
+                  <button type="button" class="details-link" data-open-subject="${sub.id}">
+                    <span>${t.seeDetails}</span>
+                    <span class="arrow" aria-hidden="true">${arrowChar}</span>
+                  </button>
+                  ${sub.featuredLink ? `<span class="featured-tag">${t.featured}</span>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-open-subject]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openSubjectModal(btn.getAttribute("data-open-subject"));
+          });
+        });
+      }
+
+      function openSubjectModal(subjectId) {
+        const sub = SUBJECTS.find((s) => s.id === subjectId);
+        if (!sub) return;
+        const t = I18N[state.lang];
+        const modal = document.getElementById("detailsModal");
+        document.getElementById("modalBannerWrap").innerHTML = buildBannerHtml(sub);
+        document.getElementById("modalTitle").textContent = sub.title[state.lang];
+        document.getElementById("modalDesc").textContent = sub.desc[state.lang];
+
+        const courseLabel = `${sub.courses} ${sub.courses === 1 ? t.courseOne : t.courseMany}`;
+        const lessonLabel = sub.lessons === null ? t.lessonsPrep : `${sub.lessons} ${t.lessonsWord}`;
+        const levelBadges = sub.levels.map((lv) => `<span class="modal-badge">${t.levels[lv]}</span>`).join("");
+
+        document.getElementById("modalBadges").innerHTML = `
+          <span class="modal-badge">${courseLabel}</span>
+          <span class="modal-badge">${lessonLabel}</span>
+          ${levelBadges}
+        `;
+
+        document.getElementById("modalActions").innerHTML = `
+          <button type="button" class="btn-ghost" id="modalDismissBtn">${t.close}</button>
+          ${sub.featuredLink
+            ? `<a href="${sub.featuredLink}" class="cta-btn">${t.openAcademy}</a>`
+            : `<a href="index.html" class="cta-btn">${t.exploreCurriculum}</a>`}
+        `;
+
+        document.getElementById("modalDismissBtn").addEventListener("click", closeSubjectModal);
+        modal.classList.add("open");
+      }
+
+      function closeSubjectModal() {
+        document.getElementById("detailsModal").classList.remove("open");
+      }
+
+      function resetAllFilters() {
+        state.search = "";
+        state.level = "all";
+        state.topic = null;
+        document.getElementById("searchInput").value = "";
+        renderQuickTopics();
+        renderLevelPills();
+        renderGrid();
+      }
+
+      function updateScrollProgress() {
+        const scroller = document.getElementById("quickTopicsScroll");
+        const thumb = document.getElementById("quickProgressThumb");
+        if (!scroller || !thumb) return;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll <= 2) {
+          thumb.style.width = "100%";
+          thumb.style.transform = "translateX(0)";
+          return;
+        }
+        const ratio = scroller.clientWidth / scroller.scrollWidth;
+        const thumbPct = Math.max(24, Math.min(72, Math.round(ratio * 100)));
+        const progress = Math.abs(scroller.scrollLeft) / maxScroll;
+        const maxOffsetPct = ((100 - thumbPct) / thumbPct) * 100;
+        thumb.style.width = `${thumbPct}%`;
+        thumb.style.transform = `translateX(${progress * maxOffsetPct}%)`;
+      }
+
+      function bindEvents() {
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          renderGrid();
+        });
+
+        document.getElementById("searchClearBtn").addEventListener("click", () => {
+          state.search = "";
+          searchInput.value = "";
+          searchInput.focus();
+          renderGrid();
+        });
+
+        document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+        document.getElementById("langSelect").addEventListener("change", (e) => {
+          state.lang = e.target.value;
+          renderStaticTranslations();
+          renderQuickTopics();
+          renderLevelPills();
+          renderGrid();
+        });
+
+        document.getElementById("headerSearchBtn").addEventListener("click", () => {
+          searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => searchInput.focus(), 180);
+        });
+
+        const viewBtn = document.getElementById("viewModeBtn");
+        viewBtn.addEventListener("click", () => {
+          state.compact = !state.compact;
+          viewBtn.classList.toggle("active", state.compact);
+          renderGrid();
+        });
+
+        document.getElementById("quickHelpBtn").addEventListener("click", () => {
+          openSubjectModal("arabic");
+        });
+
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+          document.getElementById("mobileDrawer").classList.toggle("open");
+        });
+
+        document.getElementById("modalCloseBtn").addEventListener("click", closeSubjectModal);
+        document.getElementById("detailsModal").addEventListener("click", (e) => {
+          if (e.target.id === "detailsModal") closeSubjectModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeSubjectModal();
+        });
+
+        const scroller = document.getElementById("quickTopicsScroll");
+        scroller.addEventListener("scroll", updateScrollProgress, { passive: true });
+        window.addEventListener("resize", updateScrollProgress);
+      }
+
+      renderStaticTranslations();
+      renderQuickTopics();
+      renderLevelPills();
+      renderGrid();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>

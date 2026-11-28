@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأشكال الأربعة للقياس المنطقي | منصة التعليم التفاعلية ومختبر المنطق الصوري</title>
+  
+  <!-- GOOGLE FONTS: AMIRI, IBM PLEX ARABIC, CINZEL, INTER -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: CLASSICAL SCHOLASTIC PARCHMENT & 3D ISOMETRIC AESTHETIC
+       Inspired by Historical Madrasa Posters, Pinned Parchment & 3D Infographics
+       ========================================================================== */
+    :root {
+      /* Backgrounds & Textures */
+      --bg-canvas: #F5EFEB;
+      --bg-parchment: #FCFAF5;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F4EEDF;
+      --bg-dark-hall: #0D1624;
+      
+      /* Primary Academic Tones */
+      --primary: #0F2038;
+      --primary-light: #1E375C;
+      --emerald: #146B66;
+      --emerald-light: #E4F3F2;
+      --emerald-dark: #0A433F;
+      --gold: #B38628;
+      --gold-light: #FDF6E2;
+      --gold-dark: #8C6415;
+      --terracotta: #A83A2A;
+      --terracotta-light: #FCECE9;
+      --olive: #475E3E;
+      
+      /* Logical Terms Color Matrix */
+      --term-s-bg: #EAF1FB;
+      --term-s-border: #99BCEB;
+      --term-s-text: #134B96;
+      
+      --term-m-bg: #E2F4F2;
+      --term-m-border: #7FC7BF;
+      --term-m-text: #0E5C57;
+      
+      --term-p-bg: #FCF4DF;
+      --term-p-border: #F7D480;
+      --term-p-text: #966708;
+
+      /* Typography & Shadows */
+      --text-main: #24292F;
+      --text-muted: #57606A;
+      --text-light: #8C959F;
+      --border-parchment: #DECFAF;
+      --border-subtle: #EBE1CC;
+      
+      --shadow-sm: 0 2px 5px rgba(20, 25, 35, 0.05);
+      --shadow-md: 0 6px 16px rgba(20, 25, 35, 0.08);
+      --shadow-lg: 0 14px 35px rgba(20, 25, 35, 0.12);
+      --shadow-emboss: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 3px 8px rgba(0, 0, 0, 0.07);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+    }
+
+    /* Dark Mode Theme */
+    body.dark-mode {
+      --bg-canvas: #090E17;
+      --bg-parchment: #121A27;
+      --bg-card: #162030;
+      --bg-card-alt: #1A2638;
+      --text-main: #E6EDF3;
+      --text-muted: #8B949E;
+      --text-light: #6E7681;
+      --border-parchment: #2C3C52;
+      --border-subtle: #202D40;
+      --gold-light: rgba(179, 134, 40, 0.15);
+      --emerald-light: rgba(20, 107, 102, 0.15);
+      --term-s-bg: #132238;
+      --term-s-border: #2D4C7A;
+      --term-m-bg: #0D2C2A;
+      --term-m-border: #1E615B;
+      --term-p-bg: #2B2310;
+      --term-p-border: #73541A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 10% 20%, rgba(179, 134, 40, 0.03) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(20, 107, 102, 0.03) 0%, transparent 40%);
+    }
+
+    .amiri-title {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+    }
+
+    .latin-font {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .cinzel-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       VINTAGE PARCHMENT, PIN & TAPE STYLING (INSPIRED BY PHOTOS 1 & 2)
+       ========================================================================== */
+    .parchment-sheet {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-parchment);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    /* Adhesive Tape Effect */
+    .tape-strip {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 110px;
+      height: 24px;
+      background: rgba(240, 230, 205, 0.82);
+      border: 1px dashed rgba(180, 160, 130, 0.5);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      z-index: 5;
+    }
+
+    /* Push-pin Ornament */
+    .push-pin {
+      position: absolute;
+      top: -9px;
+      left: 20px;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 35% 35%, #D4AF37, #8C6415);
+      border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+      z-index: 6;
+    }
+    .push-pin::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 5px;
+      height: 5px;
+      background: #FFF;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    /* Carved Stone Plaque Badge */
+    .carved-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FAF6EC, #EFE5D1);
+      border: 1px solid #CFC1A2;
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      color: #382E1E;
+      box-shadow: var(--shadow-emboss);
+    }
+    body.dark-mode .carved-plaque {
+      background: linear-gradient(135deg, #1C283B, #141E2D);
+      border-color: #384A63;
+      color: #E2D2B0;
+    }
+
+    /* Circular Vignette Portal (from Photo 2) */
+    .vignette-portal {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 5px rgba(179, 134, 40, 0.2), 0 8px 20px rgba(0,0,0,0.25);
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle, #2C3E50 0%, #0F1724 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+    }
+    .vignette-portal svg {
+      width: 80%;
+      height: 80%;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    }
+
+    /* Term Badges */
+    .term-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.4;
+      border-width: 1px;
+      border-style: solid;
+    }
+    .term-badge-s {
+      background: var(--term-s-bg);
+      border-color: var(--term-s-border);
+      color: var(--term-s-text);
+    }
+    .term-badge-m {
+      background: var(--term-m-bg);
+      border-color: var(--term-m-border);
+      color: var(--term-m-text);
+    }
+    .term-badge-p {
+      background: var(--term-p-bg);
+      border-color: var(--term-p-border);
+      color: var(--term-p-text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #B38628, #996515);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(179, 134, 40, 0.28);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #C49533, #AA7218);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(179, 134, 40, 0.38);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #146B66, #0D4E4A);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(20, 107, 102, 0.28);
+    }
+    .btn-emerald:hover {
+      background: linear-gradient(135deg, #19807A, #0F5A56);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(20, 107, 102, 0.38);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-parchment);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: rgba(179, 134, 40, 0.08);
+      border-color: var(--gold);
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== */
+    header.site-header {
+      background: var(--bg-parchment);
+      border-bottom: 2px solid var(--border-parchment);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-seal {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #146B66, #0F2038);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .logo-text-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+    body.dark-mode .logo-text-title {
+      color: #FBF4E2;
+    }
+    .logo-text-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation links */
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pill-link {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill-link:hover, .nav-pill-link.active {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       HERO BANNER: THE GATE OF ARISTOTELIAN & ISLAMIC LOGIC
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(180deg, var(--bg-parchment) 0%, rgba(245, 239, 235, 0.6) 100%);
+      padding: 50px 24px 60px 24px;
+      border-bottom: 1px solid var(--border-parchment);
+      text-align: center;
+      position: relative;
+    }
+    .hero-container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    .hero-badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    body.dark-mode .hero-title {
+      color: #F8F3E6;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 30px auto;
+      line-height: 1.7;
+    }
+    
+    /* 3D Isometric Visual Metaphor: The Three Term Pedestals (From Photo 3) */
+    .terms-visual-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin: 35px 0 25px 0;
+      flex-wrap: wrap;
+    }
+    .term-pedestal {
+      background: var(--bg-card);
+      border: 2px solid var(--border-parchment);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      width: 230px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .term-pedestal:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+    .term-pedestal.pedestal-s { border-top: 5px solid #134B96; }
+    .term-pedestal.pedestal-m { border-top: 5px solid #0E5C57; }
+    .term-pedestal.pedestal-p { border-top: 5px solid #B38628; }
+    
+    .pedestal-letter {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .pedestal-s .pedestal-letter { background: var(--term-s-bg); color: var(--term-s-text); border: 1px solid var(--term-s-border); }
+    .pedestal-m .pedestal-letter { background: var(--term-m-bg); color: var(--term-m-text); border: 1px solid var(--term-m-border); }
+    .pedestal-p .pedestal-letter { background: var(--term-p-bg); color: var(--term-p-text); border: 1px solid var(--term-p-border); }
+
+    .pedestal-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pedestal-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Term Connector Bridge */
+    .bridge-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+    .bridge-connector span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT CONTAINER & SECTIONS
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1260px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 35px;
+      position: relative;
+    }
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    body.dark-mode .section-title {
+      color: #FBF4E2;
+    }
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       FEATURE 1: LIVE INTERACTIVE SYLLOGISM SANDBOX & FALLACY DETECTOR
+       (What was missing for the student!)
+       ========================================================================== */
+    .sandbox-container {
+      background: var(--bg-parchment);
+      border: 2px solid var(--border-parchment);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 30px;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .sandbox-grid { grid-template-columns: 1fr; }
+    }
+
+    .sandbox-controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-group-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border-subtle);
+      padding-bottom: 8px;
+    }
+    body.dark-mode .control-group-title {
+      color: #E2D2B0;
+    }
+
+    .figures-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .figure-btn {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-parchment);
+      border-radius: var(--radius-sm);
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .figure-btn:hover {
+      border-color: var(--gold);
+    }
+    .figure-btn.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(179, 134, 40, 0.2);
+    }
+    .figure-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .figure-btn span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .premise-select-box {
+      margin-bottom: 16px;
+    }
+    .premise-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .form-select-logic {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-parchment);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Diagnosis Result Card */
+    .sandbox-diagnosis-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-parchment);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-badge-banner {
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .status-valid {
+      background: #E8F8F5;
+      border: 1px solid #7DCEA0;
+      color: #117864;
+    }
+    .status-invalid {
+      background: #FDEDEC;
+      border: 1px solid #F5B7B1;
+      color: #922B21;
+    }
+
+    .syllogism-structure-display {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 18px;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 2;
+    }
+    .syllogism-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+    .syllogism-conclusion-row {
+      border-bottom: none;
+      border-top: 2px solid var(--gold);
+      padding-top: 6px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Dynamic SVG Venn/Euler Container in Sandbox */
+    .sandbox-visual-viewer {
+      flex: 1;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       FEATURE 2: THE 4 FIGURES ARCHITECTURAL ATLAS (4 PAVILIONS)
+       ========================================================================== */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 60px;
+    }
+    @media (max-width: 860px) {
+      .figures-grid { grid-template-columns: 1fr; }
+    }
+
+    .figure-card {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-parchment);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .figure-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .figure-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    body.dark-mode .figure-title { color: #EADCB9; }
+
+    .figure-badge-pill {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+    }
+
+    .figure-rule-box {
+      background: rgba(179, 134, 40, 0.06);
+      border-right: 4px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .moods-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mood-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-parchment);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mood-chip:hover {
+      background: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       FEATURE 3: REDUCTION ENGINE & PROOFS (العكس، برهان الخُلف، الافتراض)
+       ========================================================================== */
+    .reduction-section {
+      background: var(--bg-parchment);
+      border: 2px solid var(--border-parchment);
+      border-radius: var(--radius-lg);
+      padding: 35px 30px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .tabs-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-parchment);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #FFF;
+      border-color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(20, 107, 102, 0.3);
+    }
+
+    .reduction-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .proof-step-box {
+      background: var(--bg-canvas);
+      border-right: 4px solid var(--emerald);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       FEATURE 4: THE SULLAM AL-MUNAWRAQ SCROLL (نظم السلم المنورق)
+       ========================================================================== */
+    .verses-scroll-container {
+      background: #FAF5E8;
+      border: 2px solid #D6C298;
+      border-radius: var(--radius-lg);
+      padding: 35px;
+      margin-bottom: 60px;
+      position: relative;
+      box-shadow: inset 0 0 40px rgba(179, 134, 40, 0.08), var(--shadow-md);
+    }
+    body.dark-mode .verses-scroll-container {
+      background: #141B26;
+      border-color: #3B4B61;
+    }
+
+    .verse-card {
+      background: #FFFDF9;
+      border: 1px solid #E5D5B3;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      position: relative;
+    }
+    body.dark-mode .verse-card {
+      background: #192333;
+      border-color: #2D3E54;
+    }
+
+    .verse-couplet {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #7A5210;
+      text-align: center;
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+    body.dark-mode .verse-couplet {
+      color: #F1D493;
+    }
+    .verse-commentary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-subtle);
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       FEATURE 5: DIAGNOSTIC QUIZ CHALLENGE (ميدان التدريب والاختبار)
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-parchment);
+      border: 2px solid var(--border-parchment);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 60px;
+    }
+    .quiz-question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .quiz-options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    @media (max-width: 680px) {
+      .quiz-options-list { grid-template-columns: 1fr; }
+    }
+    .quiz-option-btn {
+      padding: 12px 16px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-parchment);
+      border-radius: var(--radius-sm);
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+    }
+    .quiz-option-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+    .quiz-option-btn.selected {
+      background: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.correct {
+      background: #D4EFDF !important;
+      border-color: #27AE60 !important;
+      color: #196F3D !important;
+      font-weight: 700;
+    }
+    .quiz-option-btn.wrong {
+      background: #FADBD8 !important;
+      border-color: #E74C3C !important;
+      color: #922B21 !important;
+    }
+
+    /* ==========================================================================
+       FEATURE 6: EMBEDDED SLIDE VIEWER MODAL / DECK
+       ========================================================================== */
+    .deck-frame-container {
+      background: #0E1A2B;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+      margin-bottom: 60px;
+    }
+    .deck-top-bar {
+      background: #08111D;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(179, 134, 40, 0.3);
+    }
+    .deck-iframe {
+      width: 100%;
+      height: 640px;
+      border: none;
+      display: block;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--bg-parchment);
+      border-top: 2px solid var(--border-parchment);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  
+    /* ---------- Phones & small tablets (added) ---------- */
+    img, svg, video, canvas, iframe, embed, object { max-width: 100%; }
+    @media (max-width: 760px) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { overflow-wrap: break-word; }
+      button, select, input[type=text], input[type=search], input[type=email], input[type=number], input[type=file] { min-height: 44px; }
+      select, input[type=text], input[type=search], input[type=email], input[type=number] { font-size: 16px; max-width: 100%; }
+      table { max-width: 100%; }
+      .header-inner { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
+      .header-logo-group { min-width: 0; flex: 1 1 auto; }
+      .header-nav { order: 3; flex: 1 0 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+      .header-nav::-webkit-scrollbar { display: none; }
+      .nav-pill-link { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; white-space: nowrap; }
+      .header-actions { flex-wrap: wrap; gap: 6px; }
+      .header-actions .btn { min-height: 44px; min-width: 44px; }
+      .deck-top-bar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+      .deck-iframe { height: 70vh; height: 70dvh; }
+      .table-custom, .data-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html#/labs" target="_top" class="header-logo-group" title="العودة للمنصة الرئيسية">
+        <div class="logo-seal">ق</div>
+        <div>
+          <div class="logo-text-title">أكاديمية العلوم الشرعية والعقلية</div>
+          <div class="logo-text-sub">معهد المنطق الصوري • القياس الاقتراني الحملي</div>
+        </div>
+      </a>
+
+      <!-- Quick Section Links -->
+      <nav class="header-nav">
+        <a href="#foundations" class="nav-pill-link">المدخل والحدود</a>
+        <a href="#sandbox" class="nav-pill-link active">مختبر القياس</a>
+        <a href="#figures" class="nav-pill-link">الأشكال الأربعة</a>
+        <a href="#reduction" class="nav-pill-link">آلة الرد والبرهان</a>
+        <a href="#sullam" class="nav-pill-link">السلم المنورق</a>
+        <a href="#quiz" class="nav-pill-link">اختبار الإتقان</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- BILINGUAL TRANSLATION SWITCHER -->
+        <div style="display:inline-flex; align-items:center; gap:2px; background:rgba(0,0,0,0.05); padding:2px 6px; border-radius:6px; border:1px solid var(--border-parchment);">
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-left:3px;">الترجمة:</span>
+          <button type="button" id="siteLangRuBtn" class="btn btn-outline btn-sm" style="padding:2px 6px; font-size:0.75rem;" onclick="setPortalLanguage('ru')">🇷🇺 RU</button>
+          <button type="button" id="siteLangEnBtn" class="btn btn-outline btn-sm" style="padding:2px 6px; font-size:0.75rem;" onclick="setPortalLanguage('en')">🇬🇧 EN</button>
+        </div>
+        <a href="deck.html" target="_blank" class="btn btn-emerald btn-sm" title="عرض الشرائح المترجمة">
+          🖥️ الشرائح (32)
+        </a>
+        <a href="classical_logic_syllogism_ru.pptx" download class="btn btn-gold btn-sm" title="تحميل العرض باللغة الروسية (Скачать PPTX на русском)">
+          📥 PPTX (RU)
+        </a>
+        <a href="classical_logic_syllogism.pptx" download class="btn btn-outline btn-sm" title="Download PPTX in English">
+          📥 PPTX (EN)
+        </a>
+        <button id="themeToggleBtn" class="btn btn-outline btn-sm" title="تبديل المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO BANNER: THE ARCHITECTURE OF REASON
+       ========================================================================== -->
+  <section class="hero-banner" id="foundations">
+    <div class="tape-strip"></div>
+    <div class="hero-container">
+      <div class="hero-badge-row">
+        <span class="carved-plaque">🏛️ معهد المنطق الصوري والتقليدي</span>
+        <span class="carved-plaque">📜 مستند إلى متن «السلم المنورق» وشروحه</span>
+        <span class="carved-plaque">⚖️ القياس الاقتراني الحملي</span>
+      </div>
+
+      <h1 class="hero-title">الأشكال الأربعة للقياس المنطقي</h1>
+      <p class="hero-subtitle">
+        منظومة تعليمية متكاملة لفك شفرات الاستدلال الأرسطي والإسلامي: هندسة الحدود الثلاثة، استكشاف الضروب المنتجة الـ 19، محاكاة الرد ببرهان الخُلف والعكس المستوي، والتمثيل بدوائر أويلر ومخططات فَنّ.
+      </p>
+
+      <!-- 3D ISOMETRIC CONCEPTUAL PEDESTALS (FROM PHOTO 3) -->
+      <div class="terms-visual-row">
+        <!-- Minor Term S -->
+        <div class="term-pedestal pedestal-s">
+          <div class="pedestal-letter">S</div>
+          <div class="pedestal-name">الحد الأصغر (Minor)</div>
+          <div class="pedestal-desc">موضوع النتيجة الحتمية • يُذكر في المقدمة الصغرى ولا يتكرر في الكبرى.</div>
+        </div>
+
+        <!-- Connector Bridge -->
+        <div class="bridge-connector">
+          <span>يربط بينهما</span>
+          ⟷
+        </div>
+
+        <!-- Middle Term M -->
+        <div class="term-pedestal pedestal-m">
+          <div class="pedestal-letter">M</div>
+          <div class="pedestal-name">الحد الأوسط (Middle)</div>
+          <div class="pedestal-desc">«جسر البرهان وسر الإنتاج» • يتكرر في كلا المقدمتين ويختفي وجوباً في النتيجة.</div>
+        </div>
+
+        <!-- Connector Bridge -->
+        <div class="bridge-connector">
+          <span>يربط بينهما</span>
+          ⟷
+        </div>
+
+        <!-- Major Term P -->
+        <div class="term-pedestal pedestal-p">
+          <div class="pedestal-letter">P</div>
+          <div class="pedestal-name">الحد الأكبر (Major)</div>
+          <div class="pedestal-desc">محمول النتيجة الحتمية • يُذكر في المقدمة الكبرى التي تحدد القانون العام.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:14px; margin-top:20px;">
+        <a href="#sandbox" class="btn btn-emerald">⚖️ فتح مختبر القياس التفاعلي</a>
+        <a href="#figures" class="btn btn-outline">🏛️ استكشاف الأشكال الأربعة</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+
+    <!-- ==========================================================================
+         SECTION 1: INTERACTIVE SYLLOGISM SANDBOX & FALLACY DETECTOR
+         (What the student was missing!)
+         ========================================================================== -->
+    <section id="sandbox" style="margin-bottom:60px;">
+      <div class="section-title-wrap">
+        <span class="carved-plaque">🔬 الأداة التفاعلية الحية</span>
+        <h2 class="section-title">مختبر القياس المنطقي وكاشف المغالطات</h2>
+        <p class="section-lead">
+          اختر الشكل المطلوب ونوع المقدمتين، ودع المختبر يحلل صلاحية القياس فورياً: يحدد لك هل القياس منتج أم عقيم، ويكشف علّة العقم أو اسم الضرب المنتج مع النتيجة والتمثيل الهندسي.
+        </p>
+      </div>
+
+      <div class="sandbox-container parchment-sheet">
+        <div class="push-pin"></div>
+        <div class="sandbox-grid">
+          
+          <!-- CONTROLS COLUMN -->
+          <div class="sandbox-controls-card">
+            <div class="control-group-title">1. اختر شكل القياس (موضع الحد الأوسط M)</div>
+            <div class="figures-selector-grid">
+              <div class="figure-btn active" data-fig="1" onclick="selectSandboxFigure(1)">
+                <strong>الشكل 1</strong>
+                <span>M-P / S-M</span>
+              </div>
+              <div class="figure-btn" data-fig="2" onclick="selectSandboxFigure(2)">
+                <strong>الشكل 2</strong>
+                <span>P-M / S-M</span>
+              </div>
+              <div class="figure-btn" data-fig="3" onclick="selectSandboxFigure(3)">
+                <strong>الشكل 3</strong>
+                <span>M-P / M-S</span>
+              </div>
+              <div class="figure-btn" data-fig="4" onclick="selectSandboxFigure(4)">
+                <strong>الشكل 4</strong>
+                <span>P-M / M-S</span>
+              </div>
+            </div>
+
+            <div class="control-group-title">2. اختر نوع المقدمة الكبرى (Major Premise)</div>
+            <div class="premise-select-box">
+              <select id="sandboxMajorSelect" class="form-select-logic" onchange="evaluateSandboxSyllogism()">
+                <option value="A">A — موجبة كلية (كل M هو P / كل P هو M)</option>
+                <option value="E">E — سالبة كلية (لا شيء من M هو P / لا شيء من P هو M)</option>
+                <option value="I">I — موجبة جزئية (بعض M هو P / بعض P هو P)</option>
+                <option value="O">O — سالبة جزئية (بعض M ليس P / بعض P ليس M)</option>
+              </select>
+            </div>
+
+            <div class="control-group-title">3. اختر نوع المقدمة الصغرى (Minor Premise)</div>
+            <div class="premise-select-box">
+              <select id="sandboxMinorSelect" class="form-select-logic" onchange="evaluateSandboxSyllogism()">
+                <option value="A">A — موجبة كلية (كل S هو M / كل M هو S)</option>
+                <option value="E">E — سالبة كلية (لا شيء من S هو M / لا شيء من M هو S)</option>
+                <option value="I">I — موجبة جزئية (بعض S هو M / بعض M هو S)</option>
+                <option value="O">O — سالبة جزئية (بعض S ليس M / بعض M ليس S)</option>
+              </select>
+            </div>
+
+            <!-- Pre-loaded Preset Moods -->
+            <div class="control-group-title">أمثلة سريعة جاهزة للاختبار</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="setSandboxPreset(1, 'A', 'A')">Barbara (AAA-1)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="setSandboxPreset(2, 'E', 'A')">Cesare (EAE-2)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="setSandboxPreset(3, 'A', 'A')">Darapti (AAI-3)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="setSandboxPreset(2, 'A', 'O')">Baroco (AOO-2)</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="setSandboxPreset(1, 'E', 'E')" style="color:var(--terracotta);">عقيم: سالبتان</button>
+            </div>
+          </div>
+
+          <!-- DIAGNOSIS & VISUALIZATION COLUMN -->
+          <div class="sandbox-diagnosis-card" id="sandboxDiagnosisBox">
+            <!-- Dynamically injected by JS -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: THE 4 FIGURES ARCHITECTURAL ATLAS
+         ========================================================================== -->
+    <section id="figures" style="margin-bottom:60px;">
+      <div class="section-title-wrap">
+        <span class="carved-plaque">🏛️ الأطلس التعليمي المقارن</span>
+        <h2 class="section-title">أروقة الأشكال الأربعة وقوانينها</h2>
+        <p class="section-lead">
+          يتحدد شكل القياس بموضع «الحد الأوسط M» في المقدمتين. إليك الأروقة الأربعة بشروط إنتاجها الخاصة والضروب الـ 19 المنتجة:
+        </p>
+      </div>
+
+      <div class="figures-grid">
+        
+        <!-- FIGURE 1 -->
+        <div class="figure-card">
+          <div class="push-pin"></div>
+          <div class="figure-header">
+            <div>
+              <span class="figure-badge-pill">الشكل الأول • الرئيس</span>
+              <h3 class="figure-title">ميزان الفطرة والكمال</h3>
+            </div>
+            <div style="font-family:'Cinzel', serif; font-size:1.6rem; color:var(--gold); font-weight:700;">FIG. I</div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+            <strong>موضع الحد الأوسط:</strong> محمول في المقدمة الصغرى (<span class="term-badge term-badge-s">S</span>–<span class="term-badge term-badge-m">M</span>)، موضوع في المقدمة الكبرى (<span class="term-badge term-badge-m">M</span>–<span class="term-badge term-badge-p">P</span>).
+          </p>
+          <div class="figure-rule-box">
+            <strong>شرطا الإنتاج:</strong> 1) إيجاب الصغرى (ليندرج الأصغر في الأوسط). 2) كلية الكبرى (ليشمل الحكم جميع أفراد الأوسط).
+          </div>
+          <div style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-top:8px;">الضروب المنتجة الـ 4 (ينتج المطالب الأربعة A, E, I, O):</div>
+          <div class="moods-chip-wrap">
+            <span class="mood-chip" onclick="setSandboxPreset(1, 'A', 'A')">Barbara (AAA) ➔ كل S هو P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(1, 'E', 'A')">Celarent (EAE) ➔ لا شيء من S هو P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(1, 'A', 'I')">Darii (AII) ➔ بعض S هو P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(1, 'E', 'I')">Ferio (EIO) ➔ بعض S ليس P</span>
+          </div>
+        </div>
+
+        <!-- FIGURE 2 -->
+        <div class="figure-card">
+          <div class="push-pin"></div>
+          <div class="figure-header">
+            <div>
+              <span class="figure-badge-pill">الشكل الثاني • التمييز</span>
+              <h3 class="figure-title">ميزان السلب والاختلاف</h3>
+            </div>
+            <div style="font-family:'Cinzel', serif; font-size:1.6rem; color:var(--gold); font-weight:700;">FIG. II</div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+            <strong>موضع الحد الأوسط:</strong> محمول في كلا المقدمتين (<span class="term-badge term-badge-p">P</span>–<span class="term-badge term-badge-m">M</span>) و (<span class="term-badge term-badge-s">S</span>–<span class="term-badge term-badge-m">M</span>).
+          </p>
+          <div class="figure-rule-box">
+            <strong>شرطا الإنتاج:</strong> 1) اختلاف المقدمتين في الكيف (إحداهما موجبة والأخرى سالبة). 2) كلية الكبرى.
+            <br><em>⚡ نتيجته سالبة دائماً لأن النتيجة تتبع أخس المقدمتين.</em>
+          </div>
+          <div style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-top:8px;">الضروب المنتجة الـ 4 (لا ينتج إلا السوالب):</div>
+          <div class="moods-chip-wrap">
+            <span class="mood-chip" onclick="setSandboxPreset(2, 'E', 'A')">Cesare (EAE) ➔ لا شيء من S هو P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(2, 'A', 'E')">Camestres (AEE) ➔ لا شيء من S هو P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(2, 'E', 'I')">Festino (EIO) ➔ بعض S ليس P</span>
+            <span class="mood-chip" onclick="setSandboxPreset(2, 'A', 'O')">Baroco (AOO) ➔ بعض S ليس P</span>
+          </div>
+        </div>
+
+        <!-- FIGURE 3 -->
+        <div class="figure-card">
+          <div class="push-pin"></div>
+          <div class="figure-header">
+            <div>
+              <span class="figure-badge-pill">الشكل الثالث • الجزئيات</span>
+              <h3 class="figure-title">ميزان الأمثلة والخواص</h3>
+            </div>
+            <div style="font-family:'Cinzel', serif; font-size:1.6rem; color:var(--gold); font-weight:700;">FIG. III</div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+            <strong>موضع الحد الأوسط:</strong> موضوع في كلا المقدمتين (<span class="term-badge term-badge-m">M</span>–<span class="term-badge term-badge-p">P</span>) و (<span class="term-badge term-badge-m">M</span>–<span class="term-badge term-badge-s">S</span>).
+          </p>
+          <div class="figure-rule-box">
+            <strong>شرطا الإنتاج:</strong> 1) إيجاب الصغرى. 2) أن تكون إحدى مقدمتيه كلية.
+            <br><em>⚡ نتيجته جزئية دائماً (I أو O) لمنع الاستغراق غير المشروع للأصغر.</em>
+          </div>
+          <div style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-top:8px;">الضروب المنتجة الـ 6 (أكثر الأشكال ضروباً منتجة):</div>
+          <div class="moods-chip-wrap">
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'A', 'A')">Darapti (AAI)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'E', 'A')">Felapton (EAO)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'I', 'A')">Disamis (IAI)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'A', 'I')">Datisi (AII)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'O', 'A')">Bocardo (OAO)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(3, 'E', 'I')">Ferison (EIO)</span>
+          </div>
+        </div>
+
+        <!-- FIGURE 4 -->
+        <div class="figure-card">
+          <div class="push-pin"></div>
+          <div class="figure-header">
+            <div>
+              <span class="figure-badge-pill">الشكل الرابع • المعكوس</span>
+              <h3 class="figure-title">ميزان العكس والتعقيد</h3>
+            </div>
+            <div style="font-family:'Cinzel', serif; font-size:1.6rem; color:var(--gold); font-weight:700;">FIG. IV</div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+            <strong>موضع الحد الأوسط:</strong> موضوع في الصغرى ومحمول في الكبرى (<span class="term-badge term-badge-p">P</span>–<span class="term-badge term-badge-m">M</span>) و (<span class="term-badge term-badge-m">M</span>–<span class="term-badge term-badge-s">S</span>).
+          </p>
+          <div class="figure-rule-box">
+            <strong>شرطا الإنتاج:</strong> عدم اجتماع الخستين (السلب والجزئية) إلا إذا كانت الكبرى موجبة فتشترط كلية الصغرى، أو كانت الصغرى سالبة فتشترط كلية الكبرى.
+          </div>
+          <div style="font-size:0.85rem; font-weight:600; color:var(--primary); margin-top:8px;">الضروب المنتجة الـ 5 (أبعد الأشكال عن الطبع):</div>
+          <div class="moods-chip-wrap">
+            <span class="mood-chip" onclick="setSandboxPreset(4, 'A', 'A')">Bramantip (AAI)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(4, 'A', 'E')">Camenes (AEE)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(4, 'I', 'A')">Dimaris (IAI)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(4, 'E', 'A')">Fesapo (EAO)</span>
+            <span class="mood-chip" onclick="setSandboxPreset(4, 'E', 'I')">Fresison (EIO)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: REDUCTION ENGINE & PROOFS (العكس، برهان الخُلف، الافتراض)
+         ========================================================================== -->
+    <section id="reduction" class="reduction-section parchment-sheet">
+      <div class="tape-strip"></div>
+      <div class="section-title-wrap">
+        <span class="carved-plaque">🔄 منهاج الرد والبرهان الصوري</span>
+        <h2 class="section-title">طرق الرد إلى الشكل الأول (Reduction)</h2>
+        <p class="section-lead">
+          لما كان الشكل الأول بيّناً بذاته لا يحتاج إلى برهان، وجب رد سائر الأشكال الثلاثة إليه لإثبات لزوم نتائجها. اختر الطريقة للاطلاع على البرهان التفاعلي:
+        </p>
+      </div>
+
+      <div class="tabs-nav">
+        <button type="button" class="tab-btn active" onclick="switchReductionTab('conversion')">1. العكس المستوي (Simple Conversion)</button>
+        <button type="button" class="tab-btn" onclick="switchReductionTab('absurdum')">2. برهان الخُلف (Reductio ad Absurdum)</button>
+        <button type="button" class="tab-btn" onclick="switchReductionTab('ecthesis')">3. طريقة الافتراض (Ecthesis)</button>
+      </div>
+
+      <!-- TAB 1: CONVERSION -->
+      <div id="tab-conversion" class="reduction-card">
+        <h3 style="font-family:'Amiri',serif; color:var(--primary); margin-bottom:12px; font-size:1.3rem;">
+          الرد المباشر بالعكس المستوي (Cesare ➔ Celarent)
+        </h3>
+        <p style="margin-bottom:14px; font-size:0.95rem;">
+          في ضرب <strong>Cesare (EAE-2)</strong>: المقدمة الكبرى سالبة كلية: «لا شيء من P هو M». بعكسها مستوياً تصير: «لا شيء من M هو P». وبإبقائها مع الصغرى: «كل S هو M»، نحصل على قياس من <strong>الشكل الأول (ضرب Celarent)</strong> ينتج مباشرة: «لا شيء من S هو P».
+        </p>
+        <div class="proof-step-box">
+          <strong>الخطوة 1:</strong> الأصل في الشكل الثاني: الكبرى (E): لا شيء من الحجر بناطق • الصغرى (A): كل إنسان ناطق.
+        </div>
+        <div class="proof-step-box">
+          <strong>الخطوة 2:</strong> نعكس الكبرى بالعكس المستوي: (E) تنعكس إلى كنفسها (E): «لا شيء من الناطق بحجر».
+        </div>
+        <div class="proof-step-box">
+          <strong>الخطوة 3:</strong> نركب القياس الجديد في الشكل الأول:
+          <br>• كبرى: لا شيء من الناطق بحجر (M–P).
+          <br>• صغرى: كل إنسان ناطق (S–M).
+          <br>∴ النتيجة قطعية بحكم ضرب سيلارنت: «لا شيء من الإنسان بحجر». وهو المطلوب إثباته! $\blacksquare$
+        </div>
+      </div>
+
+      <!-- TAB 2: REDUCTIO AD ABSURDUM -->
+      <div id="tab-absurdum" class="reduction-card" style="display:none;">
+        <h3 style="font-family:'Amiri',serif; color:var(--primary); margin-bottom:12px; font-size:1.3rem;">
+          البرهان غير المباشر: برهان الخُلف (Baroco ➔ Barbara)
+        </h3>
+        <p style="margin-bottom:14px; font-size:0.95rem;">
+          ضرب <strong>Baroco (AOO-2)</strong> لا يمكن رده بالعكس المستوي لأن السالبة الجزئية (O) لا عكس لها! لذلك نلجأ إلى برهان الخُلف بفرض كذب النتيجة:
+        </p>
+        <div class="proof-step-box">
+          <strong>الأصل الممنوح:</strong> كبرى (A): كل P هو M • صغرى (O): بعض S ليس M • ∴ النتيجة المدعاة: بعض S ليس P (O).
+        </div>
+        <div class="proof-step-box">
+          <strong>الخطوة 1 (فرض النقيض):</strong> نفرض أن النتيجة كاذبة. إذا كذبت (بعض S ليس P) صدق نقيضها حتماً: <strong>«كل S هو P» (A)</strong>.
+        </div>
+        <div class="proof-step-box">
+          <strong>الخطوة 2 (التركيب في الشكل الأول):</strong> نجعل هذا الفرض صغرى لكبرى الأصل الصادقة:
+          <br>• كبرى أصلية (A): كل P هو M.
+          <br>• صغرى مفترضة (A): كل S هو P.
+        </div>
+        <div class="proof-step-box" style="border-right-color:var(--terracotta); background:#FFF5F5;">
+          <strong>الخطوة 3 (ظهور المحال!):</strong> ينتج بضرب باربرا (AAA-1): <strong>«كل S هو M»</strong>!
+          <br>وهذا يناقض صغرى الأصل الصادقة بالضرورة: «بعض S ليس M»!
+          <br>وحيث إن اجتماع النقيضين باطل، والمقدمة الأصلية حق، فالمحال نشأ من فرضنا، <strong>فالفرض باطل وتثبت النتيجة الأصلية (بعض S ليس P) قطعاً</strong>. $\blacksquare$
+        </div>
+      </div>
+
+      <!-- TAB 3: ECTHESIS -->
+      <div id="tab-ecthesis" class="reduction-card" style="display:none;">
+        <h3 style="font-family:'Amiri',serif; color:var(--primary); margin-bottom:12px; font-size:1.3rem;">
+          طريقة الافتراض عند الشيخ الرئيس ابن سينا (Ecthesis)
+        </h3>
+        <p style="margin-bottom:14px; font-size:0.95rem;">
+          تعتمد طريقة الافتراض (الافتراض والتعيين) على عزل فرد معيّن أو جماعة جزئية (نسميها $C$) يصدق عليها كلا الوصفين:
+        </p>
+        <div class="proof-step-box">
+          <strong>التطبيق على ضرب Darapti (AAI-3):</strong> الكبرى: كل M هو P • الصغرى: كل M هو S.
+        </div>
+        <div class="proof-step-box">
+          <strong>الخطوة:</strong> بما أن $M$ ليس فارغاً (مفهوم حقيقي)، نفرض فرداً معيناً منه اسمه $d$.
+          <br>فيكون $d$ موصوفاً بأنه $P$ (من الكبرى)، وموصوفاً بأنه $S$ (من الصغرى).
+          <br>∴ هذا الفرد المعين $d$ هو $S$ وهو في نفس الوقت $P$.
+          <br>∴ يلزم بالضرورة أن: <strong>«بعض S هو P»</strong>. وهو المطلوب بالافتراض! $\blacksquare$
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 4: THE SULLAM AL-MUNAWRAQ SCROLL
+         ========================================================================== -->
+    <section id="sullam" class="verses-scroll-container">
+      <div class="tape-strip"></div>
+      <div class="section-title-wrap">
+        <span class="carved-plaque">📜 التوثيق من عيون المتون التعليمية</span>
+        <h2 class="section-title">منظومة «السلم المنورق» للإمام الأخضري</h2>
+        <p class="section-lead">
+          الأبيات المحققة في بيان الأشكال الأربعة وشروط إنتاجها من نظم الشيخ عبد الرحمن الأخضري (ت 983 هـ):
+        </p>
+      </div>
+
+      <!-- VERSE 1 -->
+      <div class="verse-card">
+        <div class="verse-couplet">
+          «الشَّكْلُ عِنْدَهُمْ هُوَ الْهَيْئَةُ الْحَاصِلَهْ ... مِنْ غَيْرِ أَنْ تُعْتَبَرَ السُّورِيَّهْ»
+          <br>
+          «مِنْ حَمْلٍ أَوْ وَضْعٍ لِذَا الْأَوْسَطِ فِي ... مَقَامِهِ، فَهْيَ أَرْبَعٌ تُفِي»
+        </div>
+        <div class="verse-commentary">
+          <strong>الشرح والتقريب:</strong> يُعرّف الناظم «الشكل» بأنه الهيئة التركيبية للقياس الناشئة عن موضع الحد الأوسط من حيث الحمل والوضع في المقدمتين، دون النظر إلى كون القضية كلية أو جزئية أو موجبة أو سالبة (فذلك هو الضرب لا الشكل).
+        </div>
+      </div>
+
+      <!-- VERSE 2 -->
+      <div class="verse-card">
+        <div class="verse-couplet">
+          «حَمْلٌ بِصُغْرَى، وَضْعُهُ بِكُبْرَى ... يُدْعَى بِشَكْلٍ أَوَّلٍ وَيُدْرَى»
+          <br>
+          «وَحَمْلُهُ فِي الْكُلِّ ثَانٍ، وَعُكِسْ ... فِي ثَالِثٍ، وَرَابِعٌ قَدِ انْتَكَسْ»
+        </div>
+        <div class="verse-commentary">
+          <strong>الشرح والتقريب:</strong> ضابط الأشكال الأربعة في بيتين: 
+          1) الشكل الأول: الأوسط محمول في الصغرى موضوع في الكبرى. 
+          2) الشكل الثاني: الأوسط محمول في كلتا المقدمتين. 
+          3) الشكل الثالث: عكس الثاني (موضوع في كلتيهما). 
+          4) الشكل الرابع: انتكس عن الأول (موضوع في الصغرى محمول في الكبرى).
+        </div>
+      </div>
+
+      <!-- VERSE 3 -->
+      <div class="verse-card">
+        <div class="verse-couplet">
+          «فَحَيْثُمَا يُوجَدُ فَهْوَ مُنْتِجُ ... بِشَرْطِ إِيجَابٍ لِصُغْرَى تُوجَدُ»
+          <br>
+          «وَكُلِّيَّةِ الْكُبْرَى الَّتِي تُعْتَمَدُ ... وَالثَّانِ أَنْ يَخْتَلِفَا فِي الْكَيْفِ مَعْ»
+          <br>
+          «كُلِّيَّةِ الْكُبْرَى، وَشَرْطُ الثَّالِثِ: ... إِيجَابُ صُغْرَاهُ وَأَنْ تَرَى الْكُلِّيَّهْ فِي إِحْدَى الْمُقَدِّمَتَيْنِ كَافِيَهْ»
+        </div>
+        <div class="verse-commentary">
+          <strong>الشرح والتقريب:</strong> بيان شروط الإنتاج الخاصة للأشكال الثلاثة الأولى: الأول (إيجاب الصغرى وكلية الكبرى)، الثاني (اختلاف الكيف وكلية الكبرى)، الثالث (إيجاب الصغرى وكلية إحدى المقدمتين).
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: DIAGNOSTIC QUIZ CHALLENGE (ميدان التدريب والاختبار)
+         ========================================================================== -->
+    <section id="quiz" class="quiz-card parchment-sheet">
+      <div class="push-pin"></div>
+      <div class="section-title-wrap">
+        <span class="carved-plaque">⚔️ ميدان الاختبار والتحقق</span>
+        <h2 class="section-title">اختبار الإتقان وكشف صلاحية الأقيسة</h2>
+        <p class="section-lead">
+          أجب عن الأسئلة التطبيقية التالية لتختبر قدرتك على استخراج الحدود، تمييز الأشكال، وحكم الإنتاج:
+        </p>
+      </div>
+
+      <div id="quizContainer">
+        <!-- Injected dynamically by JS -->
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn btn-gold" onclick="resetQuiz()">🔄 إعادة المحاولة</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: EMBEDDED 32-SLIDE ACADEMIC DECK VIEWER & DOWNLOAD
+         ========================================================================== -->
+    <section id="slides" class="deck-frame-container">
+      <div class="deck-top-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="color:var(--gold); font-size:1.2rem;">🖥️</span>
+          <strong style="color:#FFF; font-family:'Amiri',serif; font-size:1.15rem;">العرض التقديمي الكامل (32 شريحة بتنسيق الشاشة العريضة)</strong>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="classical_logic_syllogism_ru.pptx" download class="btn btn-gold btn-sm" title="تحميل بالروسية">📥 PPTX (RU)</a>
+          <a href="classical_logic_syllogism.pptx" download class="btn btn-outline btn-sm" style="color:#FFF; border-color:rgba(255,255,255,0.4);" title="Download in English">📥 PPTX (EN)</a>
+          <button type="button" class="btn btn-outline btn-sm" style="color:#FFF; border-color:rgba(255,255,255,0.4);" onclick="toggleDeckFullscreen()">⛶ ملء الشاشة</button>
+        </div>
+      </div>
+      <iframe id="embeddedDeckIframe" src="deck.html" class="deck-iframe" title="عرض الشرائح التفاعلي"></iframe>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width:900px; margin:0 auto;">
+      <p style="font-family:'Amiri',serif; font-size:1.1rem; color:var(--primary); margin-bottom:6px;">
+        أكاديمية العلوم الشرعية والعقلية • معهد المنطق الصوري ومناهج الاستدلال
+      </p>
+      <p>
+        تم بناء هذا النظام لتمكين دارسي المنطق من بناء الملكة الصورية عبر المزاوجة بين عبارات المتون التراثية وأحدث وسائل التوضيح الهندسي والتفاعلي.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       LOGIC JAVASCRIPT ENGINE: SYLLOGISM VALIDATOR, VENN GENERATOR & QUIZ
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       SYLLOGISTIC DATABASE: 19 VALID MOODS & RULES
+       ========================================================================== */
+    const VALID_MOODS_DATA = {
+      // FIGURE 1 (M-P, S-M) -> Major Premise, Minor Premise
+      1: {
+        "AA": { mood: "Barbara", conclusion: "A", nameAr: "باربرا", descAr: "ينتج موجبة كلية: كل S هو P", valid: true },
+        "EA": { mood: "Celarent", conclusion: "E", nameAr: "سيلارنت", descAr: "ينتج سالبة كلية: لا شيء من S هو P", valid: true },
+        "AI": { mood: "Darii", conclusion: "I", nameAr: "داريي", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "EI": { mood: "Ferio", conclusion: "O", nameAr: "فيريو", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true }
+      },
+      // FIGURE 2 (P-M, S-M)
+      2: {
+        "EA": { mood: "Cesare", conclusion: "E", nameAr: "سيزاري", descAr: "ينتج سالبة كلية: لا شيء من S هو P", valid: true },
+        "AE": { mood: "Camestres", conclusion: "E", nameAr: "كاميستريس", descAr: "ينتج سالبة كلية: لا شيء من S هو P", valid: true },
+        "EI": { mood: "Festino", conclusion: "O", nameAr: "فيستينو", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true },
+        "AO": { mood: "Baroco", conclusion: "O", nameAr: "باروكو", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true }
+      },
+      // FIGURE 3 (M-P, M-S)
+      3: {
+        "AA": { mood: "Darapti", conclusion: "I", nameAr: "دارابتي", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "EA": { mood: "Felapton", conclusion: "O", nameAr: "فيلابتون", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true },
+        "IA": { mood: "Disamis", conclusion: "I", nameAr: "ديساميس", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "AI": { mood: "Datisi", conclusion: "I", nameAr: "داتيسي", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "OA": { mood: "Bocardo", conclusion: "O", nameAr: "بوكاردو", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true },
+        "EI": { mood: "Ferison", conclusion: "O", nameAr: "فيريسون", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true }
+      },
+      // FIGURE 4 (P-M, M-S)
+      4: {
+        "AA": { mood: "Bramantip", conclusion: "I", nameAr: "برامانتيب", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "AE": { mood: "Camenes", conclusion: "E", nameAr: "كامينيس", descAr: "ينتج سالبة كلية: لا شيء من S هو P", valid: true },
+        "IA": { mood: "Dimaris", conclusion: "I", nameAr: "ديماريس", descAr: "ينتج موجبة جزئية: بعض S هو P", valid: true },
+        "EA": { mood: "Fesapo", conclusion: "O", nameAr: "فيسابو", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true },
+        "EI": { mood: "Fresison", conclusion: "O", nameAr: "فريزيسون", descAr: "ينتج سالبة جزئية: بعض S ليس P", valid: true }
+      }
+    };
+
+    
+    let portalLang = localStorage.getItem('portal_lang') || 'ru';
+
+    function setPortalLanguage(lang) {
+      portalLang = lang;
+      localStorage.setItem('portal_lang', lang);
+
+      const ruBtn = document.getElementById("siteLangRuBtn");
+      const enBtn = document.getElementById("siteLangEnBtn");
+      if (ruBtn) ruBtn.classList.toggle("active", lang === 'ru');
+      if (enBtn) enBtn.classList.toggle("active", lang === 'en');
+
+      document.body.classList.toggle("portal-lang-ru", lang === 'ru');
+      document.body.classList.toggle("portal-lang-en", lang === 'en');
+
+      evaluateSandboxSyllogism();
+      renderQuiz();
+
+      // Forward to embedded deck iframe if loaded
+      const iframe = document.getElementById("embeddedDeckIframe");
+      if (iframe && iframe.contentWindow && iframe.contentWindow.setLanguage) {
+        iframe.contentWindow.setLanguage(lang);
+      }
+    }
+
+    let sandboxCurrentFigure = 1;
+
+    function selectSandboxFigure(fig) {
+      sandboxCurrentFigure = fig;
+      document.querySelectorAll(".figure-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.fig) === fig);
+      });
+      evaluateSandboxSyllogism();
+    }
+
+    function setSandboxPreset(fig, major, minor) {
+      sandboxCurrentFigure = fig;
+      document.querySelectorAll(".figure-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.fig) === fig);
+      });
+      document.getElementById("sandboxMajorSelect").value = major;
+      document.getElementById("sandboxMinorSelect").value = minor;
+      evaluateSandboxSyllogism();
+      document.getElementById("sandbox").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function evaluateSandboxSyllogism() {
+      const fig = sandboxCurrentFigure;
+      const maj = document.getElementById("sandboxMajorSelect").value;
+      const min = document.getElementById("sandboxMinorSelect").value;
+      const key = maj + min;
+
+      const figMoods = VALID_MOODS_DATA[fig];
+      const match = figMoods && figMoods[key];
+
+      const diagBox = document.getElementById("sandboxDiagnosisBox");
+
+      // Textual representation of premises based on Figure
+      let majText = "", minText = "";
+      if (fig === 1) {
+        // M-P, S-M
+        majText = getPremiseText(maj, "M", "P");
+        minText = getPremiseText(min, "S", "M");
+      } else if (fig === 2) {
+        // P-M, S-M
+        majText = getPremiseText(maj, "P", "M");
+        minText = getPremiseText(min, "S", "M");
+      } else if (fig === 3) {
+        // M-P, M-S
+        majText = getPremiseText(maj, "M", "P");
+        minText = getPremiseText(min, "M", "S");
+      } else if (fig === 4) {
+        // P-M, M-S
+        majText = getPremiseText(maj, "P", "M");
+        minText = getPremiseText(min, "M", "S");
+      }
+
+      if (match) {
+        const concText = getPremiseText(match.conclusion, "S", "P");
+        const statusLabel = (portalLang === 'ru') 
+          ? `✓ Правильный и продуктивный силлогизм (${match.mood})` 
+          : `✓ ضرب صحيح ومنتج (Valid Mood: ${match.mood})`;
+        const titleMaj = (portalLang === 'ru') ? "Большая посылка (الكبرى)" : "المقدمة الكبرى";
+        const titleMin = (portalLang === 'ru') ? "Меньшая посылка (الصغرى)" : "المقدمة الصغرى";
+        const titleConc = (portalLang === 'ru') ? "Заключение ∴ (النتيجة)" : "النتيجة الحتمية ∴";
+        const descText = (portalLang === 'ru')
+          ? `Модус <strong>«${match.mood}»</strong> (${match.nameAr}). ${match.descAr}. Заключение: <strong>${concText}</strong>.`
+          : `يُعرف هذا الضرب بـ <strong>«${match.nameAr}»</strong> (${match.mood}). ${match.descAr}.`;
+
+        diagBox.innerHTML = `
+          <div class="status-badge-banner status-valid">
+            <span>${statusLabel}</span>
+            <span class="latin-font">${match.mood} (${key}-${fig})</span>
+          </div>
+
+          <div class="syllogism-structure-display">
+            <div class="syllogism-row">
+              <span><strong>${titleMaj}:</strong> ${majText}</span>
+              <span class="latin-font">(${maj})</span>
+            </div>
+            <div class="syllogism-row">
+              <span><strong>${titleMin}:</strong> ${minText}</span>
+              <span class="latin-font">(${min})</span>
+            </div>
+            <div class="syllogism-row syllogism-conclusion-row">
+              <span><strong>${titleConc}:</strong> ${concText}</span>
+              <span class="latin-font">(${match.conclusion})</span>
+            </div>
+          </div>
+
+          <div style="background:var(--emerald-light); border-right:4px solid var(--emerald); padding:10px 14px; border-radius:4px; font-size:0.9rem; margin-bottom:14px;">
+            ${descText}
+          </div>
+
+          <div class="sandbox-visual-viewer">
+            ${generateSimpleSvgDiagram(fig, match.conclusion)}
+          </div>
+        `;
+      } else {
+        // Determine specific fallacy / rule violation
+        const fallacy = diagnoseFallacy(fig, maj, min);
+        diagBox.innerHTML = `
+          <div class="status-badge-banner status-invalid">
+            <span>✕ ضرب عقيم وغير منتج (Invalid Syllogism)</span>
+            <span class="latin-font">${key}-${fig} (Fallacious)</span>
+          </div>
+
+          <div class="syllogism-structure-display">
+            <div class="syllogism-row">
+              <span><strong>المقدمة الكبرى:</strong> ${majText}</span>
+              <span class="latin-font">(${maj})</span>
+            </div>
+            <div class="syllogism-row">
+              <span><strong>المقدمة الصغرى:</strong> ${minText}</span>
+              <span class="latin-font">(${min})</span>
+            </div>
+            <div class="syllogism-row syllogism-conclusion-row" style="color:var(--terracotta); border-top-color:var(--terracotta);">
+              <span><strong>النتيجة:</strong> لا تلزم أي نتيجة منطقية بالضرورة (عقيم)</span>
+              <span>✕</span>
+            </div>
+          </div>
+
+          <div style="background:var(--terracotta-light); border-right:4px solid var(--terracotta); padding:12px 14px; border-radius:4px; font-size:0.92rem; line-height:1.6; margin-bottom:14px;">
+            <strong style="color:var(--terracotta);">تشخيص علة العقم:</strong>
+            <br>${fallacy}
+          </div>
+
+          <div class="sandbox-visual-viewer" style="background:#FFF9F8;">
+            <div style="text-align:center; color:var(--text-muted); font-size:0.88rem;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" style="margin-bottom:6px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <div>انقطاع الربط البرهاني بين الطرفين — لا تمثيل هندسي لضرب عقيم</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function getPremiseText(type, sTerm, pTerm) {
+      const sSpan = `<span class="term-badge ${sTerm==='S'?'term-badge-s':sTerm==='M'?'term-badge-m':'term-badge-p'}">${sTerm}</span>`;
+      const pSpan = `<span class="term-badge ${pTerm==='S'?'term-badge-s':pTerm==='M'?'term-badge-m':'term-badge-p'}">${pTerm}</span>`;
+      
+      switch(type) {
+        case 'A': return `كل ${sSpan} هو ${pSpan} (موجبة كلية)`;
+        case 'E': return `لا شيء من ${sSpan} هو ${pSpan} (سالبة كلية)`;
+        case 'I': return `بعض ${sSpan} هو ${pSpan} (موجبة جزئية)`;
+        case 'O': return `بعض ${sSpan} ليس ${pSpan} (سالبة جزئية)`;
+        default: return "";
+      }
+    }
+
+    function diagnoseFallacy(fig, maj, min) {
+      const isMajNeg = (maj === 'E' || maj === 'O');
+      const isMinNeg = (min === 'E' || min === 'O');
+      const isMajPart = (maj === 'I' || maj === 'O');
+      const isMinPart = (min === 'I' || min === 'O');
+
+      if (portalLang === 'ru') {
+        if (isMajNeg && isMinNeg) {
+          return "<strong>Ошибка: Две отрицательные посылки не дают вывода (لا إنتاج من سالبتين).</strong> Отрицание в обеих посылках разрывает связь между терминами S и P со средним термином M, делая невозможным вывод об их совместимости.";
+        }
+        if (isMajPart && isMinPart) {
+          return "<strong>Ошибка: Две частные посылки не дают вывода (لا إنتاج من جزئيتين).</strong> Частные суждения относятся к неопределенным частям объемов, поэтому связь терминов через M не гарантирована.";
+        }
+        if (fig === 1) {
+          if (isMinNeg) return "<strong>Нарушено правило 1-й фигуры (سلب الصغرى):</strong> Меньшая посылка обязана быть утвердительной; отрицание меньшей посылки ведет к ошибке незаконного расширения большего термина (illicit major).";
+          if (isMajPart) return "<strong>Нарушено правило 1-й фигуры (جزئية الكبرى):</strong> Большая посылка обязана быть общей, иначе средний термин M не будет распределен ни разу (undistributed middle).";
+        } else if (fig === 2) {
+          if (!isMajNeg && !isMinNeg) return "<strong>Нарушено правило 2-й фигуры (عدم اختلاف الكيف):</strong> Посылки обязаны различаться по качеству (одна + и одна -). При двух утвердительных средний термин как предикат не распределен ни разу!";
+          if (isMajPart) return "<strong>Нарушено правило 2-й фигуры (جزئية الكبرى):</strong> Большая посылка обязана быть общей, так как вывод всегда отрицательный и распределяет P.";
+        } else if (fig === 3) {
+          if (isMinNeg) return "<strong>Нарушено правило 3-й фигуры (سلب الصغرى):</strong> Меньшая посылка обязана быть утвердительной.";
+          if (isMajPart && isMinPart) return "<strong>Нарушено правило 3-й фигуры:</strong> Хотя бы одна посылка обязана быть общей.";
+        } else if (fig === 4) {
+          return "<strong>Нарушены специальные правила 4-й фигуры:</strong> Недопустимость объединения двух слабых признаков.";
+        }
+        return "Силлогизм не удовлетворяет условиям истинности.";
+      }
+
+      // General Rule 1: Two Negatives
+      if (isMajNeg && isMinNeg) {
+        return "<strong>مخالفة القاعدة العامة (لا إنتاج من سالبتين):</strong> السلب في كلتا المقدمتين يقطع الصلة تماماً بين الحدين الأصغر والأكبر والحد الأوسط، فلا يُعلم هل يلتقيان أم يفترقان.";
+      }
+      // General Rule 2: Two Particulars
+      if (isMajPart && isMinPart) {
+        return "<strong>مخالفة القاعدة العامة (لا إنتاج من جزئيتين):</strong> جزئية المقدمتين تعني أن الحكم مقصور على بعض غير محدد من الأفراد، فيتعذر الجزم بانطباق الأوسط على الطرفين.";
+      }
+
+      // Figure-specific rules
+      if (fig === 1) {
+        if (isMinNeg) return "<strong>مخالفة شرط الشكل الأول (سلب الصغرى):</strong> يشترط في الشكل الأول إيجاب الصغرى؛ لأن سلب الصغرى يستلزم خروج الأصغر من الأوسط فلا يسري عليه حكم الكبرى.";
+        if (isMajPart) return "<strong>مخالفة شرط الشكل الأول (جزئية الكبرى):</strong> يشترط كلية الكبرى؛ لأن الحكم إذا كان على بعض الأوسط لم نتيقن أن الأصغر يندرج تحت ذلك البعض المحكوم عليه.";
+      } else if (fig === 2) {
+        if (!isMajNeg && !isMinNeg) return "<strong>مخالفة شرط الشكل الثاني (عدم اختلاف الكيف):</strong> يشترط اختلاف المقدمتين إيجاباً وسلباً؛ لأن الأوسط محمول فيهما، وإذا اتحد الكيف لم يستغرق الأوسط فيقع خطأ 'عدم استغراق الحد الأوسط'.";
+        if (isMajPart) return "<strong>مخالفة شرط الشكل الثاني (جزئية الكبرى):</strong> يشترط كلية الكبرى لحماية استغراق الحد الأكبر.";
+      } else if (fig === 3) {
+        if (isMinNeg) return "<strong>مخالفة شرط الشكل الثالث (سلب الصغرى):</strong> يشترط إيجاب الصغرى؛ لأن سلبها يؤدي إلى استغراق غير مشروع للأصغر في النتيجة.";
+        if (isMajPart && isMinPart) return "<strong>مخالفة شرط الشكل الثالث (كلتاهما جزئية):</strong> يشترط أن تكون إحدى مقدمتيه كلية.";
+      } else if (fig === 4) {
+        return "<strong>مخالفة شروط الشكل الرابع:</strong> إما لاجتماع الخستين (السلب والجزئية)، أو لعدم كلية إحدى المقدمتين بالشروط المقررة لدى علماء المنطق.";
+      }
+
+      return "عدم استيفاء شروط الإنتاج المعتمدة للقياس الاقتراني الحملي.";
+    }
+
+    function generateSimpleSvgDiagram(fig, conc) {
+      if (conc === 'A') {
+        // S inside P
+        return `
+          <svg width="220" height="150" viewBox="0 0 220 150">
+            <ellipse cx="110" cy="75" rx="90" ry="60" fill="rgba(179,134,40,0.15)" stroke="#B38628" stroke-width="2"/>
+            <text x="110" y="32" font-family="Inter" font-weight="700" fill="#966708" text-anchor="middle">P (الأكبر)</text>
+            <ellipse cx="110" cy="85" rx="50" ry="35" fill="rgba(19,75,150,0.2)" stroke="#134B96" stroke-width="2"/>
+            <text x="110" y="88" font-family="Inter" font-weight="700" fill="#134B96" text-anchor="middle">S ⊂ P (كل S هو P)</text>
+          </svg>
+        `;
+      } else if (conc === 'E') {
+        // S and P mutually disjoint
+        return `
+          <svg width="220" height="150" viewBox="0 0 220 150">
+            <circle cx="65" cy="75" r="45" fill="rgba(19,75,150,0.15)" stroke="#134B96" stroke-width="2"/>
+            <text x="65" y="80" font-family="Inter" font-weight="700" fill="#134B96" text-anchor="middle">S (الأصغر)</text>
+            <circle cx="155" cy="75" r="45" fill="rgba(179,134,40,0.15)" stroke="#B38628" stroke-width="2"/>
+            <text x="155" y="80" font-family="Inter" font-weight="700" fill="#966708" text-anchor="middle">P (الأكبر)</text>
+            <line x1="85" y1="45" x2="135" y2="105" stroke="#C53030" stroke-width="3" stroke-dasharray="4"/>
+            <text x="110" y="138" font-family="Amiri" font-size="12" fill="#C53030" text-anchor="middle">تباين تام (لا شيء من S هو P)</text>
+          </svg>
+        `;
+      } else {
+        // Intersecting
+        return `
+          <svg width="220" height="150" viewBox="0 0 220 150">
+            <circle cx="85" cy="75" r="50" fill="rgba(19,75,150,0.15)" stroke="#134B96" stroke-width="2"/>
+            <text x="55" y="78" font-family="Inter" font-weight="700" fill="#134B96">S</text>
+            <circle cx="135" cy="75" r="50" fill="rgba(179,134,40,0.15)" stroke="#B38628" stroke-width="2"/>
+            <text x="155" y="78" font-family="Inter" font-weight="700" fill="#966708">P</text>
+            <ellipse cx="110" cy="75" rx="15" ry="30" fill="rgba(20,107,102,0.4)" stroke="#146B66" stroke-width="1.5"/>
+            <text x="110" y="80" font-family="Inter" font-size="11" font-weight="700" fill="#0E5C57" text-anchor="middle">S ∩ P</text>
+            <text x="110" y="140" font-family="Amiri" font-size="12" fill="var(--text-muted)" text-anchor="middle">تداخل جزئي (بعض S هو P)</text>
+          </svg>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       REDUCTION TABS CONTROLLER
+       ========================================================================== */
+    function switchReductionTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", (tabId === 'conversion' && idx === 0) || (tabId === 'absurdum' && idx === 1) || (tabId === 'ecthesis' && idx === 2));
+      });
+      document.getElementById("tab-conversion").style.display = (tabId === 'conversion') ? "block" : "none";
+      document.getElementById("tab-absurdum").style.display = (tabId === 'absurdum') ? "block" : "none";
+      document.getElementById("tab-ecthesis").style.display = (tabId === 'ecthesis') ? "block" : "none";
+    }
+
+    /* ==========================================================================
+       DIAGNOSTIC QUIZ CHALLENGE
+       ========================================================================== */
+    const QUIZ_QUESTIONS = [
+      {
+        q: "ما هو 'الحد الأوسط (M)' في القياس التالي: «كل مسكر حرام، والخمر مسكر، فالخمر حرام»؟",
+        options: ["الخمر", "مسكر", "حرام", "لا يوجد حد أوسط"],
+        correct: 1,
+        exp: "الحد الأوسط هو اللفظ المتكرر في كلا المقدمتين (مسكر)، وهو الذي يربط بين الأصغر (الخمر) والأكبر (حرام) ويختفي في النتيجة."
+      },
+      {
+        q: "إذا كانت المقدمة الكبرى سالبة والصغرى سالبة، فما حكم إنتاج القياس؟",
+        options: ["ينتج سالبة كلية حتماً", "ينتج سالبة جزئية", "عقيم ولا ينتج شيئاً", "ينتج في الشكل الأول فقط"],
+        correct: 2,
+        exp: "القاعدة العامة الصارمة: لا إنتاج من سالبتين؛ لأن السلب يقطع الاتصال بين الحدود الثلاثة فلا يُعلم تلاقٍ ولا افتراق."
+      },
+      {
+        q: "لماذا تكون نتيجة الشكل الثاني سالبة دائماً في جميع ضروبه المنتجة؟",
+        options: [
+          "لأن صغراه سالبة دائماً",
+          "لأن شرط إنتاجه اختلاف المقدمتين في الكيف، والنتيجة تتبع أخس المقدمتين (السلب)",
+          "لأن كبراه جزئية دائماً",
+          "لأن الحد الأوسط موضوع في المقدمتين"
+        ],
+        correct: 1,
+        exp: "يشترط في الشكل الثاني اختلاف الكيف، وحيث إن إحدى المقدمتين سالبة، فإن النتيجة تكون سالبة بالضرورة لقاعدة: 'النتيجة تتبع الأخس'."
+      },
+      {
+        q: "ما الطريقة التي يُبرهن بها على صحة ضرب الباروكو (Baroco) لتعذر العكس المستوي لصغراه؟",
+        options: ["العكس المستوي", "برهان الخُلف (Reductio ad Absurdum)", "عكس النقيض الموافق فقط", "الاستقراء التام"],
+        correct: 1,
+        exp: "لأن صغرى الباروكو سالبة جزئية (O)، والسالبة الجزئية لا عكس لها مستوياً، فيتعين إثباته ببرهان الخُلف بفرض نقيض النتيجة."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="quiz-question-box" id="qBox_${qIdx}">
+          <div style="font-weight:700; font-size:1.05rem; margin-bottom:8px; color:var(--primary);">
+            السؤال ${qIdx + 1}: ${q.q}
+          </div>
+          <div class="quiz-options-list">
+            ${q.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-option-btn" onclick="checkQuizAnswer(${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="qFeedback_${qIdx}" style="display:none; padding:10px 14px; border-radius:4px; font-size:0.9rem; margin-top:10px;"></div>
+        </div>
+      `).join("");
+    }
+
+    function checkQuizAnswer(qIdx, optIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const box = document.getElementById(`qBox_${qIdx}`);
+      const btns = box.querySelectorAll(".quiz-option-btn");
+      const fb = document.getElementById(`qFeedback_${qIdx}`);
+
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        if (idx === optIdx && idx !== q.correct) btn.classList.add("wrong");
+      });
+
+      fb.style.display = "block";
+      if (optIdx === q.correct) {
+        fb.style.background = "#E8F8F5";
+        fb.style.borderRight = "4px solid #27AE60";
+        fb.style.color = "#117864";
+        fb.innerHTML = `<strong>إجابة صحيحة وموفقة! ✓</strong><br>${q.exp}`;
+      } else {
+        fb.style.background = "#FDEDEC";
+        fb.style.borderRight = "4px solid #E74C3C";
+        fb.style.color = "#922B21";
+        fb.innerHTML = `<strong>إجابة خاطئة.</strong><br>${q.exp}`;
+      }
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+    }
+
+    /* Fullscreen Deck */
+    function toggleDeckFullscreen() {
+      const iframe = document.getElementById("embeddedDeckIframe");
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      }
+    }
+
+    /* Dark Mode Toggle */
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      document.getElementById("themeToggleBtn").innerText = isDark ? "☀️" : "🌙";
+    });
+
+    /* Init */
+    document.addEventListener("DOMContentLoaded", () => {
+      setPortalLanguage(portalLang);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأشكال الأربعة للقياس المنطقي | The Four Figures of the Syllogism | Четыре фигуры силлогизма</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4EFEB;
+      --bg-slide: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F6F2E9;
+      --navy: #0F1D36;
+      --navy-light: #1A3258;
+      --navy-dark: #070F1E;
+      --turquoise: #146B66;
+      --turquoise-light: #E1F2F1;
+      --turquoise-dark: #0D4E4A;
+      --gold: #B38628;
+      --gold-light: #FBF4E2;
+      --gold-dark: #8C6415;
+      --charcoal: #2A2E35;
+      --muted: #626A78;
+      --border: #E5DEC9;
+      --border-subtle: #EFE9D9;
+      --term-s-bg: #E8F0FE;
+      --term-s-text: #174EA6;
+      --term-s-border: #AECBFA;
+      --term-p-bg: #FEF7E0;
+      --term-p-text: #B06000;
+      --term-p-border: #FDD663;
+      --term-m-bg: #E0F2F1;
+      --term-m-text: #00695C;
+      --term-m-border: #80CBC4;
+      --shadow-sm: 0 2px 4px rgba(15, 29, 54, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 29, 54, 0.08);
+      --shadow-lg: 0 14px 35px rgba(15, 29, 54, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--charcoal);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .arabic-heading {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-weight: 700;
+      direction: rtl;
+      line-height: 1.4;
+    }
+
+    .latin-text {
+      direction: ltr;
+      text-align: left;
+      display: inline-block;
+    }
+
+    /* Presentation Header */
+    header.deck-header {
+      background: var(--navy);
+      color: #FFF;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      z-index: 100;
+      direction: ltr;
+    }
+
+    .deck-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .deck-title .badge {
+      background: var(--turquoise);
+      color: #FFF;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Switcher */
+    .lang-toggle-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFF;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0F1D36;
+      font-weight: 700;
+    }
+
+    /* Language Visibility Switching */
+    body.lang-ru .lang-en { display: none !important; }
+    body.lang-en .lang-ru { display: none !important; }
+    body.lang-both .lang-ru { display: block !important; margin-bottom: 4px; }
+    body.lang-both .lang-en { display: block !important; color: var(--muted); font-size: 0.92em; }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFF;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .slide-select {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFF;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      cursor: pointer;
+      max-width: 320px;
+      outline: none;
+    }
+    .slide-select option {
+      background: var(--navy-dark);
+      color: #FFF;
+    }
+
+    /* Main Stage */
+    main.deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .slide-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 720px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-slide);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-content-container {
+      flex: 1;
+      padding: 32px 42px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .slide-part-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--turquoise);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+    .slide-title-en {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .slide-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      direction: rtl;
+    }
+
+    /* Terms & Cards */
+    .term-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.2;
+    }
+    .term-s { background: var(--term-s-bg); color: var(--term-s-text); border: 1px solid var(--term-s-border); }
+    .term-p { background: var(--term-p-bg); color: var(--term-p-text); border: 1px solid var(--term-p-border); }
+    .term-m { background: var(--term-m-bg); color: var(--term-m-text); border: 1px solid var(--term-m-border); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card.highlight {
+      border-top: 4px solid var(--gold);
+    }
+    .card.highlight-turquoise {
+      border-top: 4px solid var(--turquoise);
+    }
+    .card.highlight-navy {
+      border-top: 4px solid var(--navy);
+    }
+
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .table-custom th {
+      background: var(--navy);
+      color: #FFF;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .table-custom td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-custom tr:nth-child(even) {
+      background: var(--bg-subtle);
+    }
+
+    /* Stepper & Proofs */
+    .step-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--turquoise);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Deck Footer */
+    footer.deck-footer {
+      background: var(--navy-dark);
+      color: #FFF;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      direction: ltr;
+    }
+    .progress-bar-container {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 20px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--gold);
+      width: 3%;
+      transition: width 0.3s ease;
+    }
+
+    /* View Switchers */
+    .view-toggle-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .view-toggle-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .view-toggle-btn.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+
+    /* ---------- Phones & small tablets ---------- */
+    img, svg, video, canvas, iframe { max-width: 100%; }
+    @media (max-width: 760px) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body { height: 100vh; height: 100dvh; overflow-wrap: break-word; }
+      header.deck-header { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+      .deck-title { font-size: 1rem; flex-wrap: wrap; gap: 6px; min-width: 0; }
+      .deck-controls { flex-wrap: wrap; gap: 6px; width: 100%; }
+      .lang-toggle-bar { flex-wrap: wrap; }
+      .btn, .lang-btn, .view-toggle-btn, .slide-select { min-height: 44px; font-size: 1rem; }
+      .btn { min-width: 44px; justify-content: center; }
+      .lang-btn { padding: 6px 10px; }
+      .slide-select { flex: 1 1 100%; max-width: 100%; }
+      main.deck-stage { padding: 8px; min-height: 0; }
+      .slide-wrapper { aspect-ratio: auto; max-height: none; height: 100%; }
+      .slide-content-container { padding: 16px 14px; }
+      .slide-header { flex-wrap: wrap; gap: 8px; }
+      .slide-title-en { font-size: 1.25rem; }
+      .slide-title-ar { font-size: 1.4rem; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .table-custom { display: block; overflow-x: auto; font-size: 1rem; }
+      .step-box, .term-badge { font-size: 1rem; }
+      .view-toggle-bar { flex-wrap: wrap; }
+      footer.deck-footer { padding: 8px 10px; gap: 8px; }
+      .progress-bar-container { margin: 0 6px; }
+    }
+  </style>
+</head>
+<body class="lang-ru">
+
+  <header class="deck-header">
+    <div class="deck-title">
+      <span class="badge">Aristotelian & Islamic Logic</span>
+      <span>The Four Figures of the Syllogism | الأشكال الأربعة والرد بدوائر أويلر وفَنّ</span>
+    </div>
+    <div class="deck-controls">
+      <!-- BILINGUAL TRANSLATION SWITCHER -->
+      <div class="lang-toggle-bar">
+        <span style="font-size:0.75rem; color:rgba(255,255,255,0.7); margin-left:4px;">الترجمة:</span>
+        <button type="button" class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')" title="Русский перевод и объяснения">🇷🇺 Русский</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English translation and notes">🇬🇧 English</button>
+        <button type="button" class="lang-btn" data-lang="both" onclick="setLanguage('both')" title="Двуязычный режим (RU + EN)">🌐 ثنائي RU+EN</button>
+      </div>
+
+      <a href="classical_logic_syllogism_ru.pptx" download class="btn" style="background:#B38628; color:#FFF; text-decoration:none; font-weight:600;" title="تحميل العرض باللغة الروسية (Скачать PPTX на русском)">
+        📥 PPTX (RU)
+      </a>
+      <a href="classical_logic_syllogism.pptx" download class="btn" style="background:rgba(255,255,255,0.15); color:#FFF; text-decoration:none;" title="Download Presentation in English">
+        📥 PPTX (EN)
+      </a>
+      <a href="./" class="btn" style="background:rgba(255,255,255,0.15); color:#FFF; text-decoration:none;" title="العودة لمقرر علم المنطق">
+        🧠 علم المنطق
+      </a>
+      <select id="slideDropdown" class="slide-select" onchange="goToSlide(parseInt(this.value))">
+        <!-- Injected dynamically -->
+      </select>
+      <button class="btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <div class="slide-wrapper" id="slideWrapper">
+      <div class="slide-content-container" id="slideContent">
+        <!-- Slide content injected here -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="deck-footer">
+    <button class="btn" id="prevBtn" onclick="prevSlide()">◀ Previous</button>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div id="slideCounter" style="font-size:0.85rem; font-weight:600; min-width:90px; text-align:center;">Slide 1 of 32</div>
+    <button class="btn" id="nextBtn" onclick="nextSlide()">Next ▶</button>
+  </footer>
+
+  <script>
+
+    const slides = [
+
+      {
+        id: 1,
+        part: "Frontispiece & Title",
+        partRu: "Титульный лист и введение",
+        titleEn: "The Four Figures of the Syllogism",
+        titleRu: "Четыре фигуры силлогизма в классической логике",
+        titleAr: "الأشكال الأربعة للقياس الاقتراني الحملي",
+        render: () => `
+          <div class="title-slide">
+            <span class="badge" style="background:var(--turquoise-light); color:var(--turquoise-dark); font-weight:700; padding:6px 16px; border-radius:20px; font-size:0.85rem; margin-bottom:14px; border:1px solid var(--turquoise);">
+              علم المنطق الصوري والتقليدي • Classical Formal Logic
+            </span>
+            <div class="lang-en">
+              <h1 style="font-size:2.2rem; color:var(--navy); margin-bottom:6px;">The Four Figures of the Syllogism</h1>
+              <p class="subtitle" style="font-size:0.95rem; color:var(--muted); max-width:850px; margin:0 auto 16px auto; line-height:1.6;">
+                Definitions, Structural Geometry, Euler & Venn Diagram Models, Conditions of Validity (شروط الإنتاج), 
+                the 19 Valid Moods (الضروب المنتجة), Methods of Reduction (العكس والخلف والافتراض), and Textual Foundations from <em>Al-Sullam al-Munawraq</em>.
+              </p>
+            </div>
+            <div class="lang-ru">
+              <h1 style="font-size:2.2rem; color:var(--navy); margin-bottom:6px;">Четыре фигуры силлогизма в классической логике</h1>
+              <p class="subtitle" style="font-size:0.95rem; color:var(--muted); max-width:850px; margin:0 auto 16px auto; line-height:1.6;">
+                Определения, геометрическая структура, диаграммы Эйлера и круги Венна, условия продуктивности (شروط الإنتاج), 
+                19 правильных модусов (الضروب المنتجة), методы редукции к первой фигуре (обращение, доказательство от противного, экстезис) и основания из поэмы <em>«Ас-Суллам аль-Мунаврак»</em>.
+              </p>
+            </div>
+            <h2 class="arabic-heading" style="font-size:1.8rem; color:var(--gold-dark); margin-bottom:14px;">الأشكال الأربعة للقياس الاقتراني الحملي</h2>
+
+            <div style="display:flex; justify-content:center; gap:16px; margin-bottom:20px;">
+              <span class="term-badge term-s"><strong style="margin-right:4px;">S</strong> الحد الأصغر (Меньший / Minor)</span>
+              <span class="term-badge term-m"><strong style="margin-right:4px;">M</strong> الحد الأوسط (Средний / Middle)</span>
+              <span class="term-badge term-p"><strong style="margin-right:4px;">P</strong> الحد الأكبر (Больший / Major)</span>
+            </div>
+
+            <div class="lang-en title-metadata" style="display:flex; justify-content:center; gap:20px; font-size:0.85rem; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;">
+              <div><strong>Tradition:</strong> Aristotelian-Arabic Scholastic Logic</div>
+              <div><strong>Core Text:</strong> السلم المنورق وشروحه (القويسني، الدمنهوري، الباجوري)</div>
+              <div><strong>Visual Modeling:</strong> Block Formulas • Euler Circles • 3-Circle Venn</div>
+            </div>
+            <div class="lang-ru title-metadata" style="display:flex; justify-content:center; gap:20px; font-size:0.85rem; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;">
+              <div><strong>Традиция:</strong> Аристотелевская и исламская классическая логика</div>
+              <div><strong>Первоисточник:</strong> «Ас-Суллам аль-Мунаврак» с комментариями</div>
+              <div><strong>Моделирование:</strong> Блочные формулы • Круги Эйлера • Диаграммы Венна</div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 2,
+        part: "Part I — Foundations",
+        partRu: "Часть I — Основания",
+        titleEn: "Learning Objectives",
+        titleRu: "Цели обучения и приобретаемые навыки",
+        titleAr: "الأهداف التعليمية والمهارات المكتسبة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part I — Foundations</span><span class="lang-ru">Часть I — Основания</span></div>
+              <div class="slide-title-en"><span class="lang-en">Learning Objectives</span><span class="lang-ru">Цели обучения и приобретаемые навыки</span></div>
+            </div>
+            <div class="slide-title-ar">الأهداف التعليمية ومخرجات التعلم</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <div class="lang-en">
+                <h3>Core Cognitive Outcomes <span style="font-size:0.85rem; color:var(--muted);">Theoretical</span></h3>
+                <ul style="margin-left:20px; margin-top:8px; line-height:1.65; font-size:0.9rem;">
+                  <li><strong>Define the Syllogism (تعريف القياس):</strong> Comprehend the exact definition of categorical syllogism as formulated by Aristotle and classical Muslim logicians.</li>
+                  <li><strong>Identify the Three Terms (الحدود الثلاثة):</strong> Rapidly isolate the Minor Term (<span class="term-badge term-s">S</span>), Major Term (<span class="term-badge term-p">P</span>), and Middle Term (<span class="term-badge term-m">M</span>).</li>
+                  <li><strong>Grasp the Four Figures (فهم الأشكال الأربعة):</strong> Understand how the relative position of the Middle Term determines the four geometric configurations.</li>
+                  <li><strong>Master the 19 Valid Moods (الضروب المنتجة الـ 19):</strong> Identify valid moods and their mnemonics (Barbara, Cesare, Darapti, Bramantip, etc.).</li>
+                  <li><strong>Reduction to Figure 1 (طرق الرد إلى الشكل الأول):</strong> Master Simple Conversion (*العكس المستوي*), Reductio ad Absurdum (*برهان الخُلف*), and Ecthesis (*الافتراض*).</li>
+                </ul>
+              </div>
+              <div class="lang-ru">
+                <h3>Теоретические знания и концепции</h3>
+                <ul style="margin-left:20px; margin-top:8px; line-height:1.65; font-size:0.9rem;">
+                  <li><strong>Определение силлогизма (تعريف القياس):</strong> Понимание сущности категорического силлогизма (القياس الاقتراني الحملي) по Аристотелю и исламским логикам.</li>
+                  <li><strong>Выделение трёх терминов (الحدود الثلاثة):</strong> Безошибочное нахождение Меньшего термина (<span class="term-badge term-s">S</span>), Большего термина (<span class="term-badge term-p">P</span>) и Среднего термина (<span class="term-badge term-m">M</span>).</li>
+                  <li><strong>Четыре фигуры (فهم الأشكال الأربعة):</strong> Понимание того, как положение среднего термина определяет геометрию фигур.</li>
+                  <li><strong>19 правильных модусов (الضروب المنتجة):</strong> Идентификация всех продуктивных модусов (Barbara, Cesare, Darapti, Bramantip и др.).</li>
+                  <li><strong>Методы редукции (طرق الرد):</strong> Простое обращение (*العكس المستوي*), доказательство от противного (*برهان الخُلف*) и экстезис (*الافتراض*).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card highlight-turquoise">
+              <div class="lang-en">
+                <h3>Applied Analytical Skills</h3>
+                <ul style="margin-left:20px; margin-top:8px; line-height:1.65; font-size:0.9rem;">
+                  <li><strong>Apply Figure-Specific Conditions:</strong> Execute validity checks without confusing general syllogistic rules and figure conditions.</li>
+                  <li><strong>Geometric Diagramming:</strong> Represent categorical syllogisms using Euler circles and Venn diagrams to verify intersection and containment.</li>
+                  <li><strong>Detect Formal Fallacies:</strong> Pinpoint undistributed middle, illicit major/minor, two negative premises, and invalid existential leaps.</li>
+                  <li><strong>Classical Textual Mastery:</strong> Directly read, parse, and cite the authoritative verses of Imam al-Akhdari's <em>Al-Sullam al-Munawraq</em>.</li>
+                </ul>
+              </div>
+              <div class="lang-ru">
+                <h3>Практические и аналитические навыки</h3>
+                <ul style="margin-left:20px; margin-top:8px; line-height:1.65; font-size:0.9rem;">
+                  <li><strong>Применение условий продуктивности:</strong> Точная проверка специальных условий фигур без смешения с общими правилами.</li>
+                  <li><strong>Геометрическое моделирование:</strong> Построение кругов Эйлера и диаграмм Венна для проверки пересечения и включения классов.</li>
+                  <li><strong>Обнаружение логических ошибок:</strong> Выявление нераспределённого среднего термина, незаконного расширения, двух отрицательных посылок.</li>
+                  <li><strong>Работа с первоисточником:</strong> Чтение, грамматико-логический разбор и цитирование бейтов дидактической поэмы <em>«Ас-Суллам аль-Мунаврак»</em>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 3,
+        part: "Part I — Foundations",
+        partRu: "Часть I — Основания",
+        titleEn: "What Is a Syllogism?",
+        titleRu: "Что такое категорический силлогизм?",
+        titleAr: "حقيقة القياس وتركيبه الصوري",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part I — Foundations</span><span class="lang-ru">Часть I — Основания</span></div>
+              <div class="slide-title-en"><span class="lang-en">What Is a Syllogism? (القياس الاقتراني)</span><span class="lang-ru">Что такое силлогизм? (القياس الاقتراني الحملي)</span></div>
+            </div>
+            <div class="slide-title-ar">تعريف القياس وتركيبه</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight" style="margin-bottom:14px;">
+                <h4>Classical Definition | تعريف المناطقة</h4>
+                <p class="arabic-text" style="font-size:1.15rem; font-weight:700; color:var(--navy); line-height:1.8; margin-top:4px;">
+                  «القِيَاسُ: قَوْلٌ مُؤَلَّفٌ مِنْ قَضَايَا مَتَى سُلِّمَتْ لَزِمَ عَنْهَا لِذَاتِهَا قَوْلٌ آخَرُ».
+                </p>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; color:var(--charcoal); margin-top:6px; line-height:1.5;">
+                    <em>"A syllogism is a discourse in which, certain things being posited, something other than what is posited necessarily follows from their very being so."</em> (Aristotle, <em>Prior Analytics</em> I.1; al-Ghazali, <em>Mi'yar al-'Ilm</em>).
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; color:var(--charcoal); margin-top:6px; line-height:1.5;">
+                    <em>«Силлогизм (القياس) — высказывание, составленное из суждений (посылок), из признания истинности которых с необходимостью вытекает другое высказывание (заключение)».</em> (Аристотель «Первая Аналитика» I.1; аль-Газали «Ми'яр аль-Ильм»).
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="lang-en">
+                  <h4>Three Essential Parts of Every Syllogism</h4>
+                  <ol style="margin-left:20px; margin-top:6px; font-size:0.86rem; line-height:1.55;">
+                    <li><strong>المقدمة الصغرى (Minor Premise):</strong> Contains Minor Term (<span class="term-badge term-s">S</span>) and Middle Term (<span class="term-badge term-m">M</span>).</li>
+                    <li><strong>المقدمة الكبرى (Major Premise):</strong> Contains Major Term (<span class="term-badge term-p">P</span>) and Middle Term (<span class="term-badge term-m">M</span>).</li>
+                    <li><strong>النتيجة (Conclusion):</strong> Links S to P (<span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>); Middle Term disappears.</li>
+                  </ol>
+                </div>
+                <div class="lang-ru">
+                  <h4>Три составные части каждого силлогизма</h4>
+                  <ol style="margin-left:20px; margin-top:6px; font-size:0.86rem; line-height:1.55;">
+                    <li><strong>Меньшая посылка (المقدمة الصغرى):</strong> Содержит меньший термин (<span class="term-badge term-s">S</span>) и средний (<span class="term-badge term-m">M</span>).</li>
+                    <li><strong>Большая посылка (المقدمة الكبرى):</strong> Содержит больший термин (<span class="term-badge term-p">P</span>) и средний (<span class="term-badge term-m">M</span>).</li>
+                    <li><strong>Заключение (النتيجة):</strong> Связывает S с P (<span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>); средний термин M полностью устраняется.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-navy">
+                <h3>Exemplar Demonstrations | نماذج توضيحية</h3>
+                <div class="lang-en" style="background:var(--bg-subtle); padding:12px; border-radius:var(--radius-sm); margin-top:8px;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--turquoise); text-transform:uppercase;">English Syllogism</div>
+                  <div style="font-size:0.92rem; line-height:1.55; margin-top:4px;">
+                    <div><strong>Major:</strong> All <span class="term-badge term-m">humans (M)</span> are <span class="term-badge term-p">mortal (P)</span>.</div>
+                    <div><strong>Minor:</strong> All <span class="term-badge term-s">philosophers (S)</span> are <span class="term-badge term-m">humans (M)</span>.</div>
+                    <div style="border-top:1px solid #CCC; margin-top:4px; padding-top:4px;">
+                      <strong>∴ Conclusion:</strong> All <span class="term-badge term-s">philosophers (S)</span> are <span class="term-badge term-p">mortal (P)</span>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lang-ru" style="background:var(--bg-subtle); padding:12px; border-radius:var(--radius-sm); margin-top:8px;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--turquoise); text-transform:uppercase;">Пример силлогизма на русском</div>
+                  <div style="font-size:0.92rem; line-height:1.55; margin-top:4px;">
+                    <div><strong>Большая посылка:</strong> Все <span class="term-badge term-m">люди (M)</span> <span class="term-badge term-p">смертны (P)</span>.</div>
+                    <div><strong>Меньшая посылка:</strong> Все <span class="term-badge term-s">философы (S)</span> — <span class="term-badge term-m">люди (M)</span>.</div>
+                    <div style="border-top:1px solid #CCC; margin-top:4px; padding-top:4px;">
+                      <strong>∴ Заключение:</strong> Все <span class="term-badge term-s">философы (S)</span> <span class="term-badge term-p">смертны (P)</span>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arabic-text" style="background:var(--bg-subtle); padding:12px; border-radius:var(--radius-sm); margin-top:12px;">
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--gold-dark); text-align:right;">النموذج العربي الكلاسيكي (الفقهي)</div>
+                  <div style="font-size:1.05rem; line-height:1.75; margin-top:4px;">
+                    <div><strong>المقدمة الكبرى:</strong> كُلُّ <span class="term-badge term-m">مُسْكِرٍ (M)</span> <span class="term-badge term-p">حَرَامٌ (P)</span>.</div>
+                    <div><strong>المقدمة الصغرى:</strong> كُلُّ <span class="term-badge term-s">نَبِيذٍ (S)</span> <span class="term-badge term-m">مُسْكِرٌ (M)</span>.</div>
+                    <div style="border-top:1px solid #CCC; margin-top:4px; padding-top:4px;">
+                      <strong>النتيجة:</strong> فَكُلُّ <span class="term-badge term-s">نَبِيذٍ (S)</span> <span class="term-badge term-p">حَرَامٌ (P)</span>.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 4,
+        part: "Part I — Foundations",
+        partRu: "Часть I — Основания",
+        titleEn: "The Three Terms (الحدود الثلاثة)",
+        titleRu: "Три термина: Меньший (S), Больший (P) и Средний (M)",
+        titleAr: "الحدود الثلاثة ووظائفها التركيبية",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part I — Foundations</span><span class="lang-ru">Часть I — Основания</span></div>
+              <div class="slide-title-en"><span class="lang-en">The Three Terms (الحدود الثلاثة)</span><span class="lang-ru">Три термина: S, P, M</span></div>
+            </div>
+            <div class="slide-title-ar">الأصغر والأكبر والأوسط</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-navy">
+                <div class="lang-en">
+                  <h4 style="color:var(--term-s-text);"><span class="term-badge term-s">S</span> الحد الأصغر — The Minor Term</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Definition:</strong> Subject of the conclusion. Appears in the <strong>Minor Premise (المقدمة الصغرى)</strong>.
+                  </p>
+                  <h4 style="color:var(--term-p-text); margin-top:10px;"><span class="term-badge term-p">P</span> الحد الأكبر — The Major Term</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Definition:</strong> Predicate of the conclusion. Appears in the <strong>Major Premise (المقدمة الكبرى)</strong>.
+                  </p>
+                  <h4 style="color:var(--term-m-text); margin-top:10px;"><span class="term-badge term-m">M</span> الحد الأوسط — The Middle Term</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Definition:</strong> Mediating bridge (العِلّة والجامع). Appears in <em>both</em> premises but <strong>must never appear in the conclusion</strong>.
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <h4 style="color:var(--term-s-text);"><span class="term-badge term-s">S</span> الحد الأصغر — Меньший термин (Minor)</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Определение:</strong> Субъект заключения. В посылках расположен в <strong>меньшей посылке (المقدمة الصغرى)</strong>.
+                  </p>
+                  <h4 style="color:var(--term-p-text); margin-top:10px;"><span class="term-badge term-p">P</span> الحد الأكبر — Больший термин (Major)</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Определение:</strong> Предикат заключения. В посылках расположен в <strong>большей посылке (المقدمة الكبرى)</strong>.
+                  </p>
+                  <h4 style="color:var(--term-m-text); margin-top:10px;"><span class="term-badge term-m">M</span> الحد الأوسط — Средний термин (Middle)</h4>
+                  <p style="font-size:0.85rem; margin-top:3px; line-height:1.5;">
+                    <strong>Определение:</strong> Связующее доказательственное звено (العلة والرابط). Присутствует в <em>обеих</em> посылках, но <strong>никогда не входит в заключение</strong>!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-turquoise">
+                <div class="lang-en">
+                  <h4>Distribution & The Disappearance Rule</h4>
+                  <p style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                    <strong>The Golden Rule of M:</strong> The middle term serves exclusively as an intellectual bridge. Once the connection between S and P is forged, M vanishes:
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <h4>Правило распределённости и исчезновения среднего термина</h4>
+                  <p style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                    <strong>Золотое правило термина M:</strong> Средний термин служит исключительно мостом доказательства. Как только связь между S и P установлена, M обязан исчезнуть:
+                  </p>
+                </div>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; margin:10px 0; font-family:'Cinzel', serif; font-size:1.05rem; text-align:center;">
+                  [ <span class="term-badge term-m">M</span> — <span class="term-badge term-p">P</span> ] + [ <span class="term-badge term-s">S</span> — <span class="term-badge term-m">M</span> ] ⟹ ∴ [ <span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span> ]
+                </div>
+                <div class="arabic-text" style="background:#FFFDF7; border:1px solid var(--border); padding:10px; border-radius:6px; font-size:0.95rem; line-height:1.8;">
+                  «وَسُمِّيَ أَوْسَطَ لِتَوَسُّطِهِ بَيْنَ الْأَصْغَرِ وَالْأَكْبَرِ فِي الْمَعْنَى وَفِي مَحَلِّ الرَّبْطِ، وَيَجِبُ حَذْفُهُ مِنَ النَّتِيجَةِ حَتَّى لَا يَقَعَ التَّحْصِيلُ لِلْحَاصِلِ».
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 5,
+        part: "Part I — Foundations",
+        partRu: "Часть I — Основания",
+        titleEn: "The Four Categorical Propositions",
+        titleRu: "Четыре вида категорических суждений (A, E, I, O)",
+        titleAr: "القضايا الحملية المحصورة الأربع",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part I — Foundations</span><span class="lang-ru">Часть I — Основания</span></div>
+              <div class="slide-title-en"><span class="lang-en">The Four Categorical Propositions (A, E, I, O)</span><span class="lang-ru">Четыре суждения: A, E, I, O</span></div>
+            </div>
+            <div class="slide-title-ar">المحصورات الأربع والاستغراق</div>
+          </div>
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th><span class="lang-en">Type</span><span class="lang-ru">Тип</span></th>
+                <th><span class="lang-en">Quantity & Quality</span><span class="lang-ru">Количество и качество</span></th>
+                <th><span class="lang-en">Latin Formula</span><span class="lang-ru">Формула</span></th>
+                <th>الصياغة العربية (السور)</th>
+                <th><span class="lang-en">Subject Distribution</span><span class="lang-ru">Субъект S</span></th>
+                <th><span class="lang-en">Predicate Distribution</span><span class="lang-ru">Предикат P</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="font-size:1.1rem; color:var(--turquoise);">A</strong></td>
+                <td><span class="lang-en">Universal Affirmative</span><span class="lang-ru">Общеутвердительное</span></td>
+                <td>All S is P</td>
+                <td class="arabic-text" style="font-weight:700;">كُلُّ S هُوَ P (موجبة كلية)</td>
+                <td><span style="color:#27AE60; font-weight:700;">Distributed (مستغرق)</span></td>
+                <td><span style="color:#C0392B;">Undistributed (غير مستغرق)</span></td>
+              </tr>
+              <tr>
+                <td><strong style="font-size:1.1rem; color:var(--navy);">E</strong></td>
+                <td><span class="lang-en">Universal Negative</span><span class="lang-ru">Общеотрицательное</span></td>
+                <td>No S is P</td>
+                <td class="arabic-text" style="font-weight:700;">لَا شَيْءَ مِنْ S هُوَ P (سالبة كلية)</td>
+                <td><span style="color:#27AE60; font-weight:700;">Distributed (مستغرق)</span></td>
+                <td><span style="color:#27AE60; font-weight:700;">Distributed (مستغرق)</span></td>
+              </tr>
+              <tr>
+                <td><strong style="font-size:1.1rem; color:var(--gold-dark);">I</strong></td>
+                <td><span class="lang-en">Particular Affirmative</span><span class="lang-ru">Частноутвердительное</span></td>
+                <td>Some S is P</td>
+                <td class="arabic-text" style="font-weight:700;">بَعْضُ S هُوَ P (موجبة جزئية)</td>
+                <td><span style="color:#C0392B;">Undistributed (غير مستغرق)</span></td>
+                <td><span style="color:#C0392B;">Undistributed (غير مستغرق)</span></td>
+              </tr>
+              <tr>
+                <td><strong style="font-size:1.1rem; color:#8E44AD;">O</strong></td>
+                <td><span class="lang-en">Particular Negative</span><span class="lang-ru">Частноотрицательное</span></td>
+                <td>Some S is not P</td>
+                <td class="arabic-text" style="font-weight:700;">بَعْضُ S لَيْسَ P (سالبة جزئية)</td>
+                <td><span style="color:#C0392B;">Undistributed (غير مستغرق)</span></td>
+                <td><span style="color:#27AE60; font-weight:700;">Distributed (مستغرق)</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="lang-en" style="margin-top:12px; font-size:0.82rem; color:var(--muted); background:var(--bg-card); padding:8px 12px; border-radius:4px; border:1px solid var(--border);">
+            <strong>Distribution Rule (قاعدة الاستغراق):</strong> Universal propositions distribute their Subjects (A, E). Negative propositions distribute their Predicates (E, O). Particular propositions do not distribute their Subjects (I, O). Affirmative propositions do not distribute their Predicates (A, I).
+          </div>
+          <div class="lang-ru" style="margin-top:12px; font-size:0.82rem; color:var(--muted); background:var(--bg-card); padding:8px 12px; border-radius:4px; border:1px solid var(--border);">
+            <strong>Правило распределённости (قاعدة الاستغراق):</strong> Общие суждения распределяют свой Субъект (A, E). Отрицательные суждения распределяют свой Предикат (E, O). Частные суждения НЕ распределяют Субъект (I, O). Утвердительные суждения НЕ распределяют Предикат (A, I).
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 6,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "What Determines a Figure?",
+        titleRu: "Что определяет фигуру силлогизма? Положение термина M",
+        titleAr: "ما الذي يُحدّد شكل القياس؟",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">What Determines a Figure? (الأشكال الأربعة)</span><span class="lang-ru">Что определяет фигуру? Положение среднего термина M</span></div>
+            </div>
+            <div class="slide-title-ar">موضع الحد الأوسط وضابط الأشكال</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-navy">
+                <div class="lang-en">
+                  <h4>The Architectural Rule of Figures</h4>
+                  <p style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                    The <strong>Figure (الشكل)</strong> is determined exclusively by the syntactic position of the <strong>Middle Term (<span class="term-badge term-m">M</span>)</strong> across the two premises, regardless of quantity or quality:
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <h4>Архитектурное правило определения фигур</h4>
+                  <p style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                    <strong>Фигура силлогизма (الشكل)</strong> определяется исключительно синтаксическим положением <strong>среднего термина (<span class="term-badge term-m">M</span>)</strong> в двух посылках (субъект или предикат), безотносительно к количеству или качеству суждений:
+                  </p>
+                </div>
+                <div class="arabic-text" style="background:var(--bg-subtle); padding:10px; border-radius:6px; margin-top:10px; font-size:0.95rem; line-height:1.8;">
+                  «وَالشَّكْلُ هُوَ الْهَيْئَةُ الْحَاصِلَةُ لِلْقِيَاسِ مِنْ حَيْثُ رَبْطُ الْحَدِّ الْأَوْسَطِ بِالْأَصْغَرِ وَالْأَكْبَرِ مَوْضُوعاً وَمَحْمُولاً مِنْ غَيْرِ اعْتِبَارِ السُّورِ».
+                </div>
+              </div>
+            </div>
+            <div>
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th><span class="lang-en">Figure</span><span class="lang-ru">Фигура</span></th>
+                    <th><span class="lang-en">Major Premise</span><span class="lang-ru">Большая посылка</span></th>
+                    <th><span class="lang-en">Minor Premise</span><span class="lang-ru">Меньшая посылка</span></th>
+                    <th><span class="lang-en">Arrangement of M</span><span class="lang-ru">Схема положения M</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1st (الأول)</strong></td>
+                    <td><span class="term-badge term-m">M</span> — <span class="term-badge term-p">P</span></td>
+                    <td><span class="term-badge term-s">S</span> — <span class="term-badge term-m">M</span></td>
+                    <td><span class="lang-en">Subject in Major, Predicate in Minor</span><span class="lang-ru">Субъект в большей, предикат в меньшей</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2nd (الثاني)</strong></td>
+                    <td><span class="term-badge term-p">P</span> — <span class="term-badge term-m">M</span></td>
+                    <td><span class="term-badge term-s">S</span> — <span class="term-badge term-m">M</span></td>
+                    <td><span class="lang-en">Predicate in Both Premises</span><span class="lang-ru">Предикат в обеих посылках</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3rd (الثالث)</strong></td>
+                    <td><span class="term-badge term-m">M</span> — <span class="term-badge term-p">P</span></td>
+                    <td><span class="term-badge term-m">M</span> — <span class="term-badge term-s">S</span></td>
+                    <td><span class="lang-en">Subject in Both Premises</span><span class="lang-ru">Субъект в обеих посылках</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>4th (الرابع)</strong></td>
+                    <td><span class="term-badge term-p">P</span> — <span class="term-badge term-m">M</span></td>
+                    <td><span class="term-badge term-m">M</span> — <span class="term-badge term-s">S</span></td>
+                    <td><span class="lang-en">Predicate in Major, Subject in Minor</span><span class="lang-ru">Предикат в большей, субъект в меньшей</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 7,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The First Figure: Structure & Conditions",
+        titleRu: "Первая фигура: Структура и условия продуктивности",
+        titleAr: "الشكل الأول: البنية وشروط الإنتاج",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">The First Figure (الشكل الأول)</span><span class="lang-ru">Первая фигура: Структура и условия</span></div>
+            </div>
+            <div class="slide-title-ar">ميزان الفطرة: بنية الشكل الأول</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-turquoise">
+                <h4>Structural Geometry | البنية الصورية</h4>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; font-family:'Cinzel', serif; font-size:1rem; margin:8px 0; text-align:center;">
+                  Major: <span class="term-badge term-m">M</span> — <span class="term-badge term-p">P</span><br>
+                  Minor: <span class="term-badge term-s">S</span> — <span class="term-badge term-m">M</span><br>
+                  <span style="border-top:2px solid var(--navy); display:inline-block; padding-top:4px; margin-top:4px;">
+                    ∴ Conclusion: <span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>
+                  </span>
+                </div>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    The Middle Term is the <strong>Subject of the Major</strong> and <strong>Predicate of the Minor</strong>. It is the most natural arrangement: S is included in M, and M is included in P $\implies$ S is necessarily in P.
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    Средний термин — <strong>субъект в большей посылке</strong> и <strong>предикат в меньшей</strong>. Это наиболее совершенный и естественный строй мышления: S включено в M, а M включено в P $\implies$ S с необходимостью включено в P.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-gold">
+                <h4>Conditions of Validity | شروط الإنتاج الخاصة</h4>
+                <div class="lang-en">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>إيجاب الصغرى (Minor Must Be Affirmative):</strong> If the minor were negative, the conclusion must be negative, distributing P. But if the major is affirmative, P is undistributed in its premise $\implies$ Illicit Major!</li>
+                    <li><strong>كلية الكبرى (Major Must Be Universal):</strong> If the major were particular, M would be undistributed in both premises $\implies$ Fallacy of Undistributed Middle!</li>
+                  </ol>
+                </div>
+                <div class="lang-ru">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>Утвердительность меньшей посылки (إيجاب الصغرى):</strong> Если бы меньшая посылка была отрицательной, вывод был бы отрицательным и распределил бы P, что при утвердительной большей посылке привело бы к незаконному расширению термина P (*illicit major*).</li>
+                    <li><strong>Общность большей посылки (كلية الكبرى):</strong> Если бы большая посылка была частной, средний термин M не был бы распределен ни в одной из посылок (*нераспределенный средний*).</li>
+                  </ol>
+                </div>
+                <div class="arabic-text" style="background:var(--gold-light); border:1px solid var(--gold); padding:8px 12px; border-radius:6px; margin-top:12px; font-size:0.95rem; font-weight:700; color:var(--gold-dark); text-align:center;">
+                  «بِشَرْطِ إِيجَابٍ لِصُغْرَى تُوجَدُ • وَكُلِّيَّةِ الْكُبْرَى الَّتِي تُعْتَمَدُ»
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 8,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Four Valid Moods of Figure 1",
+        titleRu: "Четыре правильных модуса 1-й фигуры (Barbara, Celarent, Darii, Ferio)",
+        titleAr: "ضروب الشكل الأول الأربعة المنتجة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Valid Moods: Figure 1</span><span class="lang-ru">Правильные модусы 1-й фигуры</span></div>
+            </div>
+            <div class="slide-title-ar">باربرا، سيلارنت، داريي، فيريو</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4 style="color:var(--navy);"><span class="badge" style="background:var(--navy); color:#FFF;">AAA</span> Barbara (باربرا)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> All M is P (A) • <strong>Minor:</strong> All S is M (A)<br>
+                <strong>∴ Conclusion:</strong> All S is P (A)<br>
+                <em>All humans are mortal; All Greeks are humans ∴ All Greeks are mortal.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Все M суть P (A) • <strong>Меньшая:</strong> Все S суть M (A)<br>
+                <strong>∴ Заключение:</strong> Все S суть P (A)<br>
+                <em>Все люди смертны; Все греки — люди ∴ Все греки смертны.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                كل جسم مؤلف، وكل مؤلف حادث ∴ فكل جسم حادث.
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4 style="color:var(--turquoise);"><span class="badge" style="background:var(--turquoise); color:#FFF;">EAE</span> Celarent (سيلارنت)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> No M is P (E) • <strong>Minor:</strong> All S is M (A)<br>
+                <strong>∴ Conclusion:</strong> No S is P (E)<br>
+                <em>No reptile has fur; All snakes are reptiles ∴ No snake has fur.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Ни одно M не есть P (E) • <strong>Меньшая:</strong> Все S суть M (A)<br>
+                <strong>∴ Заключение:</strong> Ни одно S не есть P (E)<br>
+                <em>Ни одна рептилия не имеет шерсти; Все змеи — рептилии ∴ Ни одна змея не имеет шерсти.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                لا شيء من الخمر بنافع، وكل مسكر خمر ∴ لا شيء من المسكر بنافع.
+              </div>
+            </div>
+
+            <div class="card highlight-gold">
+              <h4 style="color:var(--gold-dark);"><span class="badge" style="background:var(--gold); color:#FFF;">AII</span> Darii (داريي)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> All M is P (A) • <strong>Minor:</strong> Some S is M (I)<br>
+                <strong>∴ Conclusion:</strong> Some S is P (I)<br>
+                <em>All scholars are revered; Some citizens are scholars ∴ Some citizens are revered.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Все M суть P (A) • <strong>Меньшая:</strong> Некоторые S суть M (I)<br>
+                <strong>∴ Заключение:</strong> Некоторые S суть P (I)<br>
+                <em>Все ученые уважаемы; Некоторые граждане — ученые ∴ Некоторые граждане уважаемы.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                كل مجتهد مثاب، وبعض الطلاب مجتهد ∴ فبعض الطلاب مثاب.
+              </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid #8E44AD;">
+              <h4 style="color:#8E44AD;"><span class="badge" style="background:#8E44AD; color:#FFF;">EIO</span> Ferio (فيريو)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> No M is P (E) • <strong>Minor:</strong> Some S is M (I)<br>
+                <strong>∴ Conclusion:</strong> Some S is not P (O)<br>
+                <em>No injustice is lasting; Some rule is injustice ∴ Some rule is not lasting.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Ни одно M не есть P (E) • <strong>Меньшая:</strong> Некоторые S суть M (I)<br>
+                <strong>∴ Заключение:</strong> Некоторые S не суть P (O)<br>
+                <em>Никакая несправедливость не вечна; Некоторая власть несправедлива ∴ Некоторая власть не вечна.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                لا شيء من الظلم بدائم، وبعض الحكم ظلم ∴ فبعض الحكم ليس بدائم.
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 9,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "Figure 1: Critical Analysis & Fallacies",
+        titleRu: "Первая фигура: Анализ и типичные ошибки",
+        titleAr: "الشكل الأول: تحليل الإنتاج والمزالق الشائعة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Figure 1: Fallacy Analysis</span><span class="lang-ru">Первая фигура: Разбор ошибок</span></div>
+            </div>
+            <div class="slide-title-ar">لماذا يختل الإنتاج عند مخالفة الشروط؟</div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h4 style="color:#C0392B;"><span class="lang-en">Fallacy 1: Negative Minor (سلب الصغرى)</span><span class="lang-ru">Ошибка 1: Отрицательная меньшая посылка</span></h4>
+              <div class="lang-en" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p><strong>Attempted Mood:</strong> AEE-1 (Invalid in Fig 1!)</p>
+                <p>• Major: All birds (M) have feathers (P). [A]<br>
+                • Minor: No dog (S) is a bird (M). [E]<br>
+                • False Conclusion: No dog (S) has feathers (P). [E]</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>Why it fails:</strong> Feathers (P) is undistributed in the affirmative major, but distributed in the negative conclusion. This is the <em>Fallacy of Illicit Major</em>!
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p><strong>Ошибочный модус:</strong> AEE-1 (Недействителен в 1-й фигуре!)</p>
+                <p>• Большая: Все птицы (M) имеют перья (P). [A]<br>
+                • Меньшая: Ни одна собака (S) не птица (M). [E]<br>
+                • Ложное заключение: Ни одна собака (S) не имеет перьев (P). [E]</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>В чем ошибка:</strong> Предикат «имеют перья» (P) не распределен в большей посылке, но распределен в отрицательном заключении. Это <em>незаконное расширение большего термина (illicit major)</em>!
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h4 style="color:#C0392B;"><span class="lang-en">Fallacy 2: Particular Major (جزئية الكبرى)</span><span class="lang-ru">Ошибка 2: Частная большая посылка</span></h4>
+              <div class="lang-en" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p><strong>Attempted Mood:</strong> IAA-1 (Invalid!)</p>
+                <p>• Major: Some humans (M) are writers (P). [I]<br>
+                • Minor: All Greeks (S) are humans (M). [A]<br>
+                • False Conclusion: All Greeks (S) are writers (P). [A]</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>Why it fails:</strong> The Middle term "humans" (M) is undistributed in the particular major (I) and undistributed as predicate of affirmative minor (A). <em>Undistributed Middle</em>!
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p><strong>Ошибочный модус:</strong> IAA-1 (Недействителен!)</p>
+                <p>• Большая: Некоторые люди (M) — писатели (P). [I]<br>
+                • Меньшая: Все греки (S) — люди (M). [A]<br>
+                • Ложное заключение: Все греки (S) — писатели (P). [A]</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>В чем ошибка:</strong> Средний термин «люди» (M) не распределен ни разу: в частной посылке субъект не распределен, и в утвердительной предикат не распределен. <em>Нераспределенный средний термин</em>!
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 10,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Second Figure: Structure & Conditions",
+        titleRu: "Вторая фигура: Структура и условия продуктивности",
+        titleAr: "الشكل الثاني: البنية وشروط الإنتاج",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">The Second Figure (الشكل الثاني)</span><span class="lang-ru">Вторая фигура: Структура и условия</span></div>
+            </div>
+            <div class="slide-title-ar">ميزان التمييز والسلب: الشكل الثاني</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-navy">
+                <h4>Structural Geometry | البنية الصورية</h4>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; font-family:'Cinzel', serif; font-size:1rem; margin:8px 0; text-align:center;">
+                  Major: <span class="term-badge term-p">P</span> — <span class="term-badge term-m">M</span><br>
+                  Minor: <span class="term-badge term-s">S</span> — <span class="term-badge term-m">M</span><br>
+                  <span style="border-top:2px solid var(--navy); display:inline-block; padding-top:4px; margin-top:4px;">
+                    ∴ Conclusion: <span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>
+                  </span>
+                </div>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    The Middle Term is the <strong>Predicate in Both Premises</strong>. Because it is predicate in both, it serves to distinguish and separate classes rather than nest them.
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    Средний термин служит <strong>предикатом в обеих посылках</strong>. Из-за этого вторая фигура служит не для включения классов, а для их разграничения и отрицания сходства.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-gold">
+                <h4>Conditions of Validity | شروط الإنتاج الخاصة</h4>
+                <div class="lang-en">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>اختلاف المقدمتين في الكيف (Quality Must Differ):</strong> One premise must be affirmative and the other negative. If both were affirmative, M as predicate would never be distributed $\implies$ Undistributed Middle!</li>
+                    <li><strong>كلية الكبرى (Major Must Be Universal):</strong> The conclusion is always negative, distributing P. Hence P must be distributed in the major $\implies$ Major must be universal (A or E)!</li>
+                  </ol>
+                  <div style="background:#FFF3CD; border-left:4px solid #856404; padding:8px; border-radius:4px; margin-top:8px; font-size:0.83rem;">
+                    <strong>Crucial Consequence:</strong> The Second Figure NEVER yields an affirmative conclusion. It ONLY produces Negatives (E or O)!
+                  </div>
+                </div>
+                <div class="lang-ru">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>Различие качества посылок (اختلاف المقدمتين في الكيف):</strong> Одна посылка обязана быть утвердительной, а другая — отрицательной. Если бы обе были утвердительными, M как предикат не был бы распределен ни разу!</li>
+                    <li><strong>Общность большей посылки (كلية الكبرى):</strong> Заключение всегда отрицательное, распределяющее P. Значит, P обязан быть распределен в большей посылке $\implies$ Большая посылка должна быть общей (A или E)!</li>
+                  </ol>
+                  <div style="background:#FFF3CD; border-left:4px solid #856404; padding:8px; border-radius:4px; margin-top:8px; font-size:0.83rem;">
+                    <strong>Важнейшее следствие:</strong> Вторая фигура НИКОГДА не дает утвердительного заключения. Все её выводы — ИСКЛЮЧИТЕЛЬНО отрицательные (E или O)!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 11,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Four Valid Moods of Figure 2",
+        titleRu: "Четыре правильных модуса 2-й фигуры (Cesare, Camestres, Festino, Baroco)",
+        titleAr: "ضروب الشكل الثاني الأربعة المنتجة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Valid Moods: Figure 2</span><span class="lang-ru">Правильные модусы 2-й фигуры</span></div>
+            </div>
+            <div class="slide-title-ar">سيزاري، كاميستريس، فيستينو، باروكو</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4 style="color:var(--navy);"><span class="badge" style="background:var(--navy); color:#FFF;">EAE</span> Cesare (سيزاري)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> No P is M (E) • <strong>Minor:</strong> All S is M (A)<br>
+                <strong>∴ Conclusion:</strong> No S is P (E)<br>
+                <em>No stone is animate; All horses are animate ∴ No horse is a stone.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Ни одно P не есть M (E) • <strong>Меньшая:</strong> Все S суть M (A)<br>
+                <strong>∴ Заключение:</strong> Ни одно S не есть P (E)<br>
+                <em>Ни один камень не одушевлен; Все лошади одушевлены ∴ Ни одна лошадь не камень.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                لا شيء من الجماد بحساس، وكل فرس حساس ∴ لا شيء من الفرس بجماد.
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4 style="color:var(--turquoise);"><span class="badge" style="background:var(--turquoise); color:#FFF;">AEE</span> Camestres (كاميستريس)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> All P is M (A) • <strong>Minor:</strong> No S is M (E)<br>
+                <strong>∴ Conclusion:</strong> No S is P (E)<br>
+                <em>All stars illuminate; No planet illuminates ∴ No planet is a star.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Все P суть M (A) • <strong>Меньшая:</strong> Ни одно S не есть M (E)<br>
+                <strong>∴ Заключение:</strong> Ни одно S не есть P (E)<br>
+                <em>Все звезды светят; Ни одна планета не светит ∴ Ни одна планета не звезда.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                كل مؤمن صادق، ولا شيء من المنافق بصادق ∴ لا شيء من المنافق بمؤمن.
+              </div>
+            </div>
+
+            <div class="card highlight-gold">
+              <h4 style="color:var(--gold-dark);"><span class="badge" style="background:var(--gold); color:#FFF;">EIO</span> Festino (فيستينو)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> No P is M (E) • <strong>Minor:</strong> Some S is M (I)<br>
+                <strong>∴ Conclusion:</strong> Some S is not P (O)<br>
+                <em>No vice is noble; Some act is noble ∴ Some act is not vice.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Ни одно P не есть M (E) • <strong>Меньшая:</strong> Некоторые S суть M (I)<br>
+                <strong>∴ Заключение:</strong> Некоторые S не суть P (O)<br>
+                <em>Ни один порок не благороден; Некоторые поступки благородны ∴ Некоторые поступки не порок.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                لا شيء من الخيانة بشرف، وبعض الفعل شرف ∴ فبعض الفعل ليس بخيانة.
+              </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid #C0392B;">
+              <h4 style="color:#C0392B;"><span class="badge" style="background:#C0392B; color:#FFF;">AOO</span> Baroco (باروكو)</h4>
+              <div class="lang-en" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Major:</strong> All P is M (A) • <strong>Minor:</strong> Some S is not M (O)<br>
+                <strong>∴ Conclusion:</strong> Some S is not P (O)<br>
+                <em>All just laws protect citizens; Some decrees do not protect citizens ∴ Some decrees are not just laws.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.83rem; line-height:1.5; margin-top:4px;">
+                <strong>Большая:</strong> Все P суть M (A) • <strong>Меньшая:</strong> Некоторые S не суть M (O)<br>
+                <strong>∴ Заключение:</strong> Некоторые S не суть P (O)<br>
+                <em>Все справедливые законы защищают граждан; Некоторые указы не защищают граждан ∴ Некоторые указы не суть справедливые законы.</em>
+              </div>
+              <div class="arabic-text" style="font-size:0.92rem; color:var(--gold-dark); margin-top:4px;">
+                كل عدل واجب، وبعض الحكم ليس بواجب ∴ فبعض الحكم ليس بعدل.
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 12,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "Figure 2: Fallacy Breakdown",
+        titleRu: "Вторая фигура: Разбор ошибок и ложное утверждение",
+        titleAr: "الشكل الثاني: سوء التأليف ومغالطة الإيجاب المزدوج",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Figure 2: Fallacy Breakdown</span><span class="lang-ru">Вторая фигура: Разбор ошибок</span></div>
+            </div>
+            <div class="slide-title-ar">مغالطة الإيجاب المزدوج في الشكل الثاني</div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h4 style="color:#C0392B;"><span class="lang-en">Attempted Mood: AAA in Figure 2 (Invalid!)</span><span class="lang-ru">Ошибочный модус: AAA во второй фигуре (Недействителен!)</span></h4>
+              <div class="lang-en" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p>• Major: All horses (P) are animals (M). [A]<br>
+                • Minor: All humans (S) are animals (M). [A]<br>
+                • False Conclusion: ∴ All humans (S) are horses (P)! [A] (Absurd!)</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>Exact Logical Defect:</strong> The Middle Term "animals" (M) is the predicate of two affirmative propositions. The predicate of an affirmative proposition is <strong>undistributed</strong>. Thus, M is never distributed $\implies$ <em>Undistributed Middle!</em>
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.85rem; line-height:1.55; margin-top:6px;">
+                <p>• Большая: Все лошади (P) — животные (M). [A]<br>
+                • Меньшая: Все люди (S) — животные (M). [A]<br>
+                • Ложное заключение: ∴ Все люди (S) — лошади (P)! [A] (Абсурд!)</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>Точная причина ошибки:</strong> Средний термин «животные» (M) является предикатом двух утвердительных суждений. Предикат утвердительного суждения <strong>нераспределен</strong>. Следовательно, M не распределен ни разу $\implies$ <em>Нераспределенный средний термин!</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="card highlight-navy">
+              <h4>Theoretical Insight | التحقيق المنطقي</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>To conclude that two classes (S and P) are linked because both share a common genus (M) is completely invalid. Sharing a genus only proves they are under a broader class, not that they are identical.</p>
+                <p style="margin-top:8px;"><strong>Rule of Separation:</strong> Two classes can only be separated if one has a property that the other entirely lacks $\implies$ Exactly one premise must be negative!</p>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Заключать, что два класса (S и P) тождественны лишь потому, что оба входят в общий род (M) — грубейшая ошибка. Вхождение в один род не означает совпадение видов.</p>
+                <p style="margin-top:8px;"><strong>Закон разграничения:</strong> Два класса могут быть различены только если один из них обладает признаком, которого другой полностью лишен $\implies$ Ровно одна посылка обязана быть отрицательной!</p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 13,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Third Figure: Structure & Conditions",
+        titleRu: "Третья фигура: Структура и условия продуктивности",
+        titleAr: "الشكل الثالث: البنية وشروط الإنتاج",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">The Third Figure (الشكل الثالث)</span><span class="lang-ru">Третья фигура: Структура и условия</span></div>
+            </div>
+            <div class="slide-title-ar">ميزان التمثيل: بنية الشكل الثالث</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-navy">
+                <h4>Structural Geometry | البنية الصورية</h4>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; font-family:'Cinzel', serif; font-size:1rem; margin:8px 0; text-align:center;">
+                  Major: <span class="term-badge term-m">M</span> — <span class="term-badge term-p">P</span><br>
+                  Minor: <span class="term-badge term-m">M</span> — <span class="term-badge term-s">S</span><br>
+                  <span style="border-top:2px solid var(--navy); display:inline-block; padding-top:4px; margin-top:4px;">
+                    ∴ Conclusion: <span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>
+                  </span>
+                </div>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    The Middle Term is the <strong>Subject in Both Premises</strong>. This figure is primarily used to produce counterexamples, establish properties, and disprove universal claims.
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    Средний термин — <strong>субъект в обеих посылках</strong>. Эта фигура служит преимущественно для приведения контрпримеров, установления свойств и опровержения всеобщих тезисов оппонента.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-gold">
+                <h4>Conditions of Validity | شروط الإنتاج الخاصة</h4>
+                <div class="lang-en">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>إيجاب الصغرى (Minor Must Be Affirmative):</strong> If minor were negative, conclusion would be negative, distributing P, requiring P to be distributed in major $\implies$ Illicit major!</li>
+                    <li><strong>أن تكون إحدى المقدمتين كلية (At Least One Premise Universal):</strong> To ensure M is distributed at least once.</li>
+                  </ol>
+                  <div style="background:#EBF5FB; border-left:4px solid #2980B9; padding:8px; border-radius:4px; margin-top:8px; font-size:0.83rem;">
+                    <strong>Crucial Consequence:</strong> The Third Figure NEVER yields a Universal conclusion. Its conclusions are ALWAYS Particular (I or O)!
+                  </div>
+                </div>
+                <div class="lang-ru">
+                  <ol style="margin-left:20px; font-size:0.88rem; line-height:1.7; margin-top:8px;">
+                    <li><strong>Утвердительность меньшей посылки (إيجاب الصغرى):</strong> Если бы меньшая посылка была отрицательной, вывод был бы отрицательным и распределил бы P, что повлекло бы ошибку illicit major.</li>
+                    <li><strong>Общность хотя бы одной из посылок:</strong> Чтобы средний термин M был распределен хотя бы один раз.</li>
+                  </ol>
+                  <div style="background:#EBF5FB; border-left:4px solid #2980B9; padding:8px; border-radius:4px; margin-top:8px; font-size:0.83rem;">
+                    <strong>Важнейшее следствие:</strong> Третья фигура НИКОГДА не дает общих выводов. Все её заключения — ИСКЛЮЧИТЕЛЬНО Частные (I или O)!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 14,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Six Valid Moods of Figure 3",
+        titleRu: "Шесть правильных модусов 3-й фигуры",
+        titleAr: "ضروب الشكل الثالث الستة المنتجة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Valid Moods: Figure 3 (6 Moods)</span><span class="lang-ru">Правильные модусы 3-й фигуры (6 модусов)</span></div>
+            </div>
+            <div class="slide-title-ar">دارابتي، فيلابتون، ديساميس، داتيسي، بوكاردو، فيريسون</div>
+          </div>
+          <div class="grid-3">
+            <div class="card highlight-navy">
+              <h5 style="color:var(--navy);">AAI — Darapti (دارابتي)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                All M is P (A) • All M is S (A)<br>∴ Some S is P (I)<br>
+                <em>All birds are animals; All birds have wings ∴ Some winged beings are animals.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Все M суть P (A) • Все M суть S (A)<br>∴ Некоторые S суть P (I)<br>
+                <em>Все птицы — животные; Все птицы крылаты ∴ Некоторые крылатые — животные.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h5 style="color:var(--turquoise);">EAO — Felapton (فيلابتون)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                No M is P (E) • All M is S (A)<br>∴ Some S is not P (O)<br>
+                <em>No mineral is plant; All minerals are bodies ∴ Some bodies are not plants.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Ни одно M не есть P (E) • Все M суть S (A)<br>∴ Некоторые S не суть P (O)<br>
+                <em>Ни один минерал не растение; Все минералы — тела ∴ Некоторые тела не растения.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-gold">
+              <h5 style="color:var(--gold-dark);">IAI — Disamis (ديساميس)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                Some M is P (I) • All M is S (A)<br>∴ Some S is P (I)<br>
+                <em>Some metals are liquid; All metals are elements ∴ Some elements are liquid.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Некоторые M суть P (I) • Все M суть S (A)<br>∴ Некоторые S суть P (I)<br>
+                <em>Некоторые металлы жидкие; Все металлы — элементы ∴ Некоторые элементы жидкие.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-navy">
+              <h5 style="color:var(--navy);">AII — Datisi (داتيسي)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                All M is P (A) • Some M is S (I)<br>∴ Some S is P (I)<br>
+                <em>All scholars are pious; Some scholars are poor ∴ Some poor are pious.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Все M суть P (A) • Некоторые M суть S (I)<br>∴ Некоторые S суть P (I)<br>
+                <em>Все ученые благочестивы; Некоторые ученые бедны ∴ Некоторые бедные благочестивы.</em>
+              </div>
+            </div>
+
+            <div class="card" style="border-top:4px solid #C0392B;">
+              <h5 style="color:#C0392B;">OAO — Bocardo (بوكاردو)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                Some M is not P (O) • All M is S (A)<br>∴ Some S is not P (O)<br>
+                <em>Some humans are not just; All humans are rational ∴ Some rational beings are not just.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Некоторые M не суть P (O) • Все M суть S (A)<br>∴ Некоторые S не суть P (O)<br>
+                <em>Некоторые люди не справедливы; Все люди разумны ∴ Некоторые разумные не справедливы.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h5 style="color:var(--turquoise);">EIO — Ferison (فيريسون)</h5>
+              <div class="lang-en" style="font-size:0.78rem; line-height:1.45;">
+                No M is P (E) • Some M is S (I)<br>∴ Some S is not P (O)<br>
+                <em>No lie is virtue; Some lies are pleasant ∴ Some pleasant things are not virtue.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.78rem; line-height:1.45;">
+                Ни одно M не есть P (E) • Некоторые M суть S (I)<br>∴ Некоторые S не суть P (O)<br>
+                <em>Никакая ложь не добродетель; Некоторая ложь приятна ∴ Нечто приятное не добродетель.</em>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 15,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "Figure 3: Dedicated Incorrect vs. Correct Comparison",
+        titleRu: "Третья фигура: Сравнение правильного вывода и ошибки",
+        titleAr: "الشكل الثالث: مقارنة تفصيلية بين الصواب والمغالطة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Figure 3: Comparison</span><span class="lang-ru">Третья фигура: Правильный вывод vs Ошибка</span></div>
+            </div>
+            <div class="slide-title-ar">المقارنة الدقيقة: دارابتي الصواب مقابل مغالطة الكلية</div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="border-left:4px solid #27AE60;">
+              <h4 style="color:#27AE60;">✔ Valid: Darapti (AAI-3) | الضرب الصحيح</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>• Major: All birds (M) are animals (P). [A]<br>
+                • Minor: All birds (M) have feathers (S). [A]<br>
+                <strong>∴ Valid Conclusion:</strong> Some feathered beings (S) are animals (P). [I]</p>
+                <div class="step-box" style="border-left-color:#27AE60; background:#EAFAF1; margin-top:8px;">
+                  <strong>Why it holds:</strong> Since birds share both being animals and having feathers, there is an established overlap between animals and feathered beings.
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>• Большая: Все птицы (M) — животные (P). [A]<br>
+                • Меньшая: Все птицы (M) имеют перья (S). [A]<br>
+                <strong>∴ Правильное заключение:</strong> Некоторые пернатые (S) — животные (P). [I]</p>
+                <div class="step-box" style="border-left-color:#27AE60; background:#EAFAF1; margin-top:8px;">
+                  <strong>Почему это верно:</strong> Поскольку класс птиц обладает обоими свойствами, установлено пересечение классов пернатых и животных.
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h4 style="color:#C0392B;">✖ Fallacy: Illicit Minor (AAA in Figure 3) | خطأ الكلية</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>• Major: All birds (M) are animals (P). [A]<br>
+                • Minor: All birds (M) have feathers (S). [A]<br>
+                <strong>∴ Invalid Leap:</strong> All feathered beings (S) are animals (P)! [A] (False!)</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>Why it fails:</strong> The Minor Term "feathered beings" (S) is the predicate of an affirmative minor, so it is <strong>undistributed</strong>. Concluding "All S is P" distributes S $\implies$ <em>Fallacy of Illicit Minor!</em>
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>• Большая: Все птицы (M) — животные (P). [A]<br>
+                • Меньшая: Все птицы (M) имеют перья (S). [A]<br>
+                <strong>∴ Ложный скачок:</strong> Все пернатые (S) — животные (P)! [A] (Ошибка!)</p>
+                <div class="step-box" style="border-left-color:#C0392B; background:#FFF5F5; margin-top:8px;">
+                  <strong>В чем ошибка:</strong> Меньший термин «пернатые» (S) является предикатом меньшей посылки и <strong>нераспределен</strong>. В заключении же он распределяется всеобщностью $\implies$ <em>Незаконное расширение меньшего термина (Illicit Minor)!</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 16,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Fourth Figure: Structure & Conditions",
+        titleRu: "Четвертая фигура: Структура и условия продуктивности",
+        titleAr: "الشكل الرابع: البنية وشروط الإنتاج",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">The Fourth Figure (الشكل الرابع)</span><span class="lang-ru">Четвертая фигура: Структура и условия</span></div>
+            </div>
+            <div class="slide-title-ar">ميزان العكس: بنية الشكل الرابع</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="card highlight-navy">
+                <h4>Structural Geometry | البنية الصورية</h4>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; font-family:'Cinzel', serif; font-size:1rem; margin:8px 0; text-align:center;">
+                  Major: <span class="term-badge term-p">P</span> — <span class="term-badge term-m">M</span><br>
+                  Minor: <span class="term-badge term-m">M</span> — <span class="term-badge term-s">S</span><br>
+                  <span style="border-top:2px solid var(--navy); display:inline-block; padding-top:4px; margin-top:4px;">
+                    ∴ Conclusion: <span class="term-badge term-s">S</span> — <span class="term-badge term-p">P</span>
+                  </span>
+                </div>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    The Middle Term is <strong>Predicate in the Major</strong> and <strong>Subject in the Minor</strong>. It is the direct inverse of the First Figure (الشكل المنعكس).
+                  </p>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; line-height:1.55;">
+                    Средний термин — <strong>предикат в большей посылке</strong> и <strong>субъект в меньшей</strong>. Это прямо противоположное расположение по отношению к первой фигуре (обратная фигура).
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card highlight-gold">
+                <h4>Conditions of Validity | شروط الإنتاج الخاصة</h4>
+                <div class="lang-en">
+                  <p style="font-size:0.86rem; line-height:1.6;">
+                    The traditional condition is the <strong>Absence of the Two Weaknesses (عدم اجتماع الخستين)</strong>:
+                  </p>
+                  <ul style="margin-left:20px; font-size:0.84rem; line-height:1.6; margin-top:4px;">
+                    <li>If the Major is affirmative, the Minor must be Universal.</li>
+                    <li>If the Minor is affirmative, the Conclusion must be Particular.</li>
+                    <li>If either premise is negative, the Major must be Universal.</li>
+                  </ul>
+                </div>
+                <div class="lang-ru">
+                  <p style="font-size:0.86rem; line-height:1.6;">
+                    Традиционное классическое правило — <strong>недопустимость объединения двух слабостей (عدم اجتماع الخستين)</strong>:
+                  </p>
+                  <ul style="margin-left:20px; font-size:0.84rem; line-height:1.6; margin-top:4px;">
+                    <li>Если большая посылка утвердительная, меньшая обязана быть общей.</li>
+                    <li>Если меньшая посылка утвердительная, заключение обязано быть частным.</li>
+                    <li>Если хотя бы одна посылка отрицательная, большая обязана быть общей.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 17,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "The Five Valid Moods of Figure 4",
+        titleRu: "Пять правильных модусов 4-й фигуры",
+        titleAr: "ضروب الشكل الرابع الخمسة المنتجة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Valid Moods: Figure 4 (5 Moods)</span><span class="lang-ru">Правильные модусы 4-й фигуры (5 модусов)</span></div>
+            </div>
+            <div class="slide-title-ar">برامانتيب، كامينيس، ديماريس، فيسابو، فريزيسون</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h5 style="color:var(--navy);">AAI — Bramantip (برامانتيب)</h5>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.45;">
+                All P is M (A) • All M is S (A) ∴ Some S is P (I)<br>
+                <em>All apples are fruits; All fruits are plants ∴ Some plants are apples.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.45;">
+                Все P суть M (A) • Все M суть S (A) ∴ Некоторые S суть P (I)<br>
+                <em>Все яблоки — плоды; Все плоды — растения ∴ Некоторые растения — яблоки.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h5 style="color:var(--turquoise);">AEE — Camenes (كامينيس)</h5>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.45;">
+                All P is M (A) • No M is S (E) ∴ No S is P (E)<br>
+                <em>All trees are plants; No plant is mineral ∴ No mineral is a tree.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.45;">
+                Все P суть M (A) • Ни одно M не есть S (E) ∴ Ни одно S не есть P (E)<br>
+                <em>Все деревья — растения; Ни одно растение не минерал ∴ Ни один минерал не дерево.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-gold">
+              <h5 style="color:var(--gold-dark);">IAI — Dimaris (ديماريس)</h5>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.45;">
+                Some P is M (I) • All M is S (A) ∴ Some S is P (I)<br>
+                <em>Some scholars are poets; All poets are artists ∴ Some artists are scholars.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.45;">
+                Некоторые P суть M (I) • Все M суть S (A) ∴ Некоторые S суть P (I)<br>
+                <em>Некоторые ученые — поэты; Все поэты — творцы ∴ Некоторые творцы — ученые.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-navy">
+              <h5 style="color:var(--navy);">EAO — Fesapo (فيسابو)</h5>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.45;">
+                No P is M (E) • All M is S (A) ∴ Some S is not P (O)<br>
+                <em>No quadrupeds are birds; All birds are vertebrates ∴ Some vertebrates are not quadrupeds.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.45;">
+                Ни одно P не есть M (E) • Все M суть S (A) ∴ Некоторые S не суть P (O)<br>
+                <em>Ни одно четвероногое не птица; Все птицы — позвоночные ∴ Некоторые позвоночные не четвероногие.</em>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise" style="grid-column: span 2;">
+              <h5 style="color:var(--turquoise);">EIO — Fresison (فريزيسون)</h5>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.45;">
+                No P is M (E) • Some M is S (I) ∴ Some S is not P (O)<br>
+                <em>No vice is laudable; Some laudable things are difficult ∴ Some difficult things are not vice.</em>
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.45;">
+                Ни одно P не есть M (E) • Некоторые M суть S (I) ∴ Некоторые S не суть P (O)<br>
+                <em>Никакой порок не похвален; Нечто похвальное трудно ∴ Нечто трудное не порок.</em>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 18,
+        part: "Part II — The Four Figures",
+        partRu: "Часть II — Четыре фигуры",
+        titleEn: "Figure 4: Cognition & Conversion",
+        titleRu: "Четвертая фигура: Удаленность от интуиции и редукция",
+        titleAr: "الشكل الرابع: البُعد عن الطبع والرجوع بالعكس",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part II — The Four Figures</span><span class="lang-ru">Часть II — Четыре фигуры</span></div>
+              <div class="slide-title-en"><span class="lang-en">Figure 4: Cognition & Conversion</span><span class="lang-ru">Четвертая фигура: Интуиция и сведение</span></div>
+            </div>
+            <div class="slide-title-ar">علاقة الشكل الرابع بالعكس المستوي</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>Why Is It Remote from Intuition? | أبعد الأشكال عن الطبع</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Classical Muslim logicians (such as Avicenna and al-Akhdari) observed that the Fourth Figure runs counter to the natural flow of thought:</p>
+                <p style="margin-top:6px;">In human reason, we naturally predicate the higher genus (P) of the species (S). In Figure 4, we place P as subject and S as predicate in the premises, and then flip them back in the conclusion.</p>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Классические исламские логики (Ибн Сина, аль-Фараби, аль-Ахдари) единодушно отмечали, что 4-я фигура противоречит естественному ходу мысли:</p>
+                <p style="margin-top:6px;">Человеческий разум естественно высказывает высший род (P) о виде (S). В 4-й же фигуре мы берем P субъектом, а S предикатом, чтобы затем перевернуть их в заключении.</p>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4>Relationship to Conversion | الرجوع إلى الأول بالعكس</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Every mood of the Fourth Figure is mathematically reducible to the First Figure by simply <strong>converting the premises</strong> or <strong>transposing the premises and converting the conclusion</strong>:</p>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; margin-top:8px; font-size:0.83rem;">
+                  <strong>Example:</strong> Transposing the premises of <em>Camenes (AEE-4)</em> immediately yields <em>Celarent (EAE-1)</em> with conclusion "No P is S", which by simple conversion yields "No S is P"!
+                </div>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Каждый модус 4-й фигуры математически сводится к 1-й фигуре путем <strong>простого обращения посылок</strong> или <strong>перестановки посылок с обращением заключения</strong>:</p>
+                <div style="background:var(--bg-subtle); padding:10px; border-radius:6px; margin-top:8px; font-size:0.83rem;">
+                  <strong>Пример:</strong> Перестановка посылок в <em>Camenes (AEE-4)</em> мгновенно дает модус <em>Celarent (EAE-1)</em> с выводом «Ни одно P не есть S», что при простом обращении дает «Ни одно S не есть P»!
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 19,
+        part: "Part III — Comparative Analysis",
+        partRu: "Часть III — Сравнительный анализ",
+        titleEn: "Master Rules of the Four Figures",
+        titleRu: "Сводная таблица специальных условий продуктивности 4-х фигур",
+        titleAr: "جدول شروط الإنتاج التفصيلية للأشكال الأربعة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part III — Comparative Analysis</span><span class="lang-ru">Часть III — Сравнительный анализ</span></div>
+              <div class="slide-title-en"><span class="lang-en">Rules of the Four Figures</span><span class="lang-ru">Условия продуктивности 4-х фигур</span></div>
+            </div>
+            <div class="slide-title-ar">شروط الإنتاج الخاصة لكل شكل</div>
+          </div>
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th><span class="lang-en">Figure</span><span class="lang-ru">Фигура</span></th>
+                <th><span class="lang-en">Position of M</span><span class="lang-ru">Положение M</span></th>
+                <th><span class="lang-en">Specific Conditions</span><span class="lang-ru">Специальные условия продуктивности</span></th>
+                <th><span class="lang-en">Allowed Conclusions</span><span class="lang-ru">Возможные выводы</span></th>
+                <th><span class="lang-en">Valid Moods</span><span class="lang-ru">Модусы</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1st (الأول)</strong></td>
+                <td><span class="term-badge term-m">M</span>–<span class="term-badge term-p">P</span> / <span class="term-badge term-s">S</span>–<span class="term-badge term-m">M</span></td>
+                <td>
+                  <span class="lang-en">1. Minor must be Affirmative (إيجاب الصغرى)<br>2. Major must be Universal (كلية الكبرى)</span>
+                  <span class="lang-ru">1. Меньшая посылка утвердительная<br>2. Большая посылка общая</span>
+                </td>
+                <td><strong>All 4: A, E, I, O</strong></td>
+                <td>4 (AAA, EAE, AII, EIO)</td>
+              </tr>
+              <tr>
+                <td><strong>2nd (الثاني)</strong></td>
+                <td><span class="term-badge term-p">P</span>–<span class="term-badge term-m">M</span> / <span class="term-badge term-s">S</span>–<span class="term-badge term-m">M</span></td>
+                <td>
+                  <span class="lang-en">1. Quality must differ (اختلاف الكيف)<br>2. Major must be Universal (كلية الكبرى)</span>
+                  <span class="lang-ru">1. Разное качество посылок (+ и -)<br>2. Большая посылка общая</span>
+                </td>
+                <td><strong>Negatives only: E, O</strong></td>
+                <td>4 (EAE, AEE, EIO, AOO)</td>
+              </tr>
+              <tr>
+                <td><strong>3rd (الثالث)</strong></td>
+                <td><span class="term-badge term-m">M</span>–<span class="term-badge term-p">P</span> / <span class="term-badge term-m">M</span>–<span class="term-badge term-s">S</span></td>
+                <td>
+                  <span class="lang-en">1. Minor must be Affirmative (إيجاب الصغرى)<br>2. At least one premise Universal</span>
+                  <span class="lang-ru">1. Меньшая посылка утвердительная<br>2. Хотя бы одна посылка общая</span>
+                </td>
+                <td><strong>Particulars only: I, O</strong></td>
+                <td>6 (AAI, EAO, IAI, AII, OAO, EIO)</td>
+              </tr>
+              <tr>
+                <td><strong>4th (الرابع)</strong></td>
+                <td><span class="term-badge term-p">P</span>–<span class="term-badge term-m">M</span> / <span class="term-badge term-m">M</span>–<span class="term-badge term-s">S</span></td>
+                <td>
+                  <span class="lang-en">No two weaknesses (عدم اجتماع الخستين). If Major affirmative, Minor universal; If Minor affirmative, conclusion particular; If either negative, Major universal.</span>
+                  <span class="lang-ru">Недопустимость двух слабостей. Если большая утвердительная, меньшая общая; если меньшая утвердительная, вывод частный; если есть отрицание, большая общая.</span>
+                </td>
+                <td><strong>AEE, AAI, IAI, EAO, EIO</strong></td>
+                <td>5 (AAI, AEE, IAI, EAO, EIO)</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      }
+    ,
+
+      {
+        id: 20,
+        part: "Part III — Comparative Analysis",
+        partRu: "Часть III — Сравнительный анализ",
+        titleEn: "Master Comparative Matrix of All Four Figures",
+        titleRu: "Сравнительная матрица всех четырех фигур",
+        titleAr: "المصفوفة المقارنة الشاملة لخصائص الأشكال",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part III — Comparative Analysis</span><span class="lang-ru">Часть III — Сравнительный анализ</span></div>
+              <div class="slide-title-en"><span class="lang-en">Comparative Matrix</span><span class="lang-ru">Сравнительная матрица 4-х фигур</span></div>
+            </div>
+            <div class="slide-title-ar">المقارنة المعيارية في الوظيفة والإنتاج</div>
+          </div>
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th><span class="lang-en">Figure</span><span class="lang-ru">Фигура</span></th>
+                <th><span class="lang-en">Epistemological Role</span><span class="lang-ru">Эпистемологическая роль</span></th>
+                <th><span class="lang-en">Naturalness</span><span class="lang-ru">Естественность</span></th>
+                <th><span class="lang-en">Primary Scientific Field</span><span class="lang-ru">Основная сфера применения</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Figure 1 (الأول)</strong></td>
+                <td><span class="lang-en">Foundation of Demonstrative Science (برهان العلوم)</span><span class="lang-ru">Основа доказательных наук (аксиоматика)</span></td>
+                <td><span style="color:#27AE60; font-weight:700;">Most Natural (ميزان الفطرة)</span></td>
+                <td><span class="lang-en">Mathematics, Theology (العقائد), Universal Law</span><span class="lang-ru">Математика, теология (акыда), общие законы</span></td>
+              </tr>
+              <tr>
+                <td><strong>Figure 2 (الثاني)</strong></td>
+                <td><span class="lang-en">Discrimination & Refutation of Identity (التمييز والسلب)</span><span class="lang-ru">Различение видов и опровержение тождества</span></td>
+                <td><span style="color:#2980B9; font-weight:700;">High (قريب من الطبع)</span></td>
+                <td><span class="lang-en">Taxonomy, Diagnosis, Negative Proofs (التنزيه)</span><span class="lang-ru">Классификация, диагностика, апофатическое богословие</span></td>
+              </tr>
+              <tr>
+                <td><strong>Figure 3 (الثالث)</strong></td>
+                <td><span class="lang-en">Exceptions & Counterexamples (النقض والأمثلة)</span><span class="lang-ru">Приведение контрпримеров и опровержение обобщений</span></td>
+                <td><span style="color:#D35400; font-weight:700;">Moderate (متوسط)</span></td>
+                <td><span class="lang-en">Jurisprudence (الفقه), Empirical Observation</span><span class="lang-ru">Юриспруденция (фикх), эмпирические наблюдения</span></td>
+              </tr>
+              <tr>
+                <td><strong>Figure 4 (الرابع)</strong></td>
+                <td><span class="lang-en">Inverted Classification (التصنيف المعكوس)</span><span class="lang-ru">Инвертированная классификация</span></td>
+                <td><span style="color:#C0392B; font-weight:700;">Least Natural (أبعدها عن الطبع)</span></td>
+                <td><span class="lang-en">Formal Logic Exercises, Reduction Drills</span><span class="lang-ru">Логические упражнения, тренинг редукции</span></td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      }
+    ,
+
+      {
+        id: 21,
+        part: "Part III — Comparative Analysis",
+        partRu: "Часть III — Сравнительный анализ",
+        titleEn: "Common Syllogistic Errors & Fallacies",
+        titleRu: "Типичные формальные ошибки силлогизма",
+        titleAr: "المغالطات الصورية الشائعة في الأقيسة الحملية",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part III — Comparative Analysis</span><span class="lang-ru">Часть III — Сравнительный анализ</span></div>
+              <div class="slide-title-en"><span class="lang-en">Common Syllogistic Errors</span><span class="lang-ru">Типичные логические ошибки</span></div>
+            </div>
+            <div class="slide-title-ar">المزالق الثمانية في الاستدلال الصوري</div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h5 style="color:#C0392B;">1. Undistributed Middle (عدم استغراق الأوسط)</h5>
+              <p style="font-size:0.83rem; line-height:1.5;">
+                <span class="lang-en">M is not distributed in either premise. The premises never refer to all members of M, so S and P may relate to completely disjoint subsets!</span>
+                <span class="lang-ru">Средний термин M не распределен ни разу. Посылки говорят о разных частях объема M, поэтому между S и P нет гарантированной связи!</span>
+              </p>
+            </div>
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h5 style="color:#C0392B;">2. Illicit Major / Minor (الاستغراق غير المشروع)</h5>
+              <p style="font-size:0.83rem; line-height:1.5;">
+                <span class="lang-en">A term is distributed in the conclusion without having been distributed in its premise. You cannot conclude about ALL when you only asserted about SOME!</span>
+                <span class="lang-ru">Термин распределен в заключении, не будучи распределен в своей посылке. Нельзя судить обо ВСЕХ, зная лишь о НЕКОТОРЫХ!</span>
+              </p>
+            </div>
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h5 style="color:#C0392B;">3. Two Negative Premises (الإنتاج من سالبتين)</h5>
+              <p style="font-size:0.83rem; line-height:1.5;">
+                <span class="lang-en">Negative premises sever all connections between S, P, and M. Separation from a middle term gives zero information about whether S and P overlap.</span>
+                <span class="lang-ru">Две отрицательные посылки полностью разрывают связь между терминами. Отделение от среднего термина не говорит, пересекаются ли S и P между собой.</span>
+              </p>
+            </div>
+            <div class="card" style="border-left:4px solid #C0392B;">
+              <h5 style="color:#C0392B;">4. Two Particular Premises (الإنتاج من جزئيتين)</h5>
+              <p style="font-size:0.83rem; line-height:1.5;">
+                <span class="lang-en">Particular premises never guarantee that the "some" spoken of in one premise is the same "some" spoken of in the other.</span>
+                <span class="lang-ru">Две частные посылки никогда не гарантируют, что «некоторые», упомянутые в одной посылке — это те же самые «некоторые» из другой.</span>
+              </p>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 22,
+        part: "Part III — Comparative Analysis",
+        partRu: "Часть III — Сравнительный анализ",
+        titleEn: "General Rules of Syllogistic Validity",
+        titleRu: "Общие правила истинности категорического силлогизма",
+        titleAr: "القواعد العامة لإنتاج القياس الحملي",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part III — Comparative Analysis</span><span class="lang-ru">Часть III — Сравнительный анализ</span></div>
+              <div class="slide-title-en"><span class="lang-en">General Rules of Validity</span><span class="lang-ru">Общие правила категорического силлогизма</span></div>
+            </div>
+            <div class="slide-title-ar">القواعد الكلية الحاكمة لجميع الأشكال</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>Rules of Quantity & Distribution | قواعد الاستغراق والكم</h4>
+              <ol style="margin-left:20px; font-size:0.85rem; line-height:1.65; margin-top:6px;">
+                <li><span class="lang-en"><strong>Exactly Three Terms:</strong> S, P, and M in the same univocal meaning (no equivocation / اشتراك لفظي).</span><span class="lang-ru"><strong>Ровно три термина:</strong> S, P и M в строго однозначном смысле (без двусмысленности).</span></li>
+                <li><span class="lang-en"><strong>Middle Term Must Be Distributed:</strong> At least once in the premises.</span><span class="lang-ru"><strong>Средний термин должен быть распределен:</strong> Хотя бы один раз в посылках.</span></li>
+                <li><span class="lang-en"><strong>No Term Distributed in Conclusion:</strong> Unless distributed in its premise (No illicit leap).</span><span class="lang-ru"><strong>Никакой термин не распределяется в заключении:</strong> Если он не был распределен в посылке.</span></li>
+              </ol>
+            </div>
+
+            <div class="card highlight-gold">
+              <h4>Rules of Quality & Consequence | قواعد الكيف والتبعية</h4>
+              <ol style="margin-left:20px; font-size:0.85rem; line-height:1.65; margin-top:6px;">
+                <li><span class="lang-en"><strong>No Conclusion from Two Negatives:</strong> لا إنتاج من سالبتين.</span><span class="lang-ru"><strong>Из двух отрицательных посылок вывод не следует:</strong> لا إنتاج من سالبتين.</span></li>
+                <li><span class="lang-en"><strong>Conclusion Follows the Weaker Premise:</strong> النتيجة تتبع أخس المقدمتين (Negative over affirmative; Particular over universal).</span><span class="lang-ru"><strong>Вывод следует за более слабой посылкой:</strong> (Отрицание слабее утверждения; Частное слабее общего).</span></li>
+                <li><span class="lang-en"><strong>Two Affirmative Premises:</strong> Yield an Affirmative conclusion exclusively.</span><span class="lang-ru"><strong>Две утвердительные посылки:</strong> Дают исключительно утвердительное заключение.</span></li>
+              </ol>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 23,
+        part: "Part IV — Classical Textual Foundation",
+        partRu: "Часть IV — Первоисточник",
+        titleEn: "Al-Sullam al-Munawraq: Classical Foundation",
+        titleRu: "«Ас-Суллам аль-Мунаврак»: Текстологическая основа",
+        titleAr: "السلم المنورق: التأصيل المتني الموثق",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part IV — Classical Text</span><span class="lang-ru">Часть IV — Первоисточник</span></div>
+              <div class="slide-title-en"><span class="lang-en">Al-Sullam al-Munawraq (السلم المنورق)</span><span class="lang-ru">«Ас-Суллам аль-Мунаврак» имама аль-Ахдари</span></div>
+            </div>
+            <div class="slide-title-ar">نظم الإمام الأخضري (ت 983 هـ)</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight">
+              <div class="arabic-text" style="font-size:1.15rem; font-weight:700; color:var(--navy); line-height:2; text-align:center;">
+                الشَّكْلُ عِنْدَهُمْ هُوَ الْهَيْئَةُ الْحَاصِلَهْ ... مِنْ غَيْرِ أَنْ تُعْتَبَرَ السُّورِيَّهْ<br>
+                مِنْ حَمْلٍ أَوْ وَضْعٍ لِذَا الْأَوْسَطِ فِي ... مَقَامِهِ، فَهْيَ أَرْبَعٌ تُفِي<br>
+                حَمْلٌ بِصُغْرَى، وَضْعُهُ بِكُبْرَى ... يُدْعَى بِشَكْلٍ أَوَّلٍ وَيُدْرَى<br>
+                وَحَمْلُهُ فِي الْكُلِّ ثَانٍ، وَعُكِسْ ... فِي ثَالِثٍ، وَرَابِعٌ قَدِ انْتَكَسْ
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <div class="lang-en">
+                <h4>Scholarly Translation & Exposition</h4>
+                <p style="font-size:0.86rem; line-height:1.6; margin-top:4px;">
+                  <em>"A figure to them is the structural form obtained, without considering the quantifier; from the middle term's role as predicate or subject in its place. These are four complete figures: Predicate in minor, subject in major is known as the First. Predicate in both is the Second; reversed (subject in both) is the Third; and the Fourth is inverted."</em>
+                </p>
+                <div style="font-size:0.8rem; color:var(--muted); margin-top:8px; border-top:1px dashed var(--border); padding-top:6px;">
+                  Source: <em>Sharh al-Sullam</em> by Shaykh Ahmad al-Damanhuri (d. 1192 AH) and al-Bajuri.
+                </div>
+              </div>
+              <div class="lang-ru">
+                <h4>Академический перевод и комментарий</h4>
+                <p style="font-size:0.86rem; line-height:1.6; margin-top:4px;">
+                  <em>«Фигура у логиков — это форма строения, получаемая без учета квантора суждения, из роли среднего термина как предиката или субъекта. Таковых полных четыре фигуры: предикат в меньшей, субъект в большей — именуется Первой. Предикат в обеих — Вторая; обратная ей (субъект в обеих) — Третья; а Четвертая — инвертированная».</em>
+                </p>
+                <div style="font-size:0.8rem; color:var(--muted); margin-top:8px; border-top:1px dashed var(--border); padding-top:6px;">
+                  Источник: «Идах аль-Мубхам» шейха ад-Даманхури (1192 г.х.) и комментарии имама аль-Баджури.
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 24,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Memory Techniques & Mental Maps",
+        titleRu: "Мнемоника и ментальные карты для запоминания",
+        titleAr: "تقنيات التذكر والخرائط الذهنية للأشكال",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Memory Techniques & Maps</span><span class="lang-ru">Мнемонические карты фигур</span></div>
+            </div>
+            <div class="slide-title-ar">الخريطة الذهنية لضبط مواضع الأوسط</div>
+          </div>
+          <div class="grid-4">
+            <div class="card highlight-navy" style="text-align:center;">
+              <h4 style="color:var(--navy);">Fig 1: Center Bridge</h4>
+              <div style="font-size:2rem; margin:8px 0; color:var(--turquoise);">↘</div>
+              <div class="lang-en" style="font-size:0.8rem;">Subject in Major, Predicate in Minor. Downward forward stroke.</div>
+              <div class="lang-ru" style="font-size:0.8rem;">Субъект в большей, предикат в меньшей. Диагональ вниз вправо.</div>
+            </div>
+            <div class="card highlight-turquoise" style="text-align:center;">
+              <h4 style="color:var(--turquoise);">Fig 2: Right Wall</h4>
+              <div style="font-size:2rem; margin:8px 0; color:var(--navy);">⫸</div>
+              <div class="lang-en" style="font-size:0.8rem;">Predicate in Both. M is on the right side of both premises.</div>
+              <div class="lang-ru" style="font-size:0.8rem;">Предикат в обеих. M стоит справа в обеих посылках.</div>
+            </div>
+            <div class="card highlight-gold" style="text-align:center;">
+              <h4 style="color:var(--gold-dark);">Fig 3: Left Pillar</h4>
+              <div style="font-size:2rem; margin:8px 0; color:var(--gold);">⫷</div>
+              <div class="lang-en" style="font-size:0.8rem;">Subject in Both. M is on the left side of both premises.</div>
+              <div class="lang-ru" style="font-size:0.8rem;">Субъект в обеих. M стоит слева (субъектом) в обеих посылках.</div>
+            </div>
+            <div class="card" style="border-top:4px solid #8E44AD; text-align:center;">
+              <h4 style="color:#8E44AD;">Fig 4: Inverse Zigzag</h4>
+              <div style="font-size:2rem; margin:8px 0; color:#8E44AD;">↗</div>
+              <div class="lang-en" style="font-size:0.8rem;">Predicate in Major, Subject in Minor. Backward diagonal stroke.</div>
+              <div class="lang-ru" style="font-size:0.8rem;">Предикат в большей, субъект в меньшей. Обратная диагональ.</div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 25,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Practical Exercises: Set A (Exercises 1–5)",
+        titleRu: "Практические упражнения: Набор А (Задачи 1–5)",
+        titleAr: "تدريبات عملية تطبيقية: المجموعة الأولى (١ - ٥)",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Exercises: Set A</span><span class="lang-ru">Задачи: Набор А (1–5)</span></div>
+            </div>
+            <div class="slide-title-ar">التطبيقات العملية لاختبار صحة الأقيسة</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h5>Exercise 1: All metals conduct; Copper is metal</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All metals (M) conduct heat (P) [A]<br>
+                Minor: All copper (S) is metal (M) [A]<br>
+                <strong>Solution:</strong> Fig 1, Mood AAA (Barbara) ⟹ ∴ All copper conducts heat (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все металлы (M) проводят тепло (P) [A]<br>
+                Меньшая: Вся медь (S) — металл (M) [A]<br>
+                <strong>Решение:</strong> Фигура 1, Модус AAA (Barbara) ⟹ ∴ Вся медь проводит тепло (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 2: No mammal has gills; Whales are mammals</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: No mammal (M) has gills (P) [E]<br>
+                Minor: All whales (S) are mammals (M) [A]<br>
+                <strong>Solution:</strong> Fig 1, Mood EAE (Celarent) ⟹ ∴ No whale has gills (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Ни одно млекопитающее (M) не имеет жабр (P) [E]<br>
+                Меньшая: Все киты (S) — млекопитающие (M) [A]<br>
+                <strong>Решение:</strong> Фигура 1, Модус EAE (Celarent) ⟹ ∴ Ни один кит не имеет жабр (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 3: All dogs are mammals; All cats are mammals</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All dogs (P) are mammals (M) [A]<br>
+                Minor: All cats (S) are mammals (M) [A]<br>
+                <strong>Solution:</strong> Fig 2, Mood AAA ⟹ Undistributed Middle (Invalid ✖).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все собаки (P) — млекопитающие (M) [A]<br>
+                Меньшая: Все кошки (S) — млекопитающие (M) [A]<br>
+                <strong>Решение:</strong> Фигура 2, Модус AAA ⟹ Нераспределенный средний термин (Недействителен ✖).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 4: No mineral is plant; All minerals are bodies</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: No mineral (M) is plant (P) [E]<br>
+                Minor: All minerals (M) are bodies (S) [A]<br>
+                <strong>Solution:</strong> Fig 3, Mood EAO (Felapton) ⟹ ∴ Some bodies are not plants (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Ни один минерал (M) не есть растение (P) [E]<br>
+                Меньшая: Все минералы (M) — тела (S) [A]<br>
+                <strong>Решение:</strong> Фигура 3, Модус EAO (Felapton) ⟹ ∴ Некоторые тела не суть растения (Правильно ✔).
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 26,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Practical Exercises: Set B (Exercises 6–10)",
+        titleRu: "Практические упражнения: Набор B (Задачи 6–10)",
+        titleAr: "تدريبات عملية تطبيقية: المجموعة الثانية (٦ - ١٠)",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Exercises: Set B</span><span class="lang-ru">Задачи: Набор B (6–10)</span></div>
+            </div>
+            <div class="slide-title-ar">التطبيقات العملية: فحص الإنتاج والمغالطات</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h5>Exercise 6: All squares are rectangles; All squares are rhombuses</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All squares (M) are rectangles (P) [A]<br>
+                Minor: All squares (M) are rhombuses (S) [A]<br>
+                <strong>Solution:</strong> Fig 3, Mood AAI (Darapti) ⟹ ∴ Some rhombuses are rectangles (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все квадраты (M) — прямоугольники (P) [A]<br>
+                Меньшая: Все квадраты (M) — ромбы (S) [A]<br>
+                <strong>Решение:</strong> Фигура 3, Модус AAI (Darapti) ⟹ ∴ Некоторые ромбы — прямоугольники (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 7: No circle is polygon; Some geometric figures are circles</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: No circle (M) is polygon (P) [E]<br>
+                Minor: Some figures (S) are circles (M) [I]<br>
+                <strong>Solution:</strong> Fig 1, Mood EIO (Ferio) ⟹ ∴ Some figures are not polygons (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Ни один круг (M) не есть многоугольник (P) [E]<br>
+                Меньшая: Некоторые фигуры (S) — круги (M) [I]<br>
+                <strong>Решение:</strong> Фигура 1, Модус EIO (Ferio) ⟹ ∴ Некоторые фигуры не суть многоугольники (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 8: All philosophers are thinkers; Some humans are not thinkers</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All philosophers (P) are thinkers (M) [A]<br>
+                Minor: Some humans (S) are not thinkers (M) [O]<br>
+                <strong>Solution:</strong> Fig 2, Mood AOO (Baroco) ⟹ ∴ Some humans are not philosophers (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все философы (P) — мыслители (M) [A]<br>
+                Меньшая: Некоторые люди (S) не суть мыслители (M) [O]<br>
+                <strong>Решение:</strong> Фигура 2, Модус AOO (Baroco) ⟹ ∴ Некоторые люди не суть философы (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 9: Some students are athletes; Some students are musicians</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: Some students (M) are athletes (P) [I]<br>
+                Minor: Some students (M) are musicians (S) [I]<br>
+                <strong>Solution:</strong> Fig 3, Mood III ⟹ Two Particular Premises (Invalid ✖).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Некоторые студенты (M) — спортсмены (P) [I]<br>
+                Меньшая: Некоторые студенты (M) — музыканты (S) [I]<br>
+                <strong>Решение:</strong> Фигура 3, Модус III ⟹ Две частные посылки не дают вывода (Недействителен ✖).
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 27,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Practical Exercises: Set C (Exercises 11–14)",
+        titleRu: "Практические упражнения: Набор C (Задачи 11–14)",
+        titleAr: "تدريبات عملية تطبيقية: المجموعة الثالثة (١١ - ١٤)",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Exercises: Set C</span><span class="lang-ru">Задачи: Набор C (11–14)</span></div>
+            </div>
+            <div class="slide-title-ar">التطبيقات العملية: تمارين متقدمة</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h5>Exercise 11: No reptile is warm-blooded; All snakes are reptiles</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: No reptile (M) is warm-blooded (P) [E]<br>
+                Minor: All snakes (S) are reptiles (M) [A]<br>
+                <strong>Solution:</strong> Fig 1, Mood EAE (Celarent) ⟹ ∴ No snake is warm-blooded (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Ни одна рептилия (M) не теплокровна (P) [E]<br>
+                Меньшая: Все змеи (S) — рептилии (M) [A]<br>
+                <strong>Решение:</strong> Фигура 1, Модус EAE (Celarent) ⟹ ∴ Ни одна змея не теплокровна (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 12: All poets are writers; Some writers are novelists</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All poets (P) are writers (M) [A]<br>
+                Minor: Some novelists (S) are writers (M) [I]<br>
+                <strong>Solution:</strong> Fig 2, Mood AI? ⟹ Two affirmative premises in Figure 2! Undistributed Middle (Invalid ✖).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все поэты (P) — писатели (M) [A]<br>
+                Меньшая: Некоторые романисты (S) — писатели (M) [I]<br>
+                <strong>Решение:</strong> Фигура 2, Модус AI? ⟹ Две утвердительные посылки во 2-й фигуре! Нераспределенный средний термин (Недействителен ✖).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 13: All roses are flowers; All roses have thorns</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All roses (M) are flowers (P) [A]<br>
+                Minor: All roses (M) have thorns (S) [A]<br>
+                <strong>Solution:</strong> Fig 3, Mood AAI (Darapti) ⟹ ∴ Some thorny plants are flowers (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все розы (M) — цветы (P) [A]<br>
+                Меньшая: Все розы (M) колючи (S) [A]<br>
+                <strong>Решение:</strong> Фигура 3, Модус AAI (Darapti) ⟹ ∴ Нечто колючее есть цветок (Правильно ✔).
+              </div>
+            </div>
+            <div class="card">
+              <h5>Exercise 14: All stars are suns; No planet is a sun</h5>
+              <div class="lang-en" style="font-size:0.82rem; margin-top:4px;">
+                Major: All stars (P) are suns (M) [A]<br>
+                Minor: No planet (S) is a sun (M) [E]<br>
+                <strong>Solution:</strong> Fig 2, Mood AEE (Camestres) ⟹ ∴ No planet is a star (Valid ✔).
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; margin-top:4px;">
+                Большая: Все звезды (P) — солнца (M) [A]<br>
+                Меньшая: Ни одна планета (S) не есть солнце (M) [E]<br>
+                <strong>Решение:</strong> Фигура 2, Модус AEE (Camestres) ⟹ ∴ Ни одна планета не есть звезда (Правильно ✔).
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 28,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Comprehensive Summary & Synthesis",
+        titleRu: "Итоговый синтез и методологическое резюме",
+        titleAr: "الخلاصة الكلية والتركيب المنهجي",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Comprehensive Summary</span><span class="lang-ru">Итоговый синтез курса</span></div>
+            </div>
+            <div class="slide-title-ar">الخلاصة الكلية لقوانين الأشكال</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>5-Step Syllogistic Algorithm | خوارزمية الفحص الصوري</h4>
+              <ol style="margin-left:20px; font-size:0.85rem; line-height:1.65; margin-top:6px;">
+                <li><span class="lang-en"><strong>Locate the Three Terms:</strong> Identify S (minor), P (major), and M (mediating).</span><span class="lang-ru"><strong>Выделите три термина:</strong> S (субъект заключения), P (предикат заключения) и M (повторяющийся в посылках).</span></li>
+                <li><span class="lang-en"><strong>Determine the Figure:</strong> By checking the position of M across both premises.</span><span class="lang-ru"><strong>Определите фигуру:</strong> По расположению термина M в посылках (1, 2, 3 или 4).</span></li>
+                <li><span class="lang-en"><strong>Check General Rules:</strong> Ensure at least one premise is affirmative and at least one is universal.</span><span class="lang-ru"><strong>Проверьте общие правила:</strong> Хотя бы одна посылка утвердительна и хотя бы одна общая.</span></li>
+                <li><span class="lang-en"><strong>Apply Figure-Specific Rules:</strong> Verify the conditions of the identified figure.</span><span class="lang-ru"><strong>Проверьте специальные правила фигуры:</strong> Исключите специфические ошибки фигуры.</span></li>
+                <li><span class="lang-en"><strong>Formulate Conclusion:</strong> Follow the weaker premise in quality and quantity.</span><span class="lang-ru"><strong>Сформулируйте вывод:</strong> Заключение следует за слабейшей посылкой.</span></li>
+              </ol>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4>The 19 Productive Moods at a Glance | الضروب الـ 19</h4>
+              <div style="font-size:0.86rem; line-height:1.8; margin-top:6px;">
+                • <strong>Figure 1 (4):</strong> Barbara, Celarent, Darii, Ferio.<br>
+                • <strong>Figure 2 (4):</strong> Cesare, Camestres, Festino, Baroco.<br>
+                • <strong>Figure 3 (6):</strong> Darapti, Felapton, Disamis, Datisi, Bocardo, Ferison.<br>
+                • <strong>Figure 4 (5):</strong> Bramantip, Camenes, Dimaris, Fesapo, Fresison.<br>
+                <div style="border-top:1px solid var(--border); padding-top:6px; margin-top:6px; color:var(--gold-dark); font-weight:700;">
+                  Total Valid Combinations: 19 out of 256 mathematically possible moods!
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 29,
+        part: "Part V — Practice & Revision",
+        partRu: "Часть V — Практика и повторение",
+        titleEn: "Questions & Critical Epilogue",
+        titleRu: "Вопросы для дискуссии и заключение",
+        titleAr: "أسئلة للنقاش والتفكير النقدي وخاتمة",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part V — Practice & Revision</span><span class="lang-ru">Часть V — Практика и повторение</span></div>
+              <div class="slide-title-en"><span class="lang-en">Questions & Discussion</span><span class="lang-ru">Вопросы для размышления</span></div>
+            </div>
+            <div class="slide-title-ar">أسئلة لتعميق الفهم وخاتمة الدورة</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>Critical Discussion Questions | أسئلة التفكير النقدي</h4>
+              <ul style="margin-left:20px; font-size:0.85rem; line-height:1.7; margin-top:6px;">
+                <li><span class="lang-en">Why did Aristotle only treat three figures, leaving the fourth to later logicians?</span><span class="lang-ru">Почему Аристотель подробно исследовал три фигуры, оставив четвертую ученикам (Теофрасту и Галену)?</span></li>
+                <li><span class="lang-en">How do Euler circles provide a spatial proof of syllogistic validity?</span><span class="lang-ru">Каким образом круги Эйлера дают наглядное пространственное доказательство истинности вывода?</span></li>
+                <li><span class="lang-en">Why is the Baroco (AOO-2) mood impossible to reduce by simple conversion?</span><span class="lang-ru">Почему модус Baroco (AOO-2) невозможно свести методом простого обращения?</span></li>
+              </ul>
+            </div>
+
+            <div class="card highlight-gold">
+              <h4>Academic Epilogue | خاتمة علمية</h4>
+              <div class="lang-en" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Mastering categorical syllogisms is not merely a historical study; it provides the rigorous foundation of logical consistency, mathematical proof, legal argumentation, and critical thinking.</p>
+                <p class="arabic-text" style="font-size:1.1rem; color:var(--gold-dark); margin-top:10px; font-weight:700;">
+                  «وَهَذَا آخِرُ مَا أَرَدْنَاهُ مِنْ بَيَانِ الْأَشْكَالِ الْأَرْبَعَةِ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ».
+                </p>
+              </div>
+              <div class="lang-ru" style="font-size:0.86rem; line-height:1.6; margin-top:6px;">
+                <p>Освоение категорического силлогизма — это не просто исторический экскурс, а выработка фундаментального аппарата строгости мышления, математического доказательства, юридической аргументации и критики софизмов.</p>
+                <p class="arabic-text" style="font-size:1.1rem; color:var(--gold-dark); margin-top:10px; font-weight:700;">
+                  «وَهَذَا آخِرُ مَا أَرَدْنَاهُ مِنْ بَيَانِ الْأَشْكَالِ الْأَرْبَعَةِ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ».
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 30,
+        part: "Part VI — Advanced Reductions & Visual Modeling",
+        partRu: "Часть VI — Моделирование и редукция",
+        titleEn: "Euler & Venn Diagram Modeling",
+        titleRu: "Геометрическое моделирование: Круги Эйлера и диаграммы Венна",
+        titleAr: "التمثيل الهندسي الشامل: دوائر أويلر ومخططات فَنّ",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part VI — Visual Modeling</span><span class="lang-ru">Часть VI — Моделирование и редукция</span></div>
+              <div class="slide-title-en"><span class="lang-en">Euler & Venn Diagrams</span><span class="lang-ru">Круги Эйлера и диаграммы Венна</span></div>
+            </div>
+            <div class="slide-title-ar">التمثيل الهندسي الرياضي لقضايا القياس</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>Euler Circles (دوائر أويلر)</h4>
+              <div class="lang-en" style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                <p>Euler circles represent <strong>actual class containment and disjointness</strong>:</p>
+                <ul style="margin-left:20px; margin-top:4px;">
+                  <li><strong>A (All S is P):</strong> The S circle is drawn entirely inside the P circle.</li>
+                  <li><strong>E (No S is P):</strong> S and P are completely separated circles.</li>
+                  <li><strong>I (Some S is P):</strong> S and P intersect; shaded or marked overlapping region.</li>
+                  <li><strong>O (Some S is not P):</strong> A point exists in S outside of P.</li>
+                </ul>
+              </div>
+              <div class="lang-ru" style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                <p>Круги Эйлера наглядно выражают <strong>реальное включение и разделение объемов понятий</strong>:</p>
+                <ul style="margin-left:20px; margin-top:4px;">
+                  <li><strong>A (Все S суть P):</strong> Круг S целиком находится внутри круга P.</li>
+                  <li><strong>E (Ни одно S не есть P):</strong> Круги S и P полностью изолированы друг от друга.</li>
+                  <li><strong>I (Некоторые S суть P):</strong> Круги S и P пересекаются.</li>
+                  <li><strong>O (Некоторые S не суть P):</strong> В объеме S существует область вне круга P.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4>Three-Circle Venn Diagrams (مخططات فَنّ الثلاثية)</h4>
+              <div class="lang-en" style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                <p>Venn diagrams use three mutually overlapping circles (S, P, M) dividing space into 8 distinct zones:</p>
+                <ul style="margin-left:20px; margin-top:4px;">
+                  <li><strong>Shading:</strong> Indicates that a specific region is completely empty (no members).</li>
+                  <li><strong>Marking 'X':</strong> Indicates that a region definitely contains at least one entity.</li>
+                  <li><strong>Validity Criterion:</strong> If diagramming the premises automatically diagrams the conclusion without any extra marking, the syllogism is unconditionally valid!</li>
+                </ul>
+              </div>
+              <div class="lang-ru" style="font-size:0.85rem; line-height:1.6; margin-top:6px;">
+                <p>Диаграммы Венна используют три взаимно пересекающихся круга (S, P, M), делящих пространство на 8 зон:</p>
+                <ul style="margin-left:20px; margin-top:4px;">
+                  <li><strong>Штриховка:</strong> Обозначает, что соответствующая область пуста (нет элементов).</li>
+                  <li><strong>Знак 'X':</strong> Обозначает, что в данной области гарантированно есть хотя бы один элемент.</li>
+                  <li><strong>Критерий истинности:</strong> Если после нанесения посылок заключение уже оказалось нанесённым на диаграмму — силлогизм безусловно верен!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 31,
+        part: "Part VI — Advanced Reductions & Visual Modeling",
+        partRu: "Часть VI — Моделирование и редукция",
+        titleEn: "The Classical Methods of Reduction",
+        titleRu: "Классические методы сведения к первой фигуре",
+        titleAr: "طرق رد الأشكال إلى الشكل الأول",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part VI — Reductions</span><span class="lang-ru">Часть VI — Моделирование и редукция</span></div>
+              <div class="slide-title-en"><span class="lang-en">Methods of Reduction (طرق الرد)</span><span class="lang-ru">Три метода сведения (редукции)</span></div>
+            </div>
+            <div class="slide-title-ar">العكس المستوي وبرهان الخُلف والافتراض</div>
+          </div>
+          <div class="grid-3">
+            <div class="card highlight-navy">
+              <h4>1. Simple Conversion (العكس المستوي)</h4>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Direct conversion of premises to match Figure 1 (M–P, S–M).<br>
+                • Universal Negative (E) converts to E: "No A is B" $\iff$ "No B is A".<br>
+                • Universal Affirmative (A) converts by limitation to I.<br>
+                • Particular Affirmative (I) converts to I.<br>
+                • Particular Negative (O) <strong>cannot be converted</strong>!
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Прямое обращение посылок для приведения к структуре 1-й фигуры (M–P, S–M).<br>
+                • Общеотрицательное (E) обращается в E: «Ни одно A не есть B» $\iff$ «Ни одно B не есть A».<br>
+                • Общеутвердительное (A) обращается с ограничением в I.<br>
+                • Частноутвердительное (I) обращается в I.<br>
+                • Частноотрицательное (O) <strong>обращению НЕ подлежит</strong>!
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4>2. Reductio ad Absurdum (برهان الخُلف)</h4>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Used when a premise is O (Baroco and Bocardo):<br>
+                Assume the contradictory of the conclusion is true.<br>
+                Combine that assumption with one granted premise in Figure 1.<br>
+                Deduce a conclusion that directly contradicts the other granted premise!<br>
+                ∴ The assumption is impossible $\implies$ Original conclusion is true.
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Применяется, когда посылка суждение O (Baroco и Bocardo):<br>
+                Допускаем истинность противоречащего суждения.<br>
+                Объединяем допущение с одной из истинных посылок в 1-й фигуре.<br>
+                Получаем следствие, прямо противоречащее второй истинной посылке!<br>
+                ∴ Допущение ложно $\implies$ Исходное заключение доказано.
+              </div>
+            </div>
+
+            <div class="card highlight-gold">
+              <h4>3. Ecthesis / Exposition (الافتراض)</h4>
+              <div class="lang-en" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Avicenna's intuitive proof method:<br>
+                Isolates a specific individual or subclass ($d$) falling under the subject.<br>
+                Shows that $d$ possesses both properties P and S simultaneously.<br>
+                Concludes that an existential overlap necessarily exists: "Some S is P".
+              </div>
+              <div class="lang-ru" style="font-size:0.82rem; line-height:1.55; margin-top:6px;">
+                Метод Ибн Сины (выделение индивида):<br>
+                Выделяется конкретный существующий индивид или подмножество ($d$).<br>
+                Показывается, что $d$ одновременно обладает свойствами P и S.<br>
+                Делается вывод о наличии реального пересечения: «Некоторые S суть P».
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ,
+
+      {
+        id: 32,
+        part: "Part VI — Advanced Reductions & Visual Modeling",
+        partRu: "Часть VI — Моделирование и редукция",
+        titleEn: "Step-by-Step Proofs: Baroco & Bocardo",
+        titleRu: "Пошаговые доказательства от противного: Бароко и Бокардо",
+        titleAr: "التطبيق البرهاني لبرهان الخُلف: إثبات باروكو وبوكاردو",
+        render: () => `
+          <div class="slide-header">
+            <div>
+              <div class="slide-part-tag"><span class="lang-en">Part VI — Formal Proofs</span><span class="lang-ru">Часть VI — Моделирование и редукция</span></div>
+              <div class="slide-title-en"><span class="lang-en">Proofs of Baroco & Bocardo</span><span class="lang-ru">Доказательства модусов Baroco и Bocardo</span></div>
+            </div>
+            <div class="slide-title-ar">برهان الخُلف لرد باروكو وبوكاردو إلى باربرا</div>
+          </div>
+          <div class="grid-2">
+            <div class="card highlight-navy">
+              <h4>Proof of Baroco (AOO-2) via Barbara</h4>
+              <div class="lang-en">
+                <div style="font-size:0.82rem; margin-top:4px;">
+                  <strong>Given:</strong> Major: All P is M (A). Minor: Some S is not M (O).<br>
+                  <strong>To Prove:</strong> ∴ Some S is not P (O).
+                </div>
+                <div class="step-box" style="margin-top:8px;">
+                  <strong>Step 1:</strong> Assume conclusion is false $\implies$ Its contradictory is true: <strong>All S is P</strong> (A).
+                </div>
+                <div class="step-box">
+                  <strong>Step 2:</strong> Combine Assumption with original Major in Figure 1:<br>
+                  • Major: All P is M (A) [Granted]<br>
+                  • Minor: All S is P (A) [Assumption]
+                </div>
+                <div class="step-box">
+                  <strong>Step 3:</strong> Deduce via Barbara (AAA-1): <strong>All S is M</strong> (A).
+                </div>
+                <div class="step-box" style="border-left-color:#C53030; background:#FFF5F5;">
+                  <strong>Step 4: Impossibility!</strong> "All S is M" directly contradicts the granted Minor: <em>"Some S is not M"</em> (O)!<br>
+                  ∴ The assumption is false $\implies$ Original conclusion <strong>Some S is not P</strong> is definitively true. $lacksquare$
+                </div>
+              </div>
+              <div class="lang-ru">
+                <div style="font-size:0.82rem; margin-top:4px;">
+                  <strong>Дано:</strong> Большая: Все P суть M (A). Меньшая: Некоторые S не суть M (O).<br>
+                  <strong>Требуется доказать:</strong> ∴ Некоторые S не суть P (O).
+                </div>
+                <div class="step-box" style="margin-top:8px;">
+                  <strong>Шаг 1:</strong> Допустим, заключение ложно $\implies$ Истинно противоречащее: <strong>Все S суть P</strong> (A).
+                </div>
+                <div class="step-box">
+                  <strong>Шаг 2:</strong> Соединим допущение с исходной большей посылкой в 1-й фигуре:<br>
+                  • Большая: Все P суть M (A) [Исходная]<br>
+                  • Меньшая: Все S суть P (A) [Допущение]
+                </div>
+                <div class="step-box">
+                  <strong>Шаг 3:</strong> По модусу Barbara (AAA-1) выводим: <strong>Все S суть M</strong> (A).
+                </div>
+                <div class="step-box" style="border-left-color:#C53030; background:#FFF5F5;">
+                  <strong>Шаг 4: Противоречие!</strong> «Все S суть M» прямо противоречит истинной исходной меньшей посылке: <em>«Некоторые S не суть M»</em> (O)!<br>
+                  ∴ Допущение ложно $\implies$ Исходное заключение <strong>Некоторые S не суть P</strong> истинно. $lacksquare$
+                </div>
+              </div>
+            </div>
+
+            <div class="card highlight-turquoise">
+              <h4>Proof of Bocardo (OAO-3) via Barbara</h4>
+              <div class="lang-en">
+                <div style="font-size:0.82rem; margin-top:4px;">
+                  <strong>Given:</strong> Major: Some M is not P (O). Minor: All M is S (A).<br>
+                  <strong>To Prove:</strong> ∴ Some S is not P (O).
+                </div>
+                <div class="step-box" style="margin-top:8px;">
+                  <strong>Step 1:</strong> Assume conclusion is false $\implies$ Its contradictory is true: <strong>All S is P</strong> (A).
+                </div>
+                <div class="step-box">
+                  <strong>Step 2:</strong> Combine Assumption with original Minor in Figure 1:<br>
+                  • Major: All S is P (A) [Assumption]<br>
+                  • Minor: All M is S (A) [Granted]
+                </div>
+                <div class="step-box">
+                  <strong>Step 3:</strong> Deduce via Barbara (AAA-1): <strong>All M is P</strong> (A).
+                </div>
+                <div class="step-box" style="border-left-color:#C53030; background:#FFF5F5;">
+                  <strong>Step 4: Impossibility!</strong> "All M is P" directly contradicts the granted Major: <em>"Some M is not P"</em> (O)!<br>
+                  ∴ The assumption is false $\implies$ Original conclusion <strong>Some S is not P</strong> is definitively true. $lacksquare$
+                </div>
+              </div>
+              <div class="lang-ru">
+                <div style="font-size:0.82rem; margin-top:4px;">
+                  <strong>Дано:</strong> Большая: Некоторые M не суть P (O). Меньшая: Все M суть S (A).<br>
+                  <strong>Требуется доказать:</strong> ∴ Некоторые S не суть P (O).
+                </div>
+                <div class="step-box" style="margin-top:8px;">
+                  <strong>Шаг 1:</strong> Допустим, заключение ложно $\implies$ Истинно противоречащее: <strong>Все S суть P</strong> (A).
+                </div>
+                <div class="step-box">
+                  <strong>Шаг 2:</strong> Соединим допущение с исходной меньшей посылкой в 1-й фигуре:<br>
+                  • Большая: Все S суть P (A) [Допущение]<br>
+                  • Меньшая: Все M суть S (A) [Исходная]
+                </div>
+                <div class="step-box">
+                  <strong>Шаг 3:</strong> По модусу Barbara (AAA-1) выводим: <strong>Все M суть P</strong> (A).
+                </div>
+                <div class="step-box" style="border-left-color:#C53030; background:#FFF5F5;">
+                  <strong>Шаг 4: Противоречие!</strong> «Все M суть P» прямо противоречит исходной истинной большей посылке: <em>«Некоторые M не суть P»</em> (O)!<br>
+                  ∴ Допущение ложно $\implies$ Исходное заключение <strong>Некоторые S не суть P</strong> истинно. $lacksquare$
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    
+    ];
+
+    let currentLanguage = localStorage.getItem('deck_lang') || 'ru';
+    let currentSlide = 0;
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('deck_lang', lang);
+      document.body.classList.remove('lang-ru', 'lang-en', 'lang-both');
+      document.body.classList.add('lang-' + lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      updateDropdownLanguage();
+      renderSlide(currentSlide);
+    }
+
+    function updateDropdownLanguage() {
+      const dropdown = document.getElementById('slideDropdown');
+      if (!dropdown) return;
+      dropdown.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        const titleLang = (currentLanguage === 'ru' && s.titleRu) ? s.titleRu : s.titleEn;
+        opt.innerText = `${idx + 1}. ${titleLang} | ${s.titleAr}`;
+        dropdown.appendChild(opt);
+      });
+      dropdown.value = currentSlide;
+    }
+
+    function renderSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      const slide = slides[index];
+      const container = document.getElementById('slideContent');
+      container.innerHTML = slide.render();
+
+      document.getElementById('slideCounter').innerText = `Slide ${index + 1} of ${slides.length}`;
+      const progressPercent = ((index + 1) / slides.length) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+      document.getElementById('slideDropdown').value = index;
+
+      document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('nextBtn').disabled = index === slides.length - 1;
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        renderSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        renderSlide(currentSlide - 1);
+      }
+    }
+
+    function goToSlide(index) {
+      renderSlide(index);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') prevSlide();
+      else if (e.key === 'Home') goToSlide(0);
+      else if (e.key === 'End') goToSlide(slides.length - 1);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLanguage);
+      renderSlide(0);
+    });
+  </script>
+</body>
+</html>
