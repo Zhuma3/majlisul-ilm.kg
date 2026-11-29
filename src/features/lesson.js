@@ -41,6 +41,7 @@ export async function mountLesson({ params, query, view }) {
   const cleanups = [];
   let player = null;
   let subtitleTimer = null;
+  let playerStartTimer = null;
 
   const isDone = () => !!getState().courseProgress[course.id].completedLessons[n];
   const prev = n > 1 && videoFor(course, n - 1) ? n - 1 : null;
@@ -86,6 +87,7 @@ export async function mountLesson({ params, query, view }) {
       try { cleanups.pop()(); } catch (e) { console.error(e); }
     }
     clearInterval(subtitleTimer);
+    clearTimeout(playerStartTimer);
     if (player && player.destroy) {
       try { player.destroy(); } catch { /* ignore */ }
     }
@@ -124,7 +126,7 @@ export async function mountLesson({ params, query, view }) {
     }
     body.innerHTML = `
       <div class="video-wrap"><div id="ytHost"></div></div>
-      <p class="muted" id="ytFallback" hidden>تعذّر تشغيل هذا المحتوى داخل الصفحة.<br><a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(watchUrl)}">افتح على YouTube ↗</a></p>
+      <p class="muted" id="ytFallback" hidden>قد يطلب YouTube تسجيل الدخول أو تأكيد أنك لست روبوتاً. جرّب المشغّل أو افتح الفيديو مباشرة.<br><a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(watchUrl)}">افتح على YouTube ↗</a></p>
       <div class="row"><label>السرعة <select id="speed">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => `<option value="${s}" ${s === (getState().playbackSpeed || 1) ? "selected" : ""}>${s}×</option>`).join("")}</select></label>
       <a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(watchUrl)}">يوتيوب ↗</a></div>
       <div class="ts-add"><input id="tsText" type="text" placeholder="ملاحظة عند هذه اللحظة من الفيديو…" aria-label="نص الملاحظة"><button id="tsBtn" class="btn btn-xs" type="button">⏱ إضافة</button></div>
@@ -197,6 +199,13 @@ export async function mountLesson({ params, query, view }) {
         vars.listType = "playlist";
         vars.list = media.id;
       }
+      let playerStarted = false;
+      playerStartTimer = setTimeout(() => {
+        if (!playerStarted) {
+          const fb = body.querySelector("#ytFallback");
+          if (fb) fb.hidden = false;
+        }
+      }, 15000);
       player = new window.YT.Player(host, {
         ...(media.kind === "video" ? { videoId: media.id } : {}),
         host: "https://www.youtube-nocookie.com",
@@ -212,8 +221,17 @@ export async function mountLesson({ params, query, view }) {
             const fb = body.querySelector("#ytFallback");
             const code = ev?.data;
             console.warn("تعذّر تشغيل فيديو YouTube داخل الصفحة", code);
+            clearTimeout(playerStartTimer);
             if (fb) fb.hidden = false;
             host.hidden = true;
+          },
+          onStateChange: (ev) => {
+            if (ev.data === window.YT.PlayerState.PLAYING) {
+              playerStarted = true;
+              clearTimeout(playerStartTimer);
+              const fb = body.querySelector("#ytFallback");
+              if (fb) fb.hidden = true;
+            }
           },
         },
       });
@@ -230,6 +248,7 @@ export async function mountLesson({ params, query, view }) {
         }, 400);
       }
     } catch {
+      clearTimeout(playerStartTimer);
       const host = body.querySelector("#ytHost");
       if (host) host.hidden = true;
       body.querySelector("#ytFallback").hidden = false;
