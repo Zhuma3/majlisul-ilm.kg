@@ -7,6 +7,7 @@ import { mountBookReader } from "../components/book-reader.js";
 import { mountQuiz } from "../components/quiz.js";
 import { savePdf, getPdf, deletePdf } from "../core/pdfs.js";
 import { lessonContent } from "./lesson-content.js";
+import { loadYouTubeIframeApi, parseYouTubeInput } from "../core/youtube.js";
 
 const TABS = [
   ["video", "▶ الفيديو"],
@@ -17,28 +18,6 @@ const TABS = [
   ["notes", "📝 ملاحظاتي"],
   ["pdf", "📄 PDF"],
 ];
-
-let ytPromise = null;
-function loadYT() {
-  if (window.YT && window.YT.Player) return Promise.resolve();
-  if (!ytPromise) {
-    ytPromise = new Promise((resolve, reject) => {
-      const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        if (prev) prev();
-        resolve();
-      };
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      s.onerror = () => {
-        ytPromise = null;
-        reject(new Error("youtube-api"));
-      };
-      document.head.appendChild(s);
-    });
-  }
-  return ytPromise;
-}
 
 export async function mountLesson({ params, query, view }) {
   const course = getCourse(params.course);
@@ -129,12 +108,25 @@ export async function mountLesson({ params, query, view }) {
   }
 
   async function tabVideo() {
-    const subs = (await getJSON("subtitles.json"))[video.videoId];
+    const media = video.playlistId
+      ? parseYouTubeInput(`https://www.youtube.com/playlist?list=${video.playlistId}`)
+      : parseYouTubeInput(video.videoId || video.url || video.youtubeUrl);
+    const watchUrl = media?.watchUrl || (video.playlistId
+      ? `https://www.youtube.com/playlist?list=${encodeURIComponent(video.playlistId)}`
+      : `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId || "")}`);
+    let subs = null;
+    if (media?.kind === "video") {
+      try {
+        subs = (await getJSON("subtitles.json"))[media.id];
+      } catch (e) {
+        console.error("تعذّر تحميل ترجمة الفيديو", e);
+      }
+    }
     body.innerHTML = `
       <div class="video-wrap"><div id="ytHost"></div></div>
-      <p class="muted" id="ytFallback" hidden>تعذّر تحميل المشغّل. <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${esc(video.videoId)}">افتح الفيديو على يوتيوب ↗</a></p>
+      <p class="muted" id="ytFallback" hidden>تعذّر تشغيل هذا المحتوى داخل الصفحة.<br><a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(watchUrl)}">افتح على YouTube ↗</a></p>
       <div class="row"><label>السرعة <select id="speed">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => `<option value="${s}" ${s === (getState().playbackSpeed || 1) ? "selected" : ""}>${s}×</option>`).join("")}</select></label>
-      <a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${esc(video.videoId)}">يوتيوب ↗</a></div>
+      <a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(watchUrl)}">يوتيوب ↗</a></div>
       <div class="ts-add"><input id="tsText" type="text" placeholder="ملاحظة عند هذه اللحظة من الفيديو…" aria-label="نص الملاحظة"><button id="tsBtn" class="btn btn-xs" type="button">⏱ إضافة</button></div>
       <div id="tsList"></div>
       ${subs ? `<h3>الترجمة التفاعلية (عربي / русский)</h3><div id="subs" class="subs">${subs.phrases.map((p, i) => `<button type="button" class="phrase" data-i="${i}" data-t="${p.start}"><small>${fmtTime(p.start)}</small><span class="ar">${esc(p.ar)}</span><span class="ru">${esc(p.ru || "")}</span></button>`).join("")}</div>` : `<p class="muted">لا توجد ترجمة تفاعلية لهذا الفيديو.</p>`}`;
@@ -189,15 +181,24 @@ export async function mountLesson({ params, query, view }) {
     });
 
     try {
-      await loadYT();
+      await loadYouTubeIframeApi();
       const host = body.querySelector("#ytHost");
       if (!host) return;
       const vars = { rel: 0, playsinline: 1 };
       if (/^https?:$/.test(location.protocol) && location.origin && location.origin !== "null") {
         vars.origin = location.origin;
       }
+      if (!media) {
+        body.querySelector("#ytFallback").hidden = false;
+        host.hidden = true;
+        return;
+      }
+      if (media.kind === "playlist") {
+        vars.listType = "playlist";
+        vars.list = media.id;
+      }
       player = new window.YT.Player(host, {
-        videoId: video.videoId,
+        ...(media.kind === "video" ? { videoId: media.id } : {}),
         host: "https://www.youtube-nocookie.com",
         width: "100%",
         height: "100%",
@@ -207,9 +208,12 @@ export async function mountLesson({ params, query, view }) {
             try { ev.target.getIframe()?.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"); } catch { /* ignore */ }
             ev.target.setPlaybackRate(getState().playbackSpeed || 1);
           },
-          onError: () => {
+          onError: (ev) => {
             const fb = body.querySelector("#ytFallback");
+            const code = ev?.data;
+            console.warn("تعذّر تشغيل فيديو YouTube داخل الصفحة", code);
             if (fb) fb.hidden = false;
+            host.hidden = true;
           },
         },
       });
@@ -226,6 +230,8 @@ export async function mountLesson({ params, query, view }) {
         }, 400);
       }
     } catch {
+      const host = body.querySelector("#ytHost");
+      if (host) host.hidden = true;
       body.querySelector("#ytFallback").hidden = false;
     }
   }

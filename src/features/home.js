@@ -3,6 +3,7 @@ import { allCourses, FACULTIES, lessonCount } from "../core/catalog.js";
 import { getState, completedCount, update, progressOf } from "../core/store.js";
 import { getJSON } from "../core/data.js";
 import { href } from "../core/router.js";
+import { parseYouTubeInput } from "../core/youtube.js";
 
 function parseVideoLines(raw) {
   return String(raw || "")
@@ -10,11 +11,13 @@ function parseVideoLines(raw) {
     .map((l) => l.trim())
     .filter(Boolean)
     .map((line, i) => {
-      const m = line.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       const parts = line.split("|").map((x) => x.trim());
-      const id = m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(parts[0]) ? parts[0] : "manual_" + (i + 1));
+      const media = parts.map((part) => parseYouTubeInput(part)).find(Boolean) || parseYouTubeInput(line);
       const title = parts.length > 1 ? parts.slice(1).join(" | ") : `الدرس ${arDigits(i + 1)}`;
-      return { lesson: i + 1, videoId: id, title };
+      if (!media) return { lesson: i + 1, videoId: "", title };
+      return media.kind === "playlist"
+        ? { lesson: i + 1, playlistId: media.id, title }
+        : { lesson: i + 1, videoId: media.id, title };
     });
 }
 
@@ -86,6 +89,7 @@ export async function mountHome({ view, query }) {
       const faculty = String(fd.get("faculty") || "fiqh");
       const videos = parseVideoLines(fd.get("videos"));
       const finalVideos = videos.length ? videos : [{ lesson: 1, videoId: "", title: "الدرس ١" }];
+      const playlistId = finalVideos.find((video) => video.playlistId)?.playlistId || "";
       const id = "custom_" + Date.now();
       update((s) => {
         s.customCourses[id] = {
@@ -97,6 +101,7 @@ export async function mountHome({ view, query }) {
           instructor,
           totalLessons: finalVideos.length,
           videos: finalVideos,
+          playlistId,
           defaultFlashcards: [],
         };
         progressOf(id, s.customCourses[id]);

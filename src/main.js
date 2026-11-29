@@ -80,7 +80,9 @@ async function boot() {
   route("/backup", mountBackup);
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js")
+      .then((registration) => registration.update())
+      .catch((e) => console.error("Не удалось обновить service worker", e));
   }
 
   await start(view, (v, path) => {

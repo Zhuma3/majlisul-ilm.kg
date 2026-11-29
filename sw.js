@@ -1,4 +1,4 @@
-const CACHE = "aalim-shell-v4";
+const CACHE = "aalim-shell-v5";
 const SHELL = [
   "./index.html",
   "./css/app.css",
@@ -12,6 +12,7 @@ const SHELL = [
   "./src/core/store.js",
   "./src/core/pdfs.js",
   "./src/core/catalog.js",
+  "./src/core/youtube.js",
   "./src/components/book-reader.js",
   "./src/components/quiz.js",
   "./src/features/home.js",
