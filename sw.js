@@ -1,4 +1,4 @@
-const CACHE = "aalim-shell-v5";
+const CACHE = "aalim-shell-v6";
 const SHELL = [
   "./index.html",
   "./css/app.css",
@@ -25,6 +25,23 @@ const SHELL = [
   "./src/features/labs.js",
   "./src/features/umrah.js",
   "./src/features/backup.js",
+  "./public/modules/nahw-academy/index.html",
+  "./public/modules/nahw-academy/app.js",
+  "./public/modules/nahw-academy/subjects.html",
+  "./public/modules/nahw-academy/subjects.js",
+  "./public/modules/nahw-academy/data/modules/manifest.json",
+  "./public/modules/nahw-academy/data/modules/m01.json",
+  "./public/modules/nahw-academy/data/modules/m02.json",
+  "./public/modules/nahw-academy/data/modules/m03.json",
+  "./public/modules/nahw-academy/data/modules/m04.json",
+  "./public/modules/nahw-academy/data/modules/m05.json",
+  "./public/modules/nahw-academy/data/modules/m06.json",
+  "./public/modules/nahw-academy/data/modules/m07.json",
+  "./public/modules/nahw-academy/data/modules/m08.json",
+  "./public/modules/nahw-academy/data/modules/m09.json",
+  "./public/modules/nahw-academy/data/modules/m10.json",
+  "./public/modules/nahw-academy/data/modules/m11.json",
+  "./public/modules/nahw-academy/data/modules/m12.json",
 ];
 
 const REVALIDATE_RE = /\.(?:js|css|html|webmanifest)$|\/manifest\.json$/;
