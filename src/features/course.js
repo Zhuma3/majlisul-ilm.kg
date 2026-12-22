@@ -8,6 +8,7 @@ import { loadYouTubeIframeApi } from "../core/youtube.js";
 
 export async function mountCourse({ params, view }) {
   let playlistPlayer = null;
+  let playlistStartTimer = null;
   let disposed = false;
   const course = getCourse(params.id);
   if (!course) {
@@ -36,7 +37,7 @@ export async function mountCourse({ params, view }) {
           <a class="btn btn-gold" href="${href(`/lesson/${course.id}/${cur}`)}">▶ ${done ? "متابعة" : "ابدأ"} — الدرس ${arDigits(cur)}</a>
           ${course.playlistId ? `<a class="btn btn-outline" href="https://www.youtube.com/playlist?list=${encodeURIComponent(course.playlistId)}" target="_blank" rel="noopener noreferrer">قائمة التشغيل على يوتيوب ↗</a>` : ""}
         </div>
-        ${course.playlistId ? `<div class="video-wrap" style="margin-top:14px"><div id="playlistHost"></div></div><p id="playlistFallback" class="muted" hidden>تعذّر تشغيل قائمة التشغيل داخل الصفحة. <a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=${encodeURIComponent(course.playlistId)}">افتح قائمة التشغيل على YouTube ↗</a></p>` : ""}
+        ${course.playlistId ? `<div class="video-wrap" style="margin-top:14px"><div id="playlistHost"></div></div><p id="playlistFallback" class="muted" hidden>قد يطلب YouTube تسجيل الدخول أو تأكيد أنك لست روبوتاً. جرّب المشغّل أو افتح القائمة مباشرة. <a class="btn btn-xs btn-outline" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=${encodeURIComponent(course.playlistId)}">افتح قائمة التشغيل على YouTube ↗</a></p>` : ""}
       </div>
     </section>
     <section class="card">
@@ -61,6 +62,10 @@ export async function mountCourse({ params, view }) {
         if (/^https?:$/.test(location.protocol) && location.origin && location.origin !== "null") {
           playerVars.origin = location.origin;
         }
+        let playlistStarted = false;
+        playlistStartTimer = setTimeout(() => {
+          if (!playlistStarted && fallback) fallback.hidden = false;
+        }, 15000);
         playlistPlayer = new window.YT.Player(host, {
           host: "https://www.youtube-nocookie.com",
           width: "100%",
@@ -72,12 +77,21 @@ export async function mountCourse({ params, view }) {
             },
             onError: (event) => {
               console.warn("تعذّر تشغيل قائمة YouTube داخل الصفحة", event?.data);
+              clearTimeout(playlistStartTimer);
               if (fallback) fallback.hidden = false;
               if (host) host.hidden = true;
+            },
+            onStateChange: (event) => {
+              if (event.data === window.YT.PlayerState.PLAYING) {
+                playlistStarted = true;
+                clearTimeout(playlistStartTimer);
+                if (fallback) fallback.hidden = true;
+              }
             },
           },
         });
       } catch (e) {
+        clearTimeout(playlistStartTimer);
         console.error("تعذّر تحميل مشغّل YouTube", e);
         if (fallback) fallback.hidden = false;
         if (host) host.hidden = true;
@@ -180,6 +194,7 @@ export async function mountCourse({ params, view }) {
   }
   return () => {
     disposed = true;
+    clearTimeout(playlistStartTimer);
     if (playlistPlayer && playlistPlayer.destroy) playlistPlayer.destroy();
   };
 }
