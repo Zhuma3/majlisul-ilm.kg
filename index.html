@@ -1065,6 +1065,8 @@
         <button type="button" class="ilm-reference-tab active" role="tab" aria-selected="true" data-reference-tab="quran">القرآن وآياته</button>
         <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="sunnah">Sunnah.com</button>
         <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="dorar">الدرر السنية</button>
+        <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="hadeethenc">HadeethEnc</button>
+        <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="hadith-api">Hadith API</button>
       </div>
 
       <div class="ilm-reference-pane active" data-reference-pane="quran" role="tabpanel">
@@ -1120,6 +1122,35 @@
         </form>
         <div id="dorarReferenceStatus" class="ilm-reference-status" aria-live="polite"></div>
         <div id="dorarReferenceResults" class="ilm-reference-results"></div>
+      </div>
+
+      <div class="ilm-reference-pane" data-reference-pane="hadeethenc" role="tabpanel" hidden>
+        <div class="ilm-reference-form">
+          <label for="hadeethEncCategory">اختر التصنيف</label>
+          <select id="hadeethEncCategory" class="ilm-reference-select">
+            <option value="">جارٍ تحميل التصنيفات...</option>
+          </select>
+        </div>
+        <div id="hadeethEncStatus" class="ilm-reference-status" aria-live="polite"></div>
+        <div id="hadeethEncList" class="ilm-hadeethenc-list"></div>
+        <button type="button" id="hadeethEncMoreBtn" class="ilm-reference-submit ilm-hadeethenc-more hidden">المزيد</button>
+        <article id="hadeethEncDetail" class="ilm-reference-card ilm-hadeethenc-detail hidden"></article>
+      </div>
+
+      <div class="ilm-reference-pane" data-reference-pane="hadith-api" role="tabpanel" hidden>
+        <form id="hadithApiForm" class="ilm-reference-form">
+          <label for="hadithApiEdition">اختر المجموعة ورقم الحديث</label>
+          <div class="ilm-hadith-api-grid">
+            <select id="hadithApiEdition" class="ilm-reference-select">
+              <option value="bukhari">صحيح البخاري</option>
+              <option value="abudawud">سنن أبي داود</option>
+            </select>
+            <input id="hadithApiNumber" type="number" min="1" inputmode="numeric" placeholder="رقم الحديث" />
+            <button type="submit" class="ilm-reference-submit">عرض النصين</button>
+          </div>
+        </form>
+        <div id="hadithApiStatus" class="ilm-reference-status" aria-live="polite"></div>
+        <article id="hadithApiResult" class="ilm-reference-card ilm-hadith-api-result hidden"></article>
       </div>
     </section>
   </div>
