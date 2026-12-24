@@ -265,6 +265,10 @@
     if (typeof renderCourseSwitcher === "function") {
       renderCourseSwitcher();
     }
+    const selectedPill = document.querySelector(`.faculty-pill[data-faculty="${CSS.escape(activeFacultyFilter)}"]`);
+    if (typeof window.showIlmToast === "function" && selectedPill) {
+      window.showIlmToast(`تم تطبيق تصنيف: ${selectedPill.textContent.replace(/\d+$/, "").trim()}`);
+    }
 
     if (activeFacultyFilter !== "all" && typeof getAllCoursesMap === "function") {
       const allCourses = Object.values(getAllCoursesMap());

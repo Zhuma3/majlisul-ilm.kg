@@ -1286,6 +1286,9 @@ function renderCourseSwitcher() {
     const cleanCategory = (course.category || "").replace(/^\s*[0-9٠-٩]+\s*[-–—.]\s*/u, "").trim();
     const btn = document.createElement("div");
     btn.className = `course-card-btn ${isActive ? "active" : ""}`;
+    btn.setAttribute("role", "button");
+    btn.setAttribute("tabindex", "0");
+    btn.setAttribute("aria-label", `${course.title}. ${done === 0 ? "لم يبدأ بعد" : `${pct}% مكتمل`}`);
     btn.innerHTML = `
       <div class="course-card-top">
         <span class="course-cat-badge">${course.icon || "📘"} ${cleanCategory}</span>
@@ -1320,6 +1323,12 @@ function renderCourseSwitcher() {
       }
       if (typeof window.setAcademyLayer === "function") {
         window.setAcademyLayer("course");
+      }
+    });
+    btn.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        btn.click();
       }
     });
 
@@ -3410,6 +3419,32 @@ function renderPracticeQuestions() {
 // ====== SMART UNIFIED SEARCH (LESSONS, NOTES, TIMECODES, TERMS, GLOSSARY, Q&A) ======
 const globalSearchInput = document.getElementById("globalSearchInput");
 const globalSearchResults = document.getElementById("globalSearchResults");
+
+window.showIlmToast = function (message) {
+  const region = document.getElementById("ilmToastRegion");
+  if (!region) return;
+  const toast = document.createElement("div");
+  toast.className = "ilm-toast";
+  toast.textContent = message;
+  region.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add("is-visible"));
+  window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+    window.setTimeout(() => toast.remove(), 220);
+  }, 2400);
+};
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && globalSearchResults) {
+    globalSearchResults.classList.add("hidden");
+  }
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (globalSearchResults && !event.target.closest("#globalSearchWrap")) {
+    globalSearchResults.classList.add("hidden");
+  }
+});
 
 globalSearchInput.addEventListener("input", () => {
   const q = globalSearchInput.value.trim().toLowerCase();
