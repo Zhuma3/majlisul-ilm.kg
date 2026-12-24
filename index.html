@@ -1052,6 +1052,76 @@
   <div class="ilm-acad-shell" id="ilmAcademicCp2Shell">
     <section id="ilmAcademicLibrarySection" class="ilm-acad-panel" aria-label="المكتبة العلمية الموثّقة"></section>
     <section id="ilmLearningPathsSection" class="ilm-acad-panel ilm-acad-paths" aria-label="المسارات التعليمية المقترحة"></section>
+    <section id="ilmReferenceSection" class="ilm-acad-panel ilm-reference-panel hidden" aria-label="المصادر القرآنية والحديثية">
+      <div class="ilm-reference-head">
+        <div>
+          <span class="ilm-reference-eyebrow">مرجع قرآني وحديثي موثّق</span>
+          <h2>البحث في الآيات والأحاديث</h2>
+          <p>نتائج مباشرة من المصادر مع إظهار روابطها وتفاصيلها الأصلية.</p>
+        </div>
+        <button type="button" id="closeIlmReferenceBtn" class="ilm-reference-close" aria-label="إغلاق المرجع">إغلاق ✕</button>
+      </div>
+      <div class="ilm-reference-tabs" role="tablist" aria-label="أقسام البحث">
+        <button type="button" class="ilm-reference-tab active" role="tab" aria-selected="true" data-reference-tab="quran">القرآن وآياته</button>
+        <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="sunnah">Sunnah.com</button>
+        <button type="button" class="ilm-reference-tab" role="tab" aria-selected="false" data-reference-tab="dorar">الدرر السنية</button>
+      </div>
+
+      <div class="ilm-reference-pane active" data-reference-pane="quran" role="tabpanel">
+        <form id="quranReferenceForm" class="ilm-reference-form">
+          <label for="quranReferenceQuery">ابحث في نص القرآن أو أدخل مرجع آية</label>
+          <div class="ilm-reference-input-row">
+            <input id="quranReferenceQuery" type="search" placeholder="مثال: الرحمن أو 2:255" autocomplete="off" />
+            <button type="submit" class="ilm-reference-submit">بحث</button>
+          </div>
+          <p class="ilm-reference-hint">يمكنك البحث بالكلمات العربية أو إدخال السورة والآية بصيغة <b>2:255</b>.</p>
+        </form>
+        <div id="quranReferenceStatus" class="ilm-reference-status" aria-live="polite"></div>
+        <div id="quranReferenceResults" class="ilm-reference-results"></div>
+      </div>
+
+      <div class="ilm-reference-pane" data-reference-pane="sunnah" role="tabpanel" hidden>
+        <div class="ilm-sunnah-grid">
+          <form id="sunnahTextSearchForm" class="ilm-reference-form">
+            <label for="sunnahTextQuery">البحث النصي في Sunnah.com</label>
+            <div class="ilm-reference-input-row">
+              <input id="sunnahTextQuery" type="search" placeholder="مثال: الصبر" autocomplete="off" />
+              <button type="submit" class="ilm-reference-submit">فتح البحث</button>
+            </div>
+          </form>
+          <form id="sunnahNumberForm" class="ilm-reference-form">
+            <label for="sunnahCollection">مصدر محدد ورقم الحديث</label>
+            <select id="sunnahCollection">
+              <option value="bukhari">صحيح البخاري</option>
+              <option value="muslim">صحيح مسلم</option>
+              <option value="abudawud">سنن أبي داود</option>
+              <option value="tirmidhi">جامع الترمذي</option>
+              <option value="nasai">سنن النسائي</option>
+              <option value="ibnmajah">سنن ابن ماجه</option>
+              <option value="malik">موطأ مالك</option>
+              <option value="ahmad">مسند أحمد</option>
+            </select>
+            <input id="sunnahNumber" type="number" min="1" placeholder="رقم الحديث" />
+            <button type="submit" class="ilm-reference-submit">عرض الحديث</button>
+          </form>
+        </div>
+        <div id="sunnahReferenceStatus" class="ilm-reference-status" aria-live="polite"></div>
+        <div id="sunnahReferenceResults" class="ilm-reference-results"></div>
+      </div>
+
+      <div class="ilm-reference-pane" data-reference-pane="dorar" role="tabpanel" hidden>
+        <form id="dorarReferenceForm" class="ilm-reference-form">
+          <label for="dorarReferenceQuery">البحث في الموسوعة الحديثية للدرر السنية</label>
+          <div class="ilm-reference-input-row">
+            <input id="dorarReferenceQuery" type="search" placeholder="مثال: إنما الأعمال بالنيات" autocomplete="off" />
+            <button type="submit" class="ilm-reference-submit">تحقق</button>
+          </div>
+          <p class="ilm-reference-hint">تظهر درجة الحكم من استجابة المصدر ملازمة لنص الحديث.</p>
+        </form>
+        <div id="dorarReferenceStatus" class="ilm-reference-status" aria-live="polite"></div>
+        <div id="dorarReferenceResults" class="ilm-reference-results"></div>
+      </div>
+    </section>
   </div>
 
   <footer class="footer" id="mainFooter">
@@ -1100,6 +1170,7 @@
   <script src="ilm_academic_repository.js?v=1"></script>
   <script src="ilm_parity_verifier.js?v=1"></script>
   <script src="ilm_academic_library_ui.js?v=20"></script>
+  <script src="reference_search.js?v=1"></script>
   <script src="pdf_proofreader_addon.js?v=1"></script>
 </body>
 </html>

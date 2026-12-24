@@ -1960,6 +1960,9 @@
         <button type="button" class="ilm-acad-launcher-btn" id="ilmOpenAjurumiyahPortalBtn">
           📐 أكاديمية الآجرومية التفاعلية ↗
         </button>
+        <button type="button" class="ilm-acad-launcher-btn" id="toggleIlmReferenceBtn">
+          📚 المرجع القرآني والحديثي
+        </button>
         <button type="button" class="ilm-acad-launcher-btn" id="toggleIlmAcademicLibraryBtn" aria-expanded="${isLibraryOpen}">
           ${isLibraryOpen ? "إغلاق المكتبة العلمية ✕" : "المكتبة العلمية والنسخ المحققة (19 كتاباً) ▾"}
         </button>
@@ -1970,6 +1973,9 @@
     `;
 
     document.getElementById("ilmOpenAjurumiyahPortalBtn").onclick = openAjurumiyahModal;
+    document.getElementById("toggleIlmReferenceBtn").onclick = () => {
+      if (typeof window.openIlmReference === "function") window.openIlmReference("quran");
+    };
     document.getElementById("toggleIlmAcademicLibraryBtn").onclick = () => {
       isLibraryOpen = !isLibraryOpen;
       render();
