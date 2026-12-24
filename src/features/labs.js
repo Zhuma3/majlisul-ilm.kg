@@ -7,6 +7,7 @@ const EMBEDS = {
   syllogism: { title: "مختبر القياس المنطقي (الأشكال الأربعة)", url: () => labUrl("syllogism/index.html") },
   deck: { title: "عرض الأشكال الأربعة للقياس", url: () => labUrl("syllogism/deck.html") },
   nahw: { title: "أكاديمية الآجرومية (١٢ وحدة)", url: () => moduleUrl("nahw-academy/index.html") },
+  aqida: { title: "مُذَاكَرَة — علم الكلام والأمور العامة", url: () => "https://zhuma3.github.io/aqida/" },
 };
 
 export async function mountLabs({ view }) {
