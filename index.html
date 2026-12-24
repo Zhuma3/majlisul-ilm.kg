@@ -1,46 +1,1086 @@
-<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://*.ytimg.com; media-src 'self' blob: https://*.googlevideo.com; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com https://zhuma3.github.io; object-src 'self' blob:; connect-src 'self'; base-uri 'self'">
-  <title>عِلْم — أكاديمية العلوم الشرعية والعقلية</title>
-  <meta name="theme-color" content="#164433">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="عِلْم">
-  <link rel="icon" type="image/svg+xml" href="public/media/icon.svg">
-  <link rel="apple-touch-icon" href="public/media/icon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>أكاديمية العلوم الشرعية والعقلية | درس واحد كل يوم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap">
-  <link rel="stylesheet" href="css/app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="heritage_collage.css?v=8" />
+  <link rel="stylesheet" href="interactive_academy_lab.css?v=2" />
+  <link rel="stylesheet" href="ilm_academic_library.css?v=18" />
+  <meta name="theme-color" content="#1f4d3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="عِلْم" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
-  <a class="skip" href="#view">انتقل إلى المحتوى</a>
-  <header class="topbar">
-    <a class="brand" href="#/" aria-label="الصفحة الرئيسية">
-      <span class="brand-mark">عِلْم</span>
-      <span class="brand-sub">أكاديمية العلوم الشرعية والعقلية</span>
-    </a>
-    <button id="navToggle" class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-controls="mainNav" aria-expanded="false"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
-    <nav id="mainNav" class="nav" aria-label="التنقل الرئيسي">
-      <a data-nav="/" href="#/">الدروس</a>
-      <a data-nav="/library" href="#/library">المكتبة</a>
-      <a data-nav="/majallah" href="#/majallah">مجلة الأحكام</a>
-      <a data-nav="/glossary" href="#/glossary">المصطلحات</a>
-      <a data-nav="/labs" href="#/labs">المختبر</a>
-      <a data-nav="/labs/embed/aqida" href="#/labs/embed/aqida">علم الكلام</a>
-      <a data-nav="/umrah" href="#/umrah">الحج والعمرة</a>
-      <a data-nav="/backup" href="#/backup">النسخ الاحتياطي</a>
-    </nav>
-    <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">◐</button>
+  <!-- FLOATING EXIT BAR FOR IMMERSIVE ZEN MODE -->
+  <div id="zenExitBar" class="zen-exit-bar hidden">
+    <div class="container zen-exit-inner">
+      <span>🧘 <strong>وضع التركيز الكامل</strong> — جميع القوائم الجانبية مخفية لصفاء الذهن</span>
+      <button id="exitZenModeBtn" class="btn btn-gold btn-sm">✕ الخروج من وضع التركيز (Esc)</button>
+    </div>
+  </div>
+
+  <header class="hero" id="mainHeroHeader">
+    <div class="container hero-inner">
+      <div class="hero-title-group">
+        <span class="badge-pill" id="courseBadgePill">أكاديمية العلوم الشرعية والعقلية</span>
+        <p class="site-slogan" id="siteSloganHero">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+        <h1 id="courseMainTitle">ألفية ابن مالك | شرح ابن عقيل</h1>
+        <p class="subtitle" id="courseSubtitle">الأستاذ أحمد شوقي</p>
+      </div>
+
+      <div class="hero-actions">
+        <!-- SMART UNIFIED SEARCH -->
+        <div class="global-search-wrap" id="globalSearchWrap">
+          <input
+            type="search"
+            id="globalSearchInput"
+            class="global-search-input"
+            placeholder="🔍 ابحث في الدروس..."
+            autocomplete="off"
+          />
+          <div id="globalSearchResults" class="search-results-dropdown hidden"></div>
+        </div>
+
+        <button id="toggleCourseDropdownBtn" class="btn btn-gold" aria-expanded="false">📚 المقررات الدراسية ▾</button>
+        <button type="button" id="openQawaidReaderBtn" class="btn btn-outline" onclick="openQawaidFullReader()" title="قراءة جميع القواعد الفقهية الـ 99">📖 القواعد الفقهية</button>
+        <button type="button" id="openMajallahBtn" class="btn btn-outline" onclick="if(typeof window.openMajallahModal==='function') window.openMajallahModal(1);" title="مجلة الأحكام العدلية وشرحها درر الحكام (منصة تراث 21692)">⚖️ مجلة الأحكام العدلية</button>
+        <button type="button" id="openAjurumiyahBtn" class="btn btn-outline" title="فتح منصة أكاديمية الآجرومية التفاعلية">📐 أكاديمية الآجرومية</button>
+        <button id="openAddCourseModalBtn" class="btn btn-outline" title="إضافة سلسلة جديدة">➕ سلسلة جديدة</button>
+        <button id="toggleTheaterBtn" class="btn btn-outline" title="إظهار أو إخفاء المشغّل">🎬 المشغّل</button>
+        <button type="button" id="ilmStudentProfileBtn" class="btn btn-outline ilm-student-pill" title="ملف طالب العلم والإحصائيات">🎓 ملف الطالب</button>
+        <button id="themeToggle" class="btn btn-outline" title="تبديل المظهر">🌙 الوضع الليلي</button>
+      </div>
+    </div>
+
+    <!-- HERO CONTINUE LEARNING CARD ("MY PATH") -->
+    <div class="container">
+      <div class="focus-progress-strip ilm-hero-continue-card" id="ilmHeroContinueCard">
+        <div class="ilm-hero-continue-lead">
+          <div class="ilm-hero-top-meta">
+            <div class="ilm-hero-continue-eyebrow">مساري الحالي • متابعة التعلم</div>
+            <div id="ilmHeroDatePill" class="ilm-hero-date-pill" aria-label="التاريخ الهجري والميلادي"></div>
+          </div>
+          <div id="ilmHeroCourseMeta" class="ilm-hero-course-meta">ألفية ابن مالك | شرح ابن عقيل</div>
+          <div id="ilmHeroFriendlyProgress" class="ilm-hero-friendly-progress">ابدأ من الدرس الأول • درس واحد يومياً يمنحك ثباتاً وعمقاً</div>
+        </div>
+        <div class="focus-progress-top" style="margin-bottom:8px;">
+          <div class="focus-counter-group">
+            <strong id="focusLessonCounter" class="focus-counter-title">الدرس 1 من 133</strong>
+            <span id="courseCertificateBadgeWrap"></span>
+          </div>
+          <div class="focus-cta-btns">
+            <button id="resumeLastWatchedBtn" class="btn btn-gold btn-sm">▶ متابعة من آخر درس</button>
+            <button id="playNextLessonCard" class="btn btn-outline btn-sm">▶ الدرس التالي</button>
+          </div>
+        </div>
+        <div class="progress-bar focus-bar">
+          <div id="lessonsProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATALOG SHOWCASE HEADER + FACULTY NAVIGATION BAR -->
+    <div class="container">
+      <div class="ilm-catalog-showcase-head" id="ilmCatalogShowcaseHead">
+        <div class="ilm-catalog-head-text">
+          <span class="ilm-catalog-eyebrow">فهرس المقررات الدراسية</span>
+          <h2 class="ilm-catalog-title">استكشف المقررات العلمية</h2>
+          <p class="ilm-catalog-subtitle">تعلّم من الشروح المعتمدة والمتون المؤصّلة خطوةً بخطوة وفق منهجية متدرجة.</p>
+        </div>
+      </div>
+      <div class="faculty-nav-bar" id="facultyDisciplineBar" role="navigation" aria-label="أقسام الأكاديمية والعلوم">
+        <button type="button" class="faculty-pill active" data-faculty="fiqh" data-ilm-section="fiqh" aria-expanded="true" onclick="selectFacultyFilter('fiqh')">الفقه الحنفي</button>
+        <button type="button" class="faculty-pill" data-faculty="majallah" data-ilm-section="majallah" aria-expanded="false">مجلة الأحكام العدلية</button>
+        <button type="button" class="faculty-pill" data-faculty="usul" data-ilm-section="usul" aria-expanded="false">أصول الفقه</button>
+        <button type="button" class="faculty-pill" data-faculty="mantiq" data-ilm-section="mantiq" aria-expanded="false">علم المنطق</button>
+        <button type="button" class="faculty-pill" data-faculty="jadal" data-ilm-section="jadal" aria-expanded="false">علم الجدل والمناظرة</button>
+        <button type="button" class="faculty-pill ilm-pill-soon" data-faculty="maqulat" data-ilm-section="maqulat" aria-disabled="true" disabled>علم المقولات <span class="ilm-soon-tag">قريباً</span></button>
+        <button type="button" class="faculty-pill" data-faculty="nahw" data-ilm-section="nahw" aria-expanded="false" onclick="selectFacultyFilter('nahw')">علم النحو والصرف</button>
+        <button type="button" class="faculty-pill" data-faculty="hadith_tafsir" data-ilm-section="hadith_tafsir" aria-expanded="false" onclick="selectFacultyFilter('hadith_tafsir')">السيرة النبوية والحديث</button>
+        <button type="button" class="faculty-pill" data-faculty="all" data-ilm-section="all" aria-expanded="false" onclick="selectFacultyFilter('all')">جميع العلوم</button>
+        <button type="button" class="faculty-pill ilm-pill-empty" data-faculty="aqliyyah" aria-hidden="true" tabindex="-1" onclick="selectFacultyFilter('aqliyyah')">العلوم العقلية</button>
+        <button type="button" class="faculty-pill ilm-pill-empty" data-faculty="aqeedah" aria-hidden="true" tabindex="-1" onclick="selectFacultyFilter('aqeedah')">العقيدة</button>
+        <button type="button" class="faculty-pill ilm-pill-empty" data-faculty="tasawwuf" aria-hidden="true" tabindex="-1" onclick="selectFacultyFilter('tasawwuf')">التزكية والأخلاق</button>
+      </div>
+      <div id="facultyQuickCoursesStrip" class="faculty-quick-courses"></div>
+    </div>
+
+    <!-- COURSE SWITCHER CARD GRID WITH FILTERS & SORTING -->
+    <div class="container">
+      <div id="courseDropdownPanel" class="course-dropdown-panel">
+        <div class="course-filters-bar">
+          <div class="course-status-chips" id="courseStatusFilterGroup">
+            <button class="filter-pill active" data-course-status="all">الكل</button>
+            <button class="filter-pill" data-course-status="not_started">لم يبدأ</button>
+            <button class="filter-pill" data-course-status="in_progress">قيد الدراسة</button>
+            <button class="filter-pill" data-course-status="completed">مكتمل ✓</button>
+          </div>
+          <div class="course-sort-wrap">
+            <label for="courseSortSelect" class="course-sort-label">ترتيب حسب:</label>
+            <select id="courseSortSelect" class="course-sort-select">
+              <option value="default">الترتيب المنهجي</option>
+              <option value="shortest">الأقصر مدةً (الأقل دروساً)</option>
+              <option value="longest">الأطول مدةً (الأكثر دروساً)</option>
+              <option value="instructor">اسم الأستاذ / الشارح</option>
+            </select>
+          </div>
+        </div>
+        <div id="courseSwitcherBar" class="course-switcher-grid"></div>
+      </div>
+    </div>
   </header>
-  <main id="view" tabindex="-1" aria-live="polite"></main>
-  <footer class="footer">عِلْم · الإصدار الجديد · البيانات الأصلية محفوظة دون تعديل</footer>
-  <div id="toast" class="toast" role="status" hidden></div>
-  <script type="module" src="src/main.js"></script>
+
+  <!-- IN-SITE EMBEDDED VIDEO THEATER (CLEAN & UNIFIED) -->
+  <div id="platformViewModeBar" class="platform-view-mode-bar" style="display:none;"></div>
+
+  <div class="container academy-workspace-shell" id="academyWorkspaceShell">
+    <!-- LAYER 2 TOP NAV BAR (COURSE LESSONS LIST VIEW) -->
+    <div id="layerCourseNavBar" class="layer-nav-bar layer-course-nav-bar" dir="rtl">
+      <div class="layer-nav-right">
+        <button type="button" class="btn btn-gold btn-sm" id="backToCatalogFromCourseBtn" onclick="setAcademyLayer('catalog')">
+          → العودة إلى المقررات
+        </button>
+        <span class="layer-crumb-sep">›</span>
+        <strong id="layerCourseCrumbTitle" class="layer-crumb-title">قائمة دروس المقرر</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="openCurrentLessonFromListBtn" onclick="openActiveCourseCurrentLesson()">
+        ▶ فتح الدرس الحالي
+      </button>
+    </div>
+
+    <!-- LAYER 3 TOP NAV BAR (LESSON WORKSPACE VIEW) -->
+    <div id="layerLessonNavBar" class="layer-nav-bar layer-lesson-nav-bar" dir="rtl">
+      <div class="layer-nav-right">
+        <button type="button" class="btn btn-gold btn-sm" id="backToCourseLessonsBtn" onclick="setAcademyLayer('course')">
+          → قائمة دروس المقرر
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="backToCatalogFromLessonBtn" onclick="setAcademyLayer('catalog')">
+          🏛️ جميع المقررات
+        </button>
+        <span class="layer-crumb-sep">›</span>
+        <span id="layerLessonCrumbTitle" class="layer-crumb-title">الدرس 1</span>
+      </div>
+    </div>
+
+    <!-- CHAPTERED & SEARCHABLE LESSONS SIDEBAR -->
+    <aside id="sidebar" class="lessons-sidebar" aria-label="فهرس الدروس والأبواب">
+      <div class="sidebar-header">
+        <div class="sidebar-header-top">
+          <h2 id="sidebarCourseTitle">ألفية ابن مالك | شرح ابن عقيل</h2>
+          <button type="button" id="toggleSidebarCollapseBtn" class="btn btn-outline btn-xs" onclick="toggleLessonsSidebar()" title="طي أو إظهار الفهرس">✕</button>
+        </div>
+        <p id="sidebarCourseSubtitle">133 درساً منهجياً</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-box-top">
+          <span>التقدم الإجمالي</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="levels-filter" id="sidebarLevelsFilter">
+        <button type="button" class="level-pill active" data-level="all" onclick="filterSidebarLevel('all')">الكل</button>
+        <button type="button" class="level-pill" data-level="1" onclick="filterSidebarLevel(1)">1. المبتدئ</button>
+        <button type="button" class="level-pill" data-level="2" onclick="filterSidebarLevel(2)">2. المتوسط</button>
+        <button type="button" class="level-pill" data-level="3" onclick="filterSidebarLevel(3)">3. المتقدم</button>
+        <button type="button" class="level-pill" data-level="4" onclick="filterSidebarLevel(4)">4. المتخصص</button>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="lessonSearch" placeholder="🔍 بحث في الدروس والأبواب..." oninput="filterLessons()" autocomplete="off" />
+      </div>
+
+      <div class="lessons-list" id="lessonsListContainer"></div>
+    </aside>
+
+    <div class="academy-main-column">
+  <section id="videoTheater" class="theater-section">
+    <div class="container">
+      <div class="theater-card cinema-card">
+        <div class="theater-header">
+          <div class="theater-title-meta">
+            <span class="lesson-course-pill" id="playerCoursePill">📖 النحو والصرف</span>
+            <h2 id="playerLessonTitle" class="single-clean-title">الدرس 1</h2>
+          </div>
+          <div class="theater-header-actions">
+            <button type="button" id="openSidebarBtn" class="btn btn-outline btn-sm" onclick="toggleLessonsSidebar()" title="إظهار أو إخفاء قائمة الدروس">☰ الفهرس</button>
+            <button type="button" id="toggleMiniplayerBtn" class="btn btn-outline btn-sm" title="مشغل عائم صغير كاليوتيوب (مفتاح الاختصار: i)">⧉ مشغل عائم</button>
+            <button id="zenModeBtn" class="btn btn-outline btn-sm" title="إخفاء جميع القوائم للتركيز التام">🧘 وضع التركيز</button>
+            <button type="button" id="ilmQuickJumpToNotesBtn" class="btn btn-outline btn-sm" title="الانتقال السريع إلى دفتر ملاحظات الدرس">📝 تدوين فائدة</button>
+            <button id="markCurrentDoneBtn" class="btn btn-primary btn-sm">✓ إتمام الدرس</button>
+          </div>
+        </div>
+
+        <div class="cinema-player-wrap">
+          <!-- In-flow placeholder when floating mode is active -->
+          <div id="videoAspectPlaceholder" class="video-aspect-placeholder hidden">
+            <div class="video-placeholder-inner">
+              <span class="placeholder-icon">🎥</span>
+              <div class="placeholder-text-group">
+                <span class="placeholder-title">مشغل الفيديو يعمل الآن في نافذة عائمة مصغرة كاليوتيوب</span>
+                <span class="placeholder-subtitle">يمكنك متابعة قراءة المتن وتصفح صفحات الكتاب أو الملاحظات دون انقطاع الاستماع</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm restore-miniplayer-cta-btn" onclick="toggleFloatingMiniplayer(false)">
+                استعادة الشاشة العادية ⛶
+              </button>
+            </div>
+          </div>
+
+          <div id="mainVideoBox" class="video-aspect-box">
+            <div id="ytPlayer"></div>
+
+            <!-- YouTube-style Floating Miniplayer Controls Overlay -->
+            <div id="miniplayerOverlayBar" class="miniplayer-overlay hidden">
+              <div class="miniplayer-top-bar" id="miniplayerDragHandle" title="اسحب لتحريك المشغل العائم في أي مكان">
+                <div class="miniplayer-info">
+                  <span class="miniplayer-drag-icon" title="اسحب لتحريك المشغل">⠿</span>
+                  <span id="miniplayerLessonBadge" class="miniplayer-title-text">الدرس 1</span>
+                </div>
+                <div class="miniplayer-top-actions">
+                  <button type="button" id="miniplayerRestoreBtn" class="miniplayer-icon-btn" title="استعادة الشاشة العادية ⛶ (مفتاح i)">
+                    ⛶
+                  </button>
+                  <button type="button" id="miniplayerCloseBtn" class="miniplayer-icon-btn" title="إغلاق والعودة للشاشة العادية (Esc)">
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <!-- Center Play/Pause Overlay Button -->
+              <div class="miniplayer-center-actions">
+                <button type="button" id="miniplayerPlayPauseBtn" class="miniplayer-play-btn" title="تشغيل / إيقاف مؤقت (Space)">
+                  ▶
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-bar compact-lesson-nav">
+            <div class="nav-btns">
+              <button id="prevLessonBtn" class="btn btn-outline btn-sm">➡ الدرس السابق</button>
+              <span id="compactLessonCounter" class="compact-lesson-counter">الدرس 1 من 133</span>
+              <button id="nextLessonBtn" class="btn btn-primary btn-sm">الدرس التالي ⬅</button>
+              <button id="toggleLessonPickerBtn" class="btn btn-outline btn-sm">📋 فهرس الدروس ▾</button>
+              <button id="openSlidesModalBtn" class="btn btn-gold btn-sm" style="display:none;" title="عرض الشرائح الأكاديمية التفاعلية للدرس">📑 الشرائح</button>
+              <!-- Hidden compatibility triggers for existing JS -->
+              <button id="toggleNotesDrawerBtn" class="hidden" aria-hidden="true"></button>
+              <button id="toggleQuizDrawerBtn" class="hidden" aria-hidden="true"></button>
+              <button type="button" id="togglePdfViewerBtn" class="hidden" aria-hidden="true"></button>
+            </div>
+            <div class="speed-btns" role="group" aria-label="سرعة التشغيل">
+              <span class="muted-sm">السرعة:</span>
+              <button class="speed-chip active" data-speed="1">1x</button>
+              <button class="speed-chip" data-speed="1.25">1.25x</button>
+              <button class="speed-chip" data-speed="1.5">1.5x</button>
+              <button class="speed-chip" data-speed="1.75">1.75x</button>
+              <button class="speed-chip" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <!-- COLLAPSIBLE COMPACT LESSON PICKER (HIDDEN BY DEFAULT) -->
+          <div id="lessonPickerDrawer" class="collapsible-drawer hidden">
+            <label for="quickLessonSelect" class="muted-sm">انتقل إلى درس محدد:</label>
+            <select id="quickLessonSelect" class="select-input compact-select" aria-label="اختر الدرس"></select>
+          </div>
+
+          <!-- CUSTOM PLAYLIST ORDER TOOLS (SHOWN ONLY FOR USER-ADDED PLAYLISTS) -->
+          <div id="customPlaylistOrderBar" class="collapsible-drawer hidden" style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <span id="customPlaylistOrderStatus" class="muted-sm">🔄 ترتيب الدروس حسب تسلسل السلسلة (الدرس / сабак)</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="autoSortCustomPlaylistBtn" class="btn btn-gold btn-sm" onclick="autoSortActiveCustomCourse()">🔢 ترتيب الدروس تلقائياً</button>
+              <button type="button" id="reverseCustomPlaylistBtn" class="btn btn-outline btn-sm" onclick="reverseActiveCustomCourse()">⇅ عكس الترتيب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED 6-TAB LESSON WORKSPACE -->
+  <nav class="tabs-nav unified-tabs-nav" id="mainTabsNav">
+    <div class="container tabs-list" role="tablist">
+      <button type="button" class="tab-btn unified-tab-btn active" data-utab="matn" id="utabBtnMatn" onclick="switchUnifiedLessonTab('matn')">📖 النص (المتن)</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="sharh" id="utabBtnSharh" onclick="switchUnifiedLessonTab('sharh')">✍️ الشرح المنهجي</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="hashiya" id="utabBtnHashiya" onclick="switchUnifiedLessonTab('hashiya')">📚 الحواشي المعتمدة</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="terms" id="utabBtnTerms" onclick="switchUnifiedLessonTab('terms')">💡 مصطلحات الدرس</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="pdf" id="utabBtnPdf" onclick="switchUnifiedLessonTab('pdf')">📁 ملفات الدرس (PDF)</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="quiz" id="utabBtnQuiz" onclick="switchUnifiedLessonTab('quiz')">🧪 الاختبار القصير</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="notes" id="utabBtnNotes" onclick="switchUnifiedLessonTab('notes')">📝 ملاحظاتي</button>
+      <button type="button" class="tab-btn unified-tab-btn hidden" data-utab="interactive-lab" id="utabBtnInteractiveLab" style="display:none !important;" aria-hidden="true" onclick="switchUnifiedLessonTab('mantiq-lab')">✨ المختبر التفاعلي</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="mantiq-lab" id="tabBtnMantiqLab" style="display:none;" onclick="switchUnifiedLessonTab('mantiq-lab')">⚖️ مختبر القياس</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="fiqh-majlis" id="tabBtnFiqhMajlis" style="display:none;" onclick="switchUnifiedLessonTab('fiqh-majlis')">🕌 المجلس الفقهي</button>
+      <button type="button" class="tab-btn unified-tab-btn" data-utab="nahw-ajurumiyah" id="tabBtnNahwAjurumiyah" style="display:none;" onclick="switchUnifiedLessonTab('nahw-ajurumiyah')">📐 أكاديمية الآجرومية</button>
+      <!-- Hidden compatibility tab button -->
+      <button class="tab-btn hidden" data-tab="academic-lesson" id="tabBtnAcademicLesson" aria-hidden="true"></button>
+      <button class="tab-btn hidden" data-tab="pdf-reader" id="tabBtnPdfReader" aria-hidden="true"></button>
+    </div>
+  </nav>
+
+  <main class="container main-content" id="mainContentArea">
+    <!-- COLLAPSIBLE OVERVIEW BLOCK FOR KITAB AL-BUYU (LESSON 75 OF AL-LUBAB) -->
+    <div id="lubabBuyuOverviewMount" class="lubab-buyu-overview-mount hidden" dir="rtl">
+  <section class="ilm-card">
+    <h2 class="ilm-section-heading">مقدمة كتاب البيوع (الدرس 75)</h2>
+    <p>يتناول هذا الدرس تعريف البيع، انعقاده بالماضي وبالتعاطي، خيار القبول ومجلس العقد، وشروط الثمن والمبيع، والزيادة والنقصان، وما يدخل تبعاً في البيع، وأجرة الكيال والناقد وترتيب التسليم.</p>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">تعريفات أساسية</h3>
+    <dl>
+      <dt>السلم</dt><dd>بيع مؤجل لأجل معين مع شرط تسليم المال لاحقاً.</dd>
+      <dt>الصرف</dt><dd>مبادلة العملات أو الأثقال المتساوية في القيمة.</dd>
+      <dt>الإقالة</dt><dd>رفع عقد البيع بسبب وقوع شرط أو تعارض في الثمن.</dd>
+      <dt>المرابحة</dt><dd>بيع بثمن أعلى من التكلفة مع إشارة إلى التكلفة (مثال: «قام عليّ بـ120» دون رسوم تخزين).</dd>
+    </dl>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">قواعد اختيار الشرط (خيار الشرط)</h3>
+    <p>جواز الخيار للبائع أو المشتري أو غيرهما ثلاثة أيام، وأقل عند أبي حنيفة. يؤثر في خروج المبيع عن الملك والضمان، الفسخ والإجازة بالحضور والغيبة، وبطلان الخيار بالموت، وفقدان الوصف المشروط.</p>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">أمثلة عملية</h3>
+    <ul>
+      <li>مثال القمح: «باع رجلٌ قمحاً بـ200 دينار، وخيار الشرط ثلاثة أيام».</li>
+      <li>مثال الأرض: «بيع أرضٍ بمقابل مؤجل، وخيار الشرط يُسمح به لمدة ثلاثة أيام».</li>
+      <li>مرابحة: «قام عليّ بـ120» – يُذكر أن لا تُضاف رسوم التخزين.</li>
+      <li>الصرف: تبادل الذهب بالفضة بحسب نسبة القيمة المتساوية.</li>
+    </ul>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">تصحيحات نصية (العربية – الروسية)</h3>
+    <p><strong>خيار المجلس:</strong> «فإذا تم القبول لزم البيع؛ وخيار المجلس ثابت قبل تمام القبول ما دام في مجلس العقد ولم يفترقا ولم يشغلا بعمل آخر.»<br/>
+    <em>Русский: При принятии сделки продажа обязательна; опция совета остается действующей до полного завершения договора и не отменяется другими действиями.</em></p>
+    <p><strong>التعاطي:</strong> «وينعقد بالتعاطي في المتقوم (النفيس) على الصحيح لتحقق المراضاة، لا في المتدنى».<br/>
+    <em>Русский: Договор заключается посредством взаимодействия с ценным (настоящим) объектом, а не с низкокачественным.</em></p>
+    <p><strong>خيار العيب:</strong> «الردّ كله أو الترك كله».<br/>
+    <em>Русский: Полный возврат или полное оставление без частичной компенсации.</em></p>
+    <p><strong>بيع الفضولي:</strong> «توقف بيع الفضولي على إجازة المالك».<br/>
+    <em>Русский: Продажа спекулянту допускается только с разрешения владельца.</em></p>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">جداول مقارنة</h3>
+    <table class="ilm-table" dir="rtl" style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr><th>المفهوم</th><th>الصحيح</th><th>الفاسد</th><th>الباطل</th><th>البيع الفضولي</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>البيع</td><td>مشروط بالرضا والقدرة</td><td>مخالف للشرع</td><td>مبني على كذب أو إكراه</td><td>مسموح بوجود إجازة مالك</td></tr>
+        <tr><td>الخيار</td><td>ثلاثة أيام (آبي حنيف)</td><td>غير متاح</td><td>يُبطل بالوفاة</td><td>مسموح إذا كان مشروطاً</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ilm-card">
+    <h3 class="ilm-section-heading">تقييم ذاتي</h3>
+    <details>
+      <summary>اسئلة لتقويم الفهم</summary>
+      <ol>
+        <li>ما هو الحد الأقصى لمدة خيار الشرط عند أبي حنيفة؟</li>
+        <li>كيف يختلف خيار العيب عن خيار الشرط؟</li>
+        <li>اذكر مثالاً على المرابحة مع صيغة «قام عليّ بـ120».</li>
+        <li>ما هو شرط الصرف المتساوي بين الذهب والفضة؟</li>
+      </ol>
+      <p>الإجابات موجودة في القواعد المذكورة أعلاه.</p>
+    </details>
+  </section>
+</div>
+
+    <!-- UNIFIED TAB 1: MATN (ORIGINAL TEXT) -->
+    <section id="utab-matn" class="tab-panel unified-tab-panel active">
+      <div class="unified-card">
+        <div class="unified-card-header">
+          <div>
+            <span class="unified-card-badge" id="utabMatnBadge">📖 النص الأصلي (المتن)</span>
+            <h2 id="utabMatnTitle" class="unified-card-heading">النص المقرر للدرس</h2>
+          </div>
+          <div class="academic-tools-cluster">
+            <div class="lang-toggle-group">
+              <button type="button" class="lang-toggle-btn active" data-lang="ar" onclick="switchAcademicLanguage('ar')">العربية</button>
+              <button type="button" class="lang-toggle-btn" data-lang="both" onclick="switchAcademicLanguage('both')">عربي + русский</button>
+              <button type="button" class="lang-toggle-btn" data-lang="ru" onclick="switchAcademicLanguage('ru')">русский</button>
+            </div>
+            <button type="button" id="markAcademicLessonDoneBtn" class="btn btn-outline btn-sm" onclick="toggleAcademicLessonCompletion()">☐ تحديد كدرس مكتمل</button>
+          </div>
+        </div>
+        <div id="unifiedMatnContent" class="matn-text unified-matn-body"></div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 2: SHARH (SYSTEMATIC EXPLANATION) -->
+    <section id="utab-sharh" class="tab-panel unified-tab-panel">
+      <!-- COMPACT CONTROLS BAR (PRESERVES #academicLessonSelect) -->
+      <div class="academic-panel-header" style="margin-bottom:14px;">
+        <div class="lesson-picker-cluster">
+          <label for="academicLessonSelect" class="lesson-select-label">الدرس:</label>
+          <select id="academicLessonSelect" class="form-select academic-lesson-select" onchange="switchAcademicLesson(this.value)">
+            <option value="1">الدرس 01</option>
+          </select>
+          <div class="academic-nav-buttons">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepAcademicLesson(-1)" title="الدرس السابق">➡ السابق</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="stepAcademicLesson(1)" title="الدرس التالي">التالي ⬅</button>
+          </div>
+        </div>
+        <div class="academic-tools-cluster">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openAcademicLessonSlides()" title="عرض شرائح الدرس الأكاديمي">📽️ عرض الشرائح</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openDebateSimulator('scenario_1')" title="مختبر محاكاة المناظرة">⚔️ محاكي المناظرة</button>
+        </div>
+      </div>
+
+      <!-- PART 1: EXPLANATION FROM THE BOOK -->
+      <div class="academic-section-block" id="panelExplanationBlock">
+        <div class="academic-section-lead-title">
+          <div class="lead-title-badge">الشرح</div>
+          <div class="lead-title-text">
+            <h2>الشرح المنهجي المقرر للدرس</h2>
+            <p>تفكيك عبارة المتن، تحرير المفاهيم، والضوابط العلمية للدرس</p>
+          </div>
+        </div>
+        <div id="lubabQawaidLessonBlock" class="lubab-qawaid-lesson-block"></div>
+        <div id="academicLessonExplanationContent" class="academic-explanation-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 3: HAWASHI & BOOK READER -->
+    <section id="utab-hashiya" class="tab-panel unified-tab-panel">
+      <div id="unifiedHashiyaSelectorBar" class="unified-hashiya-bar"></div>
+      <div id="unifiedHashiyaContent" class="unified-hashiya-content"></div>
+      <div id="lubabHashiyaReviewPanel" class="lubab-hashiya-panel hidden" style="margin-top:14px;"></div>
+
+      <!-- PART 2: THE BOOK ITSELF PAGE BY PAGE -->
+      <div class="academic-section-block" id="panelBookReaderBlock" style="margin-top:16px;">
+        <div class="academic-section-lead-title">
+          <div class="lead-title-badge" style="background:#064e3b; color:#fef08a;">ثانياً</div>
+          <div class="lead-title-text">
+            <h2>نص كتاب «آداب البحث والمناظرة» للشيخ محمد محيي الدين عبد الحميد صفحة بصفحة</h2>
+            <p>المتن الأصيل كاملاً (107 صفحة) مع التقليب المباشر والربط الحصري بصفحات الدرس المقررة</p>
+          </div>
+        </div>
+
+        <!-- BOOK READER CONTROLS & TOOLBAR -->
+        <div class="book-reader-toolbar">
+          <div class="reader-toolbar-left">
+            <button type="button" class="btn btn-outline btn-sm book-nav-btn" onclick="flipBookPage(-1)" id="bookPrevPageBtn" title="الصفحة السابقة (ص - 1)">
+              ➡ الصفحة السابقة
+            </button>
+            <button type="button" class="btn btn-primary btn-sm book-nav-btn" onclick="flipBookPage(1)" id="bookNextPageBtn" title="الصفحة التالية (ص + 1)">
+              الصفحة التالية ⬅
+            </button>
+            
+            <div class="book-page-selector-wrap">
+              <select id="bookPageSelect" class="form-select form-select-sm" onchange="jumpToBookPage(this.value)">
+                <!-- 1 to 107 dynamically generated -->
+              </select>
+            </div>
+          </div>
+
+          <div class="reader-toolbar-center">
+            <span class="book-page-indicator" id="bookPageIndicator">
+              📖 الصفحة المطبوعة: <strong id="bookPrintedPageNum">3</strong> من 107 &nbsp;|&nbsp; PDF: <strong id="bookPdfPageNum">3</strong>
+            </span>
+          </div>
+
+          <div class="reader-toolbar-right">
+            <!-- FONT ZOOM CONTROLS -->
+            <div class="reader-font-controls">
+              <span class="reader-font-label">حجم الخط:</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="changeBookFontSize(-1)" title="تصغير الخط">A−</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="changeBookFontSize(0)" title="إعادة ضبط الخط">افتراضي</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="changeBookFontSize(1)" title="تكبير الخط">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK LESSON PAGES CHIPS -->
+        <div class="lesson-pages-chips-bar" id="lessonPagesChipsBar">
+          <span class="chips-bar-title">📌 صفحات هذا الدرس المقررة في الكتاب:</span>
+          <div class="chips-list" id="lessonPagesChipsList">
+            <!-- Rendered dynamically e.g. [ص 3] [ص 4] [ص 5] [ص 6] [ص 7] -->
+          </div>
+        </div>
+
+        <!-- AUTHENTIC CLASSICAL BOOK PAGE CANVAS -->
+        <div class="book-page-canvas-wrapper">
+          <article class="book-page-sheet" id="bookPageSheet" dir="rtl">
+            <div class="book-page-header">
+              <span class="book-running-header-title">كتاب آداب البحث والمناظرة — تأليف الشيخ محمد محيي الدين عبد الحميد</span>
+              <span class="book-running-header-page" id="bookPageHeadNumber">ص 3</span>
+            </div>
+
+            <div class="book-page-inner-border">
+              <div class="book-page-text" id="bookPageTextContent">
+                <!-- Cleaned authentic text formatted from MUHYI_AL_DIN_BOOK_PAGES[currentPage] -->
+              </div>
+            </div>
+
+            <div class="book-page-footer">
+              <span class="book-running-footer-edition">مطبعة السعادة — مصر</span>
+              <span class="book-running-footer-page" id="bookPageFootNumber">— 3 —</span>
+              <span class="book-running-footer-status">النص المعتمد في التحقيق</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 3B: KEY TERMS & CONCEPTS -->
+    <section id="utab-terms" class="tab-panel unified-tab-panel">
+      <div class="unified-card">
+        <div class="unified-card-header">
+          <div>
+            <span class="unified-card-badge">💡 مفاتيح العلم وضوابطه</span>
+            <h2 class="unified-card-heading">مفاتيح ومصطلحات الدرس للتثبيت</h2>
+          </div>
+        </div>
+        <div id="unifiedTermsGrid" class="terms-grid"></div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 4: PDF LIBRARY & BUILT-IN SOURCES -->
+    <section id="utab-pdf" class="tab-panel unified-tab-panel">
+      <div id="unifiedBuiltinPdfBar" class="unified-builtin-pdf-bar hidden"></div>
+      <div class="lesson-pdf-card">
+        <div class="lesson-pdf-header">
+          <div class="lesson-pdf-title-group">
+            <span class="lesson-pdf-badge">📁 مكتبة ملفات الدروس الخاصة</span>
+            <h2 id="pdfTabLessonTitle">ملف PDF للدرس 1</h2>
+            <p class="muted-sm">ارفع نسخة PDF (كتاباً مصوراً، مخطوطاً، أو ملخصك الشخصي) لهذا الدرس — يُحفظ محلياً في متصفحك ويُفتح تلقائياً عند العودة للدرس</p>
+          </div>
+          <div class="lesson-pdf-actions">
+            <input type="file" id="lessonPdfFileInput" accept="application/pdf,.pdf" hidden />
+            <button type="button" id="uploadLessonPdfBtn" class="btn btn-primary btn-sm" onclick="triggerLessonPdfUpload()">
+              📤 رفع ملف PDF للدرس
+            </button>
+            <button type="button" id="deleteLessonPdfBtn" class="btn btn-outline btn-sm btn-danger-outline hidden" onclick="deleteCurrentLessonPdf()">
+              🗑️ حذف الملف
+            </button>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="lessonPdfEmptyState" class="lesson-pdf-empty-state">
+          <div class="pdf-empty-icon">📄</div>
+          <h3>لا يوجد ملف PDF مرفق لهذا الدرس</h3>
+          <p class="muted-sm">يمكنك رفع ملف PDF خاص بهذا الدرس (سواء كان متناً مصوراً أو حاشية أو مذكرة دراسية) لقراءته مباشرة هنا دون الحاجة لتحميله مجدداً.</p>
+          <button type="button" class="btn btn-gold btn-sm" onclick="triggerLessonPdfUpload()">
+            📤 اختر ملف PDF للرفع الآن
+          </button>
+        </div>
+
+        <!-- LOADED VIEWER STATE -->
+        <div id="lessonPdfViewerWrap" class="lesson-pdf-viewer-wrap hidden">
+          <div class="lesson-pdf-meta-bar">
+            <div class="pdf-meta-info">
+              <span class="pdf-file-icon">📑</span>
+              <strong id="lessonPdfFileName" class="pdf-file-name" dir="auto">—</strong>
+              <span id="lessonPdfFileSize" class="pdf-file-size" dir="ltr"></span>
+            </div>
+            <div class="pdf-meta-actions">
+              <button type="button" class="btn btn-outline btn-xs" onclick="triggerLessonPdfUpload()" title="استبدال الملف الحالي بملف آخر">🔄 استبدال الملف</button>
+              <button type="button" class="btn btn-outline btn-xs btn-danger-outline" onclick="deleteCurrentLessonPdf()" title="حذف ملف PDF من هذا الدرس">🗑️ حذف الملف</button>
+            </div>
+          </div>
+          <div class="lesson-pdf-frame-container">
+            <iframe id="lessonPdfViewerFrame" class="lesson-pdf-iframe" title="عارض ملف PDF للدرس"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 5: COMPREHENSION QUIZ -->
+    <section id="utab-quiz" class="tab-panel unified-tab-panel">
+      <div class="academic-section-block" id="panelQuizBlock">
+        <div class="academic-section-lead-title">
+          <div class="lead-title-badge" style="background:#7c2d12; color:#fff;">الاختبار</div>
+          <div class="lead-title-text">
+            <h2>اختبار تثبيت الفهم ومخرجات الدرس العلمية</h2>
+            <p>أسئلة تطبيقية دقيقة مستخرجة مباشرة من عبارات المتن لترسيخ القواعد والمصطلحات</p>
+          </div>
+        </div>
+
+        <div id="panelQuizContainer" class="academic-quiz-wrap">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- PER-LESSON 3-QUESTION QUIZ (PRESERVED FOR COURSES WITHOUT ACADEMIC PANEL QUIZ) -->
+      <div id="lessonQuizDrawer" class="unified-card quiz-drawer" style="margin-top:16px;">
+        <div class="notes-header">
+          <strong id="quizDrawerTitle">🧪 اختبار تثبيت الدرس (3 أسئلة مركّزة)</strong>
+          <span id="quizScoreBadge" class="tag">لم يُختبر بعد</span>
+        </div>
+        <div id="lessonQuizQuestionsWrap" class="lesson-quiz-list"></div>
+        <div class="quiz-actions-row">
+          <button type="button" id="submitLessonQuizBtn" class="btn btn-primary btn-sm">✓ تحقق من الإجابات واحفظ النتيجة</button>
+          <span id="quizFeedbackMsg" class="muted-sm"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 6: PERSONAL NOTES & TIMESTAMPED CAPTURES -->
+    <section id="utab-notes" class="tab-panel unified-tab-panel">
+      <div id="lessonNotesDrawer" class="unified-card notes-drawer">
+        <div class="notes-header">
+          <strong id="notesLabelForLesson">📝 دفتر ملاحظات الدرس 1</strong>
+          <span class="saved-indicator" id="notesSavedBadge">محفوظ تلقائياً ✓</span>
+        </div>
+
+        <div class="timestamp-capture-bar">
+          <input
+            type="text"
+            id="tsNoteInput"
+            placeholder="اكتب فائدة أو مصطلحاً عند هذه اللحظة من الفيديو، ثم اضغط حفظ بالوقت..."
+          />
+          <button type="button" id="addTimestampNoteBtn" class="btn btn-primary btn-sm">⏱️ + حفظ بالوقت الحالي</button>
+        </div>
+
+        <div id="timestampNotesList" class="timestamp-notes-list"></div>
+
+        <textarea id="perLessonNotes" rows="7" placeholder="ملخص الدرس العام، المشجّرات، والشواهد... (يمكنك أيضاً كتابة وقت مثل 12:30 للانتقال إليه)"></textarea>
+
+        <details class="quick-term-details">
+          <summary>🗂️ + استخراج مصطلح أو تعريف من هذا الدرس إلى البطاقات والمراجعة المتباعدة</summary>
+          <div class="quick-term-form">
+            <input type="text" id="quickTermFront" placeholder="المصطلح أو الضابط العربي (مثلاً: الإعراب التقديري)" />
+            <input type="text" id="quickTermBack" placeholder="التعريف والشرح والمثال (مع ترجمة روسية إن رغبت)" />
+            <button type="button" id="saveQuickTermBtn" class="btn btn-gold btn-sm">+ حفظ في البطاقات</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 7: MANTIQ LAB (SHOWN ONLY FOR MANTIQ — INCLUDES INTERACTIVE EXERCISES & SLIDES) -->
+    <section id="utab-mantiq-lab" class="tab-panel unified-tab-panel">
+      <div class="unified-card" style="margin-bottom:18px;">
+        <div id="interactiveAcademyLabRoot"></div>
+      </div>
+      <div style="background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:24px; margin-bottom:24px; box-shadow:var(--shadow);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
+          <div>
+            <span class="badge-pill" style="background:#E2F4F2; color:#0E5C57; border:1px solid #7FC7BF;">شرح كتاب التهذيب في المنطق • مبحث القياس الاقتراني</span>
+            <h2 style="font-family:'Amiri',serif; font-size:1.75rem; color:var(--primary); margin:6px 0 4px 0;">مختبر الأشكال الأربعة وعرض الشرائح المترجم</h2>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+              الدروس 33–48: الأشكال الأربعة، شروط الإنتاج، برهان الخُلف، والتمثيل الهندسي الشامل مع ترجمة روسية وإنجليزية كاملة.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/mantiq/deck.html" target="_blank" class="btn btn-gold btn-sm" title="فتح العرض التقديمي المترجم بالروسية والإنجليزية (32 شريحة)">🖥️ عرض الشرائح (RU / EN) ↗</a>
+            <a href="/mantiq/" target="_blank" class="btn btn-emerald btn-sm" title="فتح مختبر القياس الكامل في تبويب مستقل">⚖️ فتح المختبر الكامل ↗</a>
+            <a href="/mantiq/classical_logic_syllogism.pptx" download class="btn btn-outline btn-sm" title="تحميل ملف البوربوينت الأصلي">📥 تحميل PPTX (32 شريحة)</a>
+          </div>
+        </div>
+        <div style="width:100%; height:820px; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);">
+          <iframe id="mantiqTabIframe" src="/mantiq/?v=2" style="width:100%; height:100%; border:none;" title="مختبر علم المنطق"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 8: INTERACTIVE FIQH MAJLIS (SHOWN FOR FIQH / HIDAYAH) -->
+    <section id="utab-fiqh-majlis" class="tab-panel unified-tab-panel">
+      <div class="fiqh-majlis-shell">
+        <!-- Шапка маджлиса + Карта раздела (Интерактив 1) -->
+        <div class="fiqh-majlis-hero">
+          <div class="fiqh-majlis-top-row">
+            <div>
+              <span class="badge-pill" style="background:var(--gold-light); color:var(--gold); border:1px solid var(--gold);">المجلس الفقهي التفاعلي • منهج تعليمي ميسّر</span>
+              <h2 style="font-family:'Amiri',serif; font-size:1.75rem; color:var(--primary); margin:6px 0 4px 0;">مختبر المسائل والأحكام الفقهية</h2>
+              <p class="muted-sm">تطبيق عملي لأبواب العبادات والمعاملات: خريطة الأبواب، شجرة الأحكام، مقارنة المذاهب، وتحليل النوازل.</p>
+            </div>
+            <div class="fiqh-topic-switcher" id="fiqhTopicSwitcher">
+              <button type="button" class="chip active" data-ftopic="tahara" onclick="selectFiqhMajlisTopic('tahara')">💧 الطهارة والوضوء</button>
+              <button type="button" class="chip" data-ftopic="salah" onclick="selectFiqhMajlisTopic('salah')">🕌 الصلاة وأركانها</button>
+              <button type="button" class="chip" data-ftopic="zakah" onclick="selectFiqhMajlisTopic('zakah')">🌾 الزكاة والنصاب</button>
+              <button type="button" class="chip" data-ftopic="siyam" onclick="selectFiqhMajlisTopic('siyam')">🌙 الصيام ومفسداته</button>
+              <button type="button" class="chip" data-ftopic="hajj" onclick="selectFiqhMajlisTopic('hajj')">🕋 الحج ومناسكه</button>
+              <button type="button" class="chip" data-ftopic="buyu" onclick="selectFiqhMajlisTopic('buyu')">💰 البيوع والمعاملات</button>
+            </div>
+          </div>
+
+          <!-- 1. Карта раздела -->
+          <div class="fiqh-roadmap-bar" id="fiqhRoadmapBar" aria-label="خريطة أبواب الفقه"></div>
+        </div>
+
+        <!-- Переключатель 10 инструментов маджлиса -->
+        <div class="fiqh-tools-nav" id="fiqhToolsNav" role="tablist">
+          <button type="button" class="fm-tool-btn active" data-fmtool="all" onclick="filterFiqhMajlisTool('all')">📋 الكل (مجلس متكامل)</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="hukm-tree" onclick="filterFiqhMajlisTool('hukm-tree')">🌳 شجرة الحكم</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="what-hukm" onclick="filterFiqhMajlisTool('what-hukm')">❓ ما الحكم؟</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="ibadah-steps" onclick="filterFiqhMajlisTool('ibadah-steps')">🔢 خطوات العبادة</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="conditions-map" onclick="filterFiqhMajlisTool('conditions-map')">🧭 خريطة الشروط والأركان</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="madhahib" onclick="filterFiqhMajlisTool('madhahib')">⚖️ مقارنة المذاهب</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="find-gap" onclick="filterFiqhMajlisTool('find-gap')">🧩 اكتشف النقص</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="terms" onclick="filterFiqhMajlisTool('terms')">🗂️ بطاقات المصطلحات</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="qawaid" onclick="filterFiqhMajlisTool('qawaid')">📜 القاعدة والاستثناء</button>
+          <button type="button" class="fm-tool-btn" data-fmtool="case-study" onclick="filterFiqhMajlisTool('case-study')">🔍 تحليل نازلة</button>
+        </div>
+
+        <!-- Сетка интерактивов -->
+        <div class="fiqh-majlis-grid" id="fiqhMajlisGrid"></div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TAB 9: NAHW AJURUMIYAH ACADEMY (SHOWN ONLY FOR NAHW) -->
+    <section id="utab-nahw-ajurumiyah" class="tab-panel unified-tab-panel">
+      <div style="background:var(--surface); border:2px solid var(--gold); border-radius:var(--radius); padding:24px; margin-bottom:24px; box-shadow:var(--shadow);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:18px;">
+          <div>
+            <span class="badge-pill" style="background:#E2F4F2; color:#0E5C57; border:1px solid #7FC7BF;">علم النحو والصرف • تطبيقات تفاعلية على متن الآجرومية</span>
+            <h2 style="font-family:'Amiri',serif; font-size:1.75rem; color:var(--primary); margin:6px 0 4px 0;">أكاديمية الآجرومية التفاعلية (Ajurumiyah Academy)</h2>
+            <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+              المسار التأسيسي المنهجي للنحو العربي: باب الكلام، الإعراب، وعلامات الإعراب (الوحدات m01–m03 متاحة من أصل 12 وحدة تفاعلية).
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/nahw-academy/" target="_blank" class="btn btn-gold btn-sm" title="فتح أكاديمية الآجرومية التفاعلية في تبويب مستقل">📐 فتح الأكاديمية في تبويب مستقل ↗</a>
+          </div>
+        </div>
+        <div style="width:100%; height:860px; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:inset 0 2px 6px rgba(0,0,0,0.06);">
+          <iframe id="nahwAjurumiyahIframe" data-src="/nahw-academy/?v=1" style="width:100%; height:100%; border:none;" title="أكاديمية الآجرومية التفاعلية"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPATIBILITY HIDDEN CONTAINER (PREVENT DUPLICATION BELOW TABS) -->
+    <div id="currentLessonMatnBlock" class="lubab-bottom-matn-section hidden" dir="rtl" style="display:none !important;"></div>
+  </main>
+    </div><!-- /.academy-main-column -->
+  </div><!-- /#academyWorkspaceShell -->
+
+  <!-- MODAL 1: ADD NEW CUSTOM COURSE / PLAYLIST -->
+  <div id="addCourseModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>➕ إضافة علم / سلسلة دروس جديدة</h2>
+        <button id="closeAddCourseModalBtn" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        أضف أي قائمة تشغيل من يوتيوب (في الصرف، البلاغة، العقيدة، الفقه، الحديث...) وسيقوم الموقع بتشغيل دروسها داخل الموقع وبناء جدول أسبوعي كامل لها تلقائياً:
+      </p>
+      <form id="addCourseForm" class="stack-form">
+        <label class="field-label">اسم العلم (مثلاً: علم البلاغة / علم الصرف / الفقه):</label>
+        <input type="text" id="customCourseCategory" placeholder="مثلاً: علم البلاغة" required />
+
+        <label class="field-label">اسم الكتاب أو السلسلة:</label>
+        <input type="text" id="customCourseTitle" placeholder="مثلاً: شرح دروس البلاغة" required />
+
+        <label class="field-label">اسم الأستاذ / الشارح:</label>
+        <input type="text" id="customCourseInstructor" placeholder="مثلاً: الشيخ محمد بن صالح" />
+
+        <label class="field-label">رابط قائمة تشغيل يوتيوب (Playlist URL أو Playlist ID):</label>
+        <input type="text" id="customCoursePlaylistUrl" placeholder="https://youtube.com/playlist?list=PL..." required />
+
+        <div class="two-col" style="gap: 12px;">
+          <div>
+            <label class="field-label">عدد الدروس في السلسلة:</label>
+            <input type="number" id="customCourseTotalLessons" min="1" max="500" value="30" required />
+          </div>
+          <div>
+            <label class="field-label">نظام التقدم اليومي:</label>
+            <input type="text" id="customCourseWeeklyPace" value="درس واحد كل يوم (تلقائي)" disabled />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelAddCourseBtn" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-gold">إنشاء الخطة وتشغيل السلسلة داخل الموقع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: COMPLETION CERTIFICATE & COURSE SUMMARY -->
+  <div id="certificateModal" class="modal-backdrop hidden">
+    <div class="modal-card certificate-modal-card">
+      <div class="modal-header no-print">
+        <h2>🎓 وثيقة الإنجاز وشهادة إتمام المقرر</h2>
+        <button id="closeCertificateModalBtn" class="btn btn-outline btn-sm">✕</button>
+      </div>
+
+      <div class="student-name-bar no-print">
+        <label for="certStudentNameInput" class="muted-sm">اسم طالب العلم على الشهادة:</label>
+        <input type="text" id="certStudentNameInput" placeholder="اكتب اسمك الثلاثي ليظهر في الشهادة..." />
+      </div>
+
+      <div id="certificatePrintableArea" class="certificate-frame">
+        <div class="cert-ornament">﷽</div>
+        <div class="cert-academy-subtitle">أكاديمية العلوم الشرعية والعقلية</div>
+        <h3 class="cert-main-heading" id="certStatusHeading">شهادة إتمام وإتقان مقرر علمي</h3>
+        <p class="cert-lead">تشهد الأكاديمية بأن طالب العلم:</p>
+        <div class="cert-student-name" id="certStudentNameDisplay">طالب العلم النجيب</div>
+        <p class="cert-body-text" id="certBodyDescription"></p>
+
+        <div class="cert-stats-grid" id="certStatsGrid"></div>
+
+        <div class="cert-dates-row" id="certDatesRow"></div>
+      </div>
+
+      <div class="modal-actions no-print">
+        <button type="button" id="printCertificateBtn" class="btn btn-gold">🖨️ طباعة الشهادة / حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADEMIC SLIDES VIEWER MODAL (CLASSICAL ISLAMIC ACADEMIC PRESENTATION) -->
+  <div id="slidesModal" class="modal-backdrop hidden">
+    <div class="slides-modal-card">
+      <div class="slides-modal-header">
+        <div class="slides-modal-title-group">
+          <span class="badge-pill" id="slideDeckBadge">فن المناظرة وآداب البحث — الدرس الخامس</span>
+          <h3 id="slideDeckTitle" class="slides-modal-title">وظيفة السائل الأولى: المنع والسند وأقسامهما وضوابطهما</h3>
+        </div>
+        <div class="slides-modal-actions">
+          <button type="button" id="slideFullscreenBtn" class="btn btn-outline btn-sm" title="ملء الشاشة">⛶</button>
+          <button type="button" id="closeSlidesModalBtn" class="btn btn-outline btn-sm" title="إغلاق (Esc)">✕</button>
+        </div>
+      </div>
+
+      <!-- MAIN SLIDE CANVAS -->
+      <div class="slide-canvas-container" id="slideCanvasContainer">
+        <div class="slide-frame" id="activeSlideFrame">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+
+      <!-- SLIDE FOOTER CONTROLS -->
+      <div class="slides-footer">
+        <button type="button" id="prevSlideBtn" class="btn btn-outline btn-sm">➡ السابق</button>
+        <div class="slide-indicator" id="slideIndicator">الشريحة 1 / 10</div>
+        <div class="slide-dots-bar" id="slideDotsBar"></div>
+        <button type="button" id="nextSlideBtn" class="btn btn-primary btn-sm">التالي ⬅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SYLLOGISM & CLASSICAL LOGIC INTERACTIVE LAB MODAL -->
+  <!-- ===================================================================== -->
+  <div id="syllogismModal" class="modal-backdrop hidden" style="z-index: 10003; display:none;">
+    <div class="slides-modal-card fullscreen" style="background:#0F1D36; border:2px solid #B38628; border-radius:12px; display:flex; flex-direction:column; overflow:hidden;">
+      <div class="slides-modal-header" style="background:#0F1D36; color:#FFF; border-bottom:1px solid rgba(179,134,40,0.4); padding:10px 18px; margin:0;">
+        <div class="slides-modal-title-group">
+          <span class="badge-pill" style="background:rgba(20,107,102,0.5); color:#5eead4; border:1px solid #146B66;">علم المنطق الصوري • القياس الاقتراني الحملي</span>
+          <h3 style="font-family:'Amiri',serif; font-size:1.3rem; color:#FBF4E2; margin:2px 0 0 0;">الأشكال الأربعة للقياس المنطقي والرد بالسلم المنورق</h3>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a href="/classical_logic_syllogism.pptx" download class="btn btn-gold btn-sm" style="text-decoration:none;" title="تحميل العرض كملف PowerPoint">📥 تحميل PPTX (32 شريحة)</a>
+          <a href="/syllogism/" target="_blank" class="btn btn-outline btn-sm" style="color:#FFF; border-color:rgba(255,255,255,0.4); text-decoration:none;" title="فتح في تبويب مستقل">↗ ملء الشاشة</a>
+          <button type="button" id="closeSyllogismModalBtn" class="btn btn-outline btn-sm" style="color:#FFF; border-color:rgba(255,255,255,0.4);" title="إغلاق (Esc)">✕</button>
+        </div>
+      </div>
+      <div style="flex:1; width:100%; height:calc(100vh - 65px); background:#F4EFEB;">
+        <iframe id="syllogismIframe" src="/syllogism/?v=2" style="width:100%; height:100%; border:none;" title="الأشكال الأربعة للقياس المنطقي"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. DEDICATED LESSON PAGE VIEWER (10 COMPREHENSIVE ACADEMIC LESSONS) -->
+  <!-- ===================================================================== -->
+  <div id="dedicatedLessonModal" class="modal-backdrop hidden" style="display:none; z-index:10000;">
+    <div class="dedicated-lesson-card">
+      <div class="dedicated-lesson-header">
+        <div class="header-left-meta">
+          <span class="badge-pill" id="lessonModuleBadge">الوحدة الأولى: المقدمات والمبادئ</span>
+          <span class="progress-pill" id="lessonHeaderProgress">الدرس 1 من 10</span>
+        </div>
+        
+        <div class="header-center-titles">
+          <h2 id="lessonTitleAr" class="lang-ar">مقدمة في علم آداب البحث والمناظرة</h2>
+          <div id="lessonTitleRu" class="lang-ru" style="color:var(--text-muted); font-size:1.05rem;">Введение в науку исследования и спора</div>
+        </div>
+
+        <div class="header-right-controls">
+          <!-- BILINGUAL SWITCHER -->
+          <div class="lang-switcher-group">
+            <button type="button" class="lang-switch-btn active" data-lang="both" onclick="switchLessonLanguage('both')" title="عرض باللغتين العربية والروسية">ثنائي اللغة</button>
+            <button type="button" class="lang-switch-btn" data-lang="ar" onclick="switchLessonLanguage('ar')" title="عرض النص العربي فقط">العربية</button>
+            <button type="button" class="lang-switch-btn" data-lang="ru" onclick="switchLessonLanguage('ru')" title="عرض الترجمة والشرح بالروسية فقط">Русский</button>
+          </div>
+          
+          <!-- TOC DROPDOWN -->
+          <select id="lessonTocSelect" class="form-select form-select-sm" onchange="openDedicatedLesson(this.value)">
+            <option value="1">الدرس 01: مقدمة في علم آداب البحث والمناظرة</option>
+            <option value="2">الدرس 02: الدعوى والدليل وبنية الاستدلال</option>
+            <option value="3">الدرس 03: أنواع الأدلة وشروط صحتها</option>
+            <option value="4">الدرس 04: تحرير محل النزاع ومفهوم الاعتراض</option>
+            <option value="5">الدرس 05: المنع والسند وضوابطهما ومغالطة الغصب</option>
+            <option value="6">الدرس 06: النقض والمعارضة وأنواعهما</option>
+            <option value="7">الدرس 07: وظائف المعلل والجواب عن الاعتراضات</option>
+            <option value="8">الدرس 08: مآل المناظرة: الإلزام والإفحام والمغالطات</option>
+            <option value="9">الدرس 09: آداب المناظرة والأخلاق العلمية</option>
+            <option value="10">الدرس 10: تطبيق عملي ومحاكاة وتقييم شامل</option>
+          </select>
+
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeDedicatedLesson()" title="إغلاق القاعة (Esc)">✕</button>
+        </div>
+      </div>
+
+      <!-- SCROLLABLE 13-SECTION CONTENT BODY -->
+      <div class="dedicated-lesson-body" id="lessonPageBody">
+        <!-- Rendered dynamically by munazara_academic_core.js -->
+      </div>
+
+      <!-- FOOTER PAGINATION -->
+      <div class="dedicated-lesson-footer">
+        <button type="button" class="btn btn-outline" onclick="navigateDedicatedLesson(-1)">➡ الدرس السابق</button>
+        <div style="font-weight:600; color:var(--primary);">كتاب: آداب البحث والمناظرة — الشيخ محمد محيي الدين عبد الحميد</div>
+        <button type="button" class="btn btn-primary" onclick="navigateDedicatedLesson(1)">الدرس التالي ⬅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. INTERACTIVE DEBATE SIMULATOR MODAL (ROLE-PLAYING SYSTEM) -->
+  <!-- ===================================================================== -->
+  <div id="debateSimulatorModal" class="modal-backdrop hidden" style="display:none; z-index:10001;">
+    <div class="debate-sim-card">
+      <div class="debate-sim-header">
+        <div>
+          <span class="badge-pill" style="background:#fef3c7; color:#92400e;">⚔️ مختبر المحاكاة التطبيقي</span>
+          <h3 id="simTitleAr" style="margin-top:6px; font-size:1.35rem; color:var(--primary);">المسألة الأولى: العالم حادث</h3>
+          <div id="simDescAr" style="color:#4b5563; font-size:0.95rem; margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeDebateSimulator()">✕</button>
+      </div>
+
+      <!-- CONVERSATION TURNS -->
+      <div class="debate-sim-body" id="simConversationBody">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- FEEDBACK ALERT -->
+      <div id="simFeedbackAlert" style="display:none; padding:12px; margin:10px 15px; border-radius:6px; line-height:1.6;"></div>
+
+      <!-- STUDENT ACTION CHOICES -->
+      <div class="debate-sim-actions" id="simOptionsContainer">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ACADEMIC SOURCE REGISTRY & AUDIT MODAL -->
+  <!-- ===================================================================== -->
+  <div id="academicSourceModal" class="modal-backdrop hidden" style="display:none; z-index:10002;">
+    <div class="source-registry-card">
+      <div class="source-registry-header">
+        <div>
+          <span class="badge-pill">📜 سجل التوثيق المزدوج والأصول</span>
+          <h3 style="margin-top:6px; font-size:1.35rem; color:var(--primary);">فهرس شواهد كتاب الشيخ محمد محيي الدين عبد الحميد</h3>
+          <p style="color:#4b5563; font-size:0.9rem; margin:0;">توثيق كافة النصوص بصفحات النسخة المطبوعة (طبعة مطبعة السعادة) وصفحات ملف الـ PDF المحقق</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select id="sourceLessonFilter" class="form-select form-select-sm" onchange="renderSourcesList(this.value)">
+            <option value="">جميع الدروس (20 نصاً محققاً)</option>
+            <option value="1">الدرس 01: المقدمات والمبادئ</option>
+            <option value="2">الدرس 02: الدعوى والدليل</option>
+            <option value="3">الدرس 03: أنواع الأدلة وشروطها</option>
+            <option value="4">الدرس 04: تحرير محل النزاع</option>
+            <option value="5">الدرس 05: المنع والسند والغصب</option>
+            <option value="6">الدرس 06: النقض والمعارضة</option>
+            <option value="7">الدرس 07: وظائف المعلل والجواب</option>
+            <option value="8">الدرس 08: مآل المناظرة والمغالطات</option>
+            <option value="9">الدرس 09: آداب المناظرة والأخلاق</option>
+            <option value="10">الدرس 10: التطبيق العملي والتقييم</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeSourceRegistry()">✕</button>
+        </div>
+      </div>
+
+      <div class="source-registry-body" id="sourceRegistryList">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL QAWAID AL-FIQHIYYAH READER MODAL -->
+  <div id="qaidahFullReaderModal" class="modal-backdrop hidden" dir="rtl">
+    <div class="modal-card" style="max-width:920px; width:95%; max-height:88vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;">📖 كتاب شرح القواعد الفقهية (99 قاعدة)</h2>
+          <p class="muted-sm" style="margin:4px 0 0 0;">الشيخ أحمد بن محمد الزرقا • المصدر: المكتبة الشاملة (6330)</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="qawaidBackToMajallahBtn" class="btn btn-gold btn-sm" onclick="closeQaidahFullReader(); if(typeof window.openMajallahModal==='function') window.openMajallahModal(3, 'index', 'muqaddimah_2');">
+            ⚖️ العودة إلى مجلة الأحكام (المواد ٢–١٠٠) ↩
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeQaidahFullReader()">✕ إغلاق</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:12px 0;">
+        <input type="search" id="qawaidReaderSearch" placeholder="🔍 ابحث في نص القواعد الفقهية..." oninput="renderQawaidFullReaderList()" style="flex:1 1 240px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text);" />
+        <button type="button" class="btn btn-primary btn-sm qawaid-filter-btn" data-qfilter="all" onclick="setQawaidReaderFilter('all')">الكل (99)</button>
+        <button type="button" class="btn btn-outline btn-sm qawaid-filter-btn" data-qfilter="matched" onclick="setQawaidReaderFilter('matched')">المرتبطة باللباب</button>
+        <button type="button" class="btn btn-outline btn-sm qawaid-filter-btn" data-qfilter="unmatched" onclick="setQawaidReaderFilter('unmatched')">قواعد بلا درس مناسب</button>
+      </div>
+      <div id="qawaidFullReaderList" style="flex:1 1 auto; overflow-y:auto; padding-left:4px;"></div>
+    </div>
+  </div>
+
+  <!-- QAIDAH DETAIL MODAL -->
+  <div id="qaidahDetailModal" class="modal-backdrop hidden" dir="rtl">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-header">
+        <h2 id="qaidahModalTitle">📐 قاعدة فقهية</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeQaidahCard()">✕</button>
+      </div>
+      <div id="qaidahModalBody" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="ilm-acad-shell" id="ilmAcademicCp2Shell">
+    <section id="ilmAcademicLibrarySection" class="ilm-acad-panel" aria-label="المكتبة العلمية الموثّقة"></section>
+    <section id="ilmLearningPathsSection" class="ilm-acad-panel ilm-acad-paths" aria-label="المسارات التعليمية المقترحة"></section>
+    <section id="ilmHowWeTeachBand" class="ilm-method-band" aria-label="منهجية الدراسة في الأكاديمية"></section>
+  </div>
+
+  <footer class="footer" id="mainFooter">
+    <div class="container">
+      <p>أكاديمية العلوم الشرعية والعقلية (النحو • السيرة والشمائل • الفقه الحنفي • أصول الفقه • المنطق • آداب البحث والمناظرة) • جميع الدروس تعمل داخل الموقع وملاحظاتك محفوظة محلياً.</p>
+    </div>
+  </footer>
+
+  <script src="lessons_data.js?v=10"></script>
+  <script src="app.js?v=17"></script>
+  <script src="munazara_slides.js?v=6"></script>
+  <script src="munazara_book_data.js?v=6"></script>
+  <script src="munazara_academic_core.js?v=6"></script>
+  <script src="lubab_book_data.js?v=6"></script>
+  <script src="lubab_qawaid_data.js?v=1"></script>
+  <script src="lubab_academic_core.js?v=11"></script>
+  <script src="hidayah_book_data.js?v=6"></script>
+  <script src="hidayah_book_reader.js?v=6"></script>
+  <script src="mantiq_book_data.js?v=6"></script>
+  <script src="mantiq_book_reader.js?v=6"></script>
+  <script src="alfiyyah_book_data.js?v=6"></script>
+  <script src="alfiyyah_academic_core.js?v=8"></script>
+  <script src="unified_lesson_tabs.js?v=31"></script>
+  <script src="interactive_academy_lab.js?v=4"></script>
+  <script src="subtitles_data.js?v=2"></script>
+  <script src="ilm_data_access_layer.js?v=1"></script>
+  <script src="ilm_academic_repository.js?v=1"></script>
+  <script src="ilm_parity_verifier.js?v=1"></script>
+  <script src="ilm_academic_library_ui.js?v=20"></script>
+  <script src="pdf_proofreader_addon.js?v=1"></script>
 </body>
 </html>

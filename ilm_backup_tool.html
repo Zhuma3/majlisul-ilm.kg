@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عِلْم | Контрольные точки 0 и 1 — Бэкап, IlmDAL (MIRROR_ONLY) и Расширенная проверка CP1</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3ecdd;
+      color: #2a241b;
+      margin: 0;
+      padding: 28px 20px;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 980px;
+      margin: 0 auto 22px;
+      background: #fbf7ee;
+      border: 1.5px solid #d9cbb0;
+      border-top: 4px solid #164433;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(42, 33, 18, 0.08);
+    }
+    .card-cp1 {
+      border-top-color: #b08437;
+    }
+    h1, h2, h3 {
+      margin: 0 0 8px;
+      color: #164433;
+      font-size: 1.32rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1.5px solid #b08437;
+      background: #164433;
+      color: #fbf5e6;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-gold {
+      background: #c8983f;
+      color: #162b20;
+    }
+    .btn-danger {
+      background: #6b221a;
+      border-color: #a94438;
+      color: #fff6f4;
+    }
+    pre {
+      background: #18221d;
+      color: #efe7d6;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .ok { background: #dff1e8; color: #11402e; border: 1px solid #256b50; }
+    .err { background: #f6e2dc; color: #6b221a; border: 1px solid #a94438; }
+    table.parity-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 0.85rem;
+      background: #fffdf8;
+      border: 1px solid #d9cbb0;
+    }
+    table.parity-table th, table.parity-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e6dcc8;
+      text-align: left;
+    }
+    table.parity-table th {
+      background: #efe6d3;
+      color: #164433;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <!-- КАРТОЧКА КОНТРОЛЬНОЙ ТОЧКИ 1 -->
+  <div class="card card-cp1">
+    <h2>🔍 عِلْم | Контрольная точка 1 — Расширенная проверка IlmDAL (MIRROR_ONLY) и IlmParityVerifier</h2>
+    <p style="margin:0 0 14px; color:#655948;">
+      Проверяет 5 обязательных блоков CP1: (1) порядок скриптов в <code>index.html</code>, (2) функциональную работу существующего приложения, (3) перехват и изоляцию ошибок <code>saveState</code>, (4) изолированное синтетическое хранилище с непустыми данными во всех 10 категориях (включая пользовательский курс, завершённые уроки, 4 статуса, конспекты, таймкоды и бинарные PDF), (5) неизменность рабочего хранилища (<code>SHA-256</code>).
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <button type="button" class="btn" id="runCp1AuditBtn" onclick="executeCheckpoint1Audit()">🔄 Запустить полную расширенную проверку CP1 + CP2</button>
+      <button type="button" class="btn btn-gold" id="runCp2AuditBtn" onclick="executeCheckpoint2Audit()">📚 Запустить проверку CP2 (16 таблиц + 15 негативных тестов)</button>
+      <button type="button" class="btn btn-danger" id="removeMirrorBtn" onclick="handleRemoveMirror()">🗑️ Отключить и удалить зеркало (ilm_academy_db_v1)</button>
+    </div>
+    <div id="cp2StatusWrap" style="margin-bottom:10px;"></div>
+    <pre id="cp2AuditReportJson" style="display:none;"></pre>
+    <div id="cp1StatusWrap">⏳ Выполняется расширенная проверка CP1...</div>
+    <h3>1. Таблица сверки рабочего хранилища (Production Read-Only — 10 категорий)</h3>
+    <div id="cp1TableWrap"></div>
+    <h3>2. Таблица сверки изолированного синтетического хранилища (все 10 категорий непустые, рабочее хранилище не затронуто)</h3>
+    <div id="cp1SyntheticTableWrap"></div>
+    <h3>3. Полный JSON-отчёт по всем 5 блокам проверки CP1</h3>
+    <pre id="cp1ParityReportJson">{}</pre>
+    <h3>4. Заключительный бэкап CP1 (localStorage + IndexedDB ZIP + SHA-256 + Сравнение CP0 vs CP1)</h3>
+    <pre id="cp1FinalBackupAndDiffJson">{}</pre>
+  </div>
+
+  <!-- КАРТОЧКА КОНТРОЛЬНОЙ ТОЧКИ 0 -->
+  <div class="card">
+    <h1>🛡️ عِلْم | Контрольная точка 0 — Автономный инструмент резервного копирования (B+ V1.2)</h1>
+    <p style="margin:0 0 14px; color:#655948;">
+      Читает <code>localStorage</code> и <code>IndexedDB (AlfiyyahLessonPdfDB)</code> строго в режиме <strong>Read-Only</strong>, формирует бинарный ZIP-архив с манифестом SHA-256 и выполняет изолированный тест восстановления (Restore Dry-Run) без изменения рабочих данных.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <button type="button" class="btn" id="runDryRunBtn" onclick="executeDryRun()">🧪 Запустить Restore Dry-Run</button>
+      <button type="button" class="btn btn-gold" id="downloadZipBtn" onclick="IlmBackupManager.downloadBrowserBackupZip()">💾 Скачать ZIP-бэкап (localStorage + PDF)</button>
+    </div>
+    <div id="dryRunStatusWrap">⏳ Выполняется проверка...</div>
+    <pre id="dryRunReportJson">{}</pre>
+  </div>
+
+  <script>window.__ILM_MANUAL_INIT__ = true;</script>
+  <script src="lessons_data.js"></script>
+  <script src="subtitles_data.js"></script>
+  <script src="ilm_backup_manager.js"></script>
+  <script src="ilm_data_access_layer.js"></script>
+  <script src="ilm_academic_repository.js"></script>
+  <script src="ilm_parity_verifier.js"></script>
+  <script>
+    function buildCategoriesTableHtml(categories) {
+      const rowsHtml = (categories || []).map(c => `
+        <tr>
+          <td><code>${c.id}</code></td>
+          <td>${c.title}</td>
+          <td><strong>${c.legacyCount}</strong></td>
+          <td><strong>${c.mirroredCount}</strong></td>
+          <td><strong>${c.matches}</strong></td>
+          <td><strong>${c.mismatches}</strong></td>
+          <td><span class="status-badge ${c.status === 'PASS' ? 'ok' : 'err'}">${c.status}</span></td>
+        </tr>
+      `).join("");
+
+      return `
+        <table class="parity-table">
+          <thead>
+            <tr>
+              <th>ID категории</th>
+              <th>Описание</th>
+              <th>Legacy</th>
+              <th>Mirror V1.2</th>
+              <th>Точных совпадений</th>
+              <th>Расхождений</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    async function executeDryRun() {
+      const wrap = document.getElementById("dryRunStatusWrap");
+      const pre = document.getElementById("dryRunReportJson");
+      wrap.innerHTML = "⏳ Выполняется изолированный Restore Dry-Run...";
+      try {
+        const result = await window.IlmBackupManager.runIsolatedRestoreDryRun();
+        window.__lastCheckpoint0DryRunResult = result;
+        wrap.innerHTML = result.ok
+          ? `<span class="status-badge ok" id="dryRunBadge">PASS — Restore Dry-Run успешно пройден (0 ошибок, рабочее хранилище не затронуто)</span>`
+          : `<span class="status-badge err" id="dryRunBadge">FAIL — Обнаружены ошибки (${result.errors.length})</span>`;
+        pre.textContent = JSON.stringify(result, null, 2);
+      } catch (e) {
+        wrap.innerHTML = `<span class="status-badge err" id="dryRunBadge">ERROR: ${e.message}</span>`;
+        pre.textContent = String(e.stack || e);
+      }
+    }
+
+    async function executeCheckpoint1Audit() {
+      const wrap = document.getElementById("cp1StatusWrap");
+      const tableWrap = document.getElementById("cp1TableWrap");
+      const synthTableWrap = document.getElementById("cp1SyntheticTableWrap");
+      const pre = document.getElementById("cp1ParityReportJson");
+      wrap.innerHTML = "⏳ Выполняется расширенная проверка CP1 (5 блоков)...";
+      try {
+        const extReport = await window.IlmParityVerifier.runExtendedCp1Verification();
+        window.__lastCheckpoint1ExtendedReport = extReport;
+
+        const prodAudit = extReport.section5_productionParityAndImmutabilityAudit;
+        const synthAudit = extReport.section4_isolatedSyntheticUserDataAudit;
+
+        wrap.innerHTML = extReport.ok
+          ? `<span class="status-badge ok" id="cp1ParityBadge">PASS — Все 5 блоков проверки CP1 пройдены (Prod: ${prodAudit.paritySummary.totalExactMatches} совпадений / 0 расхождений; Изолированный синтетический тест: ${synthAudit.paritySummary.totalExactMatches} совпадений / 0 расхождений; Старое хранилище не изменено)</span>`
+          : `<span class="status-badge err" id="cp1ParityBadge">FAIL — Обнаружены ошибки в расширенной проверке CP1</span>`;
+
+        tableWrap.innerHTML = buildCategoriesTableHtml(prodAudit.categories);
+        synthTableWrap.innerHTML = buildCategoriesTableHtml(synthAudit.categories);
+        pre.textContent = JSON.stringify(extReport, null, 2);
+
+        const diffPre = document.getElementById("cp1FinalBackupAndDiffJson");
+        if (diffPre && window.IlmBackupManager && typeof window.IlmBackupManager.buildCp1PostBackupAndDiffReport === "function") {
+          const diffReport = await window.IlmBackupManager.buildCp1PostBackupAndDiffReport();
+          window.__lastCp1PostBackupAndDiffReport = diffReport;
+          diffPre.textContent = JSON.stringify(diffReport, null, 2);
+        }
+      } catch (e) {
+        wrap.innerHTML = `<span class="status-badge err" id="cp1ParityBadge">ERROR: ${e.message}</span>`;
+        pre.textContent = String(e.stack || e);
+      }
+    }
+
+    function handleRemoveMirror() {
+      const res = window.IlmDAL.disableAndRemoveMirror();
+      const wrap = document.getElementById("cp1StatusWrap");
+      wrap.innerHTML = `<span class="status-badge ok">Зеркало отключено и ключ ilm_academy_db_v1 удалён (mirrorKeyRemoved: ${res.mirrorKeyRemoved})</span>`;
+      document.getElementById("cp1TableWrap").innerHTML = "";
+      document.getElementById("cp1SyntheticTableWrap").innerHTML = "";
+      document.getElementById("cp1ParityReportJson").textContent = JSON.stringify(res, null, 2);
+    }
+
+    async function executeCheckpoint2Audit() {
+      const wrap = document.getElementById("cp2StatusWrap");
+      const pre = document.getElementById("cp2AuditReportJson");
+      if (!window.IlmParityVerifier || !window.IlmAcademicRepo) return;
+      pre.style.display = "block";
+      wrap.innerHTML = "⏳ Выполняется проверка CP2 (16 таблиц, 109 верифицируемых записей, 15 негативных тестов)...";
+      try {
+        const res = window.IlmParityVerifier.runCp2AcademicRepositoryAudit();
+        window.__lastCheckpoint2AuditReport = res;
+        wrap.innerHTML = res.ok
+          ? `<span class="status-badge ok" id="cp2AuditBadge">PASS — CP2 (16 таблиц, ${res.test62_verificationMatrix.sumTotal} записей: ${res.test62_verificationMatrix.sumVerified} verified / ${res.test62_verificationMatrix.sumNeedsReview} needs_review, ${res.test65_isolatedNegativeTests.total}/15 негативных тестов отклонены)</span>`
+          : `<span class="status-badge err" id="cp2AuditBadge">FAIL — Обнаружены ошибки в проверке CP2</span>`;
+        pre.textContent = JSON.stringify(res, null, 2);
+      } catch (e) {
+        wrap.innerHTML = `<span class="status-badge err" id="cp2AuditBadge">ERROR: ${e.message}</span>`;
+        pre.textContent = String(e.stack || e);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await executeCheckpoint1Audit();
+      await executeCheckpoint2Audit();
+      await executeDryRun();
+    });
+  </script>
+</body>
+</html>

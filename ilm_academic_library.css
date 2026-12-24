@@ -1,0 +1,2801 @@
+/* ==========================================================================
+   ILM ACADEMY — SOLID SCHOLARLY DESIGN SYSTEM (CP2 V1.9.1)
+   Inspired by DarseAshrafi: Deep Forest Emerald • Antique Gold • Warm Parchment
+   ========================================================================== */
+
+/* ===== 1. MAIN SCREEN PALETTE & GEOMETRIC PATTERN (layer-catalog ONLY) ===== */
+body.layer-catalog {
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Tajawal", system-ui, sans-serif;
+  background-repeat: repeat !important;
+  background-size: 120px 120px !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) {
+  background-color: #fbf7ef !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231f4d3a' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 18 L102 60 L60 102 L18 60 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  color: #1e1b16 !important;
+}
+
+body.layer-catalog.dark,
+body.layer-catalog.dark-mode {
+  background-color: #0f1a15 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e2c275' stroke-opacity='0.038' stroke-width='1'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 18 L102 60 L60 102 L18 60 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  color: #f3efe4 !important;
+}
+
+/* Calm top hero bar */
+body.layer-catalog .hero {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 24px 0 16px !important;
+}
+
+body.layer-catalog .hero::before,
+body.layer-catalog .hero::after {
+  display: none !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .hero-title-group .badge-pill {
+  background: #f3ecdf !important;
+  color: #1f4d3a !important;
+  border: 1px solid #e4dccb !important;
+}
+
+body.layer-catalog.dark .hero-title-group .badge-pill,
+body.layer-catalog.dark-mode .hero-title-group .badge-pill {
+  background: #18261f !important;
+  color: #e2c275 !important;
+  border: 1px solid #2c3d34 !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .site-slogan {
+  color: #1f4d3a !important;
+  text-shadow: none !important;
+  font-size: 2.35rem !important;
+}
+
+body.layer-catalog.dark .site-slogan,
+body.layer-catalog.dark-mode .site-slogan {
+  color: #e2c275 !important;
+  text-shadow: none !important;
+  font-size: 2.35rem !important;
+}
+
+/* Clean utility header controls */
+body.layer-catalog #toggleCourseDropdownBtn,
+body.layer-catalog #openAddCourseModalBtn,
+body.layer-catalog #toggleTheaterBtn,
+body.layer-catalog #platformViewModeBar {
+  display: none !important;
+}
+
+body.layer-catalog .hero-actions {
+  gap: 10px;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .global-search-input {
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+  border-radius: 12px !important;
+}
+
+body.layer-catalog.dark .global-search-input,
+body.layer-catalog.dark-mode .global-search-input {
+  background: #18261f !important;
+  color: #f3efe4 !important;
+  border: 1px solid #2c3d34 !important;
+  border-radius: 12px !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) #openQawaidReaderBtn,
+body.layer-catalog:not(.dark):not(.dark-mode) #openMajallahBtn,
+body.layer-catalog:not(.dark):not(.dark-mode) #openAjurumiyahBtn,
+body.layer-catalog:not(.dark):not(.dark-mode) #themeToggle {
+  background: #ffffff !important;
+  color: #1f4d3a !important;
+  border: 1px solid #e4dccb !important;
+  border-radius: 12px !important;
+}
+
+body.layer-catalog.dark #openQawaidReaderBtn,
+body.layer-catalog.dark-mode #openQawaidReaderBtn,
+body.layer-catalog.dark #openMajallahBtn,
+body.layer-catalog.dark-mode #openMajallahBtn,
+body.layer-catalog.dark #openAjurumiyahBtn,
+body.layer-catalog.dark-mode #openAjurumiyahBtn,
+body.layer-catalog.dark #themeToggle,
+body.layer-catalog.dark-mode #themeToggle {
+  background: #18261f !important;
+  color: #f3efe4 !important;
+  border: 1px solid #2c3d34 !important;
+  border-radius: 12px !important;
+}
+
+/* ===== 2. DEEP EMERALD HERO SHOWCASE PANEL ("MY PATH") ===== */
+body.layer-catalog .ilm-hero-continue-card {
+  margin-top: 16px !important;
+  padding: 28px 30px !important;
+  border-radius: 24px !important;
+  background: radial-gradient(circle at 12% 18%, rgba(226, 194, 117, 0.08), transparent 45%), #00221d !important;
+  border: 1px solid rgba(201, 165, 90, 0.28) !important;
+  border-right: 1px solid rgba(201, 165, 90, 0.28) !important;
+  box-shadow: 0 20px 44px rgba(0, 18, 14, 0.26) !important;
+  color: #f7f1e3 !important;
+}
+
+.ilm-hero-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ilm-hero-continue-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #e2c275 !important;
+}
+
+.ilm-hero-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(226, 194, 117, 0.28);
+  font-size: 0.78rem;
+  color: #e2c275;
+}
+
+.ilm-date-sep {
+  opacity: 0.5;
+}
+
+.ilm-hero-course-title {
+  font-family: "Amiri", serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #f7f1e3 !important;
+  margin-bottom: 4px;
+}
+
+.ilm-hero-lesson-sub {
+  font-size: 0.94rem;
+  color: rgba(247, 241, 227, 0.82) !important;
+}
+
+.ilm-hero-friendly-progress {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #8fd0ad !important;
+}
+
+body.layer-catalog #resumeLastWatchedBtn.ilm-hero-primary-cta {
+  background: linear-gradient(180deg, #e9c878, #c79a44) !important;
+  color: #1e1608 !important;
+  border: none !important;
+  padding: 11px 22px !important;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.layer-catalog #playNextLessonCard {
+  background: transparent !important;
+  color: #f7f1e3 !important;
+  border: 1.5px solid rgba(247, 241, 227, 0.45) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+}
+
+body.layer-catalog .focus-counter-title {
+  font-size: 0.88rem !important;
+  color: rgba(247, 241, 227, 0.82) !important;
+}
+
+body.layer-catalog .progress-bar.focus-bar {
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.layer-catalog .progress-bar.focus-bar .progress-fill {
+  background: linear-gradient(90deg, #a9782f, #e2c275) !important;
+}
+
+/* ===== 3. 4-COLUMN STATS STRIP & QUICK-JUMP TILES ===== */
+body:not(.layer-catalog) .ilm-stats-strip,
+body:not(.layer-catalog) .ilm-quick-tiles,
+body:not(.layer-catalog) .ilm-daily-band,
+body:not(.layer-catalog) .ilm-rec-strip,
+body:not(.layer-catalog) .ilm-method-band {
+  display: none !important;
+}
+
+.ilm-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .ilm-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ilm-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f3ecdf;
+  border: 1px solid #e4dccb;
+  color: #1e1b16;
+}
+
+body.dark .ilm-stat-card,
+body.dark-mode .ilm-stat-card {
+  background: #18261f;
+  border-color: #2c3d34;
+  color: #f3efe4;
+}
+
+.ilm-stat-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #1f4d3a;
+  color: #e2c275;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.dark .ilm-stat-icon,
+body.dark-mode .ilm-stat-icon {
+  background: #2f7556;
+  color: #f7f1e3;
+}
+
+.ilm-stat-num {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ilm-stat-label {
+  font-size: 0.8rem;
+  color: #6b6458;
+  margin-top: 2px;
+}
+
+body.dark .ilm-stat-label,
+body.dark-mode .ilm-stat-label {
+  color: #b9b5aa;
+}
+
+.ilm-quick-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .ilm-quick-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ilm-quick-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  color: #1e1b16;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ilm-quick-tile:hover {
+  transform: translateY(-1px);
+  border-color: #1f4d3a;
+}
+
+body.dark .ilm-quick-tile,
+body.dark-mode .ilm-quick-tile {
+  background: #18261f;
+  border-color: #2c3d34;
+  color: #f3efe4;
+}
+
+body.dark .ilm-quick-tile:hover,
+body.dark-mode .ilm-quick-tile:hover {
+  border-color: #e2c275;
+}
+
+.ilm-qt-icon {
+  color: #1f4d3a;
+  display: inline-flex;
+}
+
+body.dark .ilm-qt-icon,
+body.dark-mode .ilm-qt-icon {
+  color: #e2c275;
+}
+
+/* ===== 4. DAILY SCHOLARLY INSIGHT CAROUSEL (with 3px Gold Top Bar) ===== */
+.ilm-daily-band {
+  margin: 24px auto 4px;
+}
+
+.ilm-daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ilm-daily-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7a5a22;
+  letter-spacing: 0.04em;
+}
+
+body.dark .ilm-daily-eyebrow,
+body.dark-mode .ilm-daily-eyebrow {
+  color: #e2c275;
+}
+
+.ilm-daily-h2 {
+  margin: 2px 0 0;
+  font-family: "Amiri", serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1e1b16;
+}
+
+body.dark .ilm-daily-h2,
+body.dark-mode .ilm-daily-h2 {
+  color: #f3efe4;
+}
+
+.ilm-daily-date-pill {
+  background: #f3ecdf;
+  border: 1px solid #e4dccb;
+  color: #7a5a22;
+}
+
+body.dark .ilm-daily-date-pill,
+body.dark-mode .ilm-daily-date-pill {
+  background: #1b2a23;
+  border-color: rgba(226, 194, 117, 0.35);
+  color: #e2c275;
+}
+
+.ilm-daily-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 22px 24px;
+  background: linear-gradient(145deg, #1b2a23 0%, #14221c 100%);
+  border: 1px solid rgba(226, 194, 117, 0.42);
+  color: #f3efe4;
+  box-shadow: 0 12px 28px rgba(0, 18, 14, 0.16);
+}
+
+.ilm-daily-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #a9782f, #e2c275);
+}
+
+.ilm-daily-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ilm-daily-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2c275;
+}
+
+.ilm-daily-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(226, 194, 117, 0.16);
+  border: 1px solid rgba(226, 194, 117, 0.42);
+  color: #e2c275;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.ilm-daily-title {
+  margin: 10px 0 12px;
+  font-family: "Amiri", serif;
+  font-size: 1.38rem;
+  color: #f7f1e3;
+}
+
+.ilm-daily-quote {
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(0, 34, 29, 0.58);
+  border: 1px solid rgba(226, 194, 117, 0.3);
+  font-family: "Amiri", serif;
+  font-size: 1.24rem;
+  line-height: 1.8;
+  color: #f7f1e3;
+}
+
+.ilm-daily-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ilm-daily-source {
+  font-size: 0.82rem;
+  color: #b9b5aa;
+}
+
+.ilm-daily-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ilm-daily-nav-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 194, 117, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3efe4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ilm-daily-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ilm-daily-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+
+.ilm-daily-dot.active {
+  width: 18px;
+  border-radius: 999px;
+  background: #e2c275;
+}
+
+/* ===== 5. RECOMMENDATIONS STRIP (3 CARDS) ===== */
+.ilm-rec-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ilm-rec-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb;
+  border-radius: 16px;
+  padding: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(30, 27, 22, 0.04);
+}
+
+.ilm-rec-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c9a55a, transparent);
+}
+
+body.dark .ilm-rec-card,
+body.dark-mode .ilm-rec-card {
+  background: #1b2a23;
+  color: #f3efe4 !important;
+  border-color: rgba(201, 165, 90, 0.22);
+}
+
+.ilm-rec-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #7a5a22;
+}
+
+body.dark .ilm-rec-tag,
+body.dark-mode .ilm-rec-tag {
+  color: #e2c275;
+}
+
+.ilm-rec-title {
+  font-family: "Amiri", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-rec-title,
+body.dark-mode .ilm-rec-title {
+  color: #f7f1e3;
+}
+
+.ilm-rec-desc {
+  font-size: 0.84rem;
+  color: #6b6458;
+  line-height: 1.5;
+}
+
+body.dark .ilm-rec-desc,
+body.dark-mode .ilm-rec-desc {
+  color: #b9b5aa;
+}
+
+.ilm-rec-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #1f4d3a;
+  background: transparent;
+  color: #1f4d3a !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+body.dark .ilm-rec-btn,
+body.dark-mode .ilm-rec-btn {
+  color: #8fd0ad !important;
+  border-color: rgba(143, 208, 173, 0.35);
+}
+
+.ilm-rec-btn-primary {
+  background: transparent !important;
+  color: #1f4d3a !important;
+  border: 1.5px solid #1f4d3a !important;
+}
+
+body.dark .ilm-rec-btn-primary,
+body.dark-mode .ilm-rec-btn-primary {
+  background: transparent !important;
+  color: #e2c275 !important;
+  border: 1.5px solid rgba(226, 194, 117, 0.55) !important;
+}
+
+/* ===== 6. FACULTY PILLS, DEPARTMENT SECTIONS & ELEVATED CARDS ===== */
+body.layer-catalog .faculty-nav-bar {
+  margin-top: 24px !important;
+  padding: 6px 0 !important;
+  border-top: none !important;
+  gap: 8px !important;
+}
+
+body.layer-catalog .faculty-pill {
+  border-radius: 999px !important;
+  padding: 6px 11px !important;
+  font-size: 0.81rem !important;
+  font-weight: 600 !important;
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+}
+
+body.layer-catalog .faculty-pill.active {
+  background: #1f4d3a !important;
+  color: #fbf7ef !important;
+  border-color: #1f4d3a !important;
+}
+
+body.layer-catalog.dark .faculty-pill,
+body.layer-catalog.dark-mode .faculty-pill {
+  background: #18261f !important;
+  color: #f3efe4 !important;
+  border-color: #2c3d34 !important;
+}
+
+body.layer-catalog.dark .faculty-pill.active,
+body.layer-catalog.dark-mode .faculty-pill.active {
+  background: linear-gradient(180deg, #e9c878, #c79a44) !important;
+  color: #1e1608 !important;
+  border-color: transparent !important;
+}
+
+body.layer-catalog #courseDropdownPanel.course-dropdown-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 0 !important;
+}
+
+body.layer-catalog .course-filters-bar {
+  display: none !important;
+}
+
+body.layer-catalog.dark .course-filters-bar,
+body.layer-catalog.dark-mode .course-filters-bar {
+  background: #18261f !important;
+  border-color: #2c3d34;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .course-filters-bar .filter-pill {
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .course-filters-bar .filter-pill.active {
+  background: #1f4d3a !important;
+  color: #fbf7ef !important;
+  border-color: #1f4d3a !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .course-sort-label {
+  color: #6b6458 !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .course-sort-select {
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+}
+
+body.layer-catalog #courseSwitcherBar.course-switcher-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 26px !important;
+  margin-top: 18px !important;
+}
+
+.ilm-dept-section {
+  background: #f3ecdf;
+  border: 1px solid #e4dccb;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 26px rgba(30, 27, 22, 0.04);
+}
+
+body.dark .ilm-dept-section,
+body.dark-mode .ilm-dept-section {
+  background: #18261f;
+  border-color: #2c3d34;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.ilm-dept-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e4dccb;
+}
+
+body.dark .ilm-dept-header,
+body.dark-mode .ilm-dept-header {
+  border-bottom-color: #2c3d34;
+}
+
+.ilm-dept-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-dept-title,
+body.dark-mode .ilm-dept-title {
+  color: #e2c275;
+}
+
+.ilm-dept-sub {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: #6b6458;
+}
+
+body.dark .ilm-dept-sub,
+body.dark-mode .ilm-dept-sub {
+  color: #b9b5aa;
+}
+
+.ilm-dept-count {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  color: #1f4d3a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+body.dark .ilm-dept-count,
+body.dark-mode .ilm-dept-count {
+  background: #1b2a23;
+  border-color: rgba(201, 165, 90, 0.32);
+  color: #e2c275;
+}
+
+.ilm-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1079px) {
+  .ilm-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .ilm-dept-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-btn,
+.ilm-module-card-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 16px !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+  box-shadow: 0 8px 20px rgba(30, 27, 22, 0.05) !important;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-btn::before,
+.ilm-module-card-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c9a55a, transparent);
+}
+
+body.layer-catalog.dark #courseSwitcherBar .course-card-btn,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-card-btn,
+body.dark .ilm-module-card-btn,
+body.dark-mode .ilm-module-card-btn {
+  background: #1b2a23 !important;
+  color: #f3efe4 !important;
+  border: 1px solid rgba(201, 165, 90, 0.24) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-btn.active {
+  border-color: #1f4d3a !important;
+  box-shadow: 0 12px 28px rgba(31, 77, 58, 0.14) !important;
+}
+
+body.layer-catalog.dark #courseSwitcherBar .course-card-btn.active,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-card-btn.active {
+  border-color: #e2c275 !important;
+}
+
+.ilm-module-card-btn:hover,
+body.layer-catalog #courseSwitcherBar .course-card-btn:hover {
+  transform: translateY(-2px);
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-title,
+.ilm-module-card-btn .course-card-title {
+  font-family: "Amiri", serif !important;
+  font-size: 1.28rem !important;
+  line-height: 1.42 !important;
+  font-weight: 700 !important;
+}
+
+body.layer-catalog #courseSwitcherBar .course-instructor-line,
+body.layer-catalog #courseSwitcherBar .course-card-meta,
+.ilm-module-card-btn .course-instructor-line,
+.ilm-module-card-btn .course-card-meta {
+  font-size: 0.84rem !important;
+  color: #6b6458 !important;
+}
+
+body.layer-catalog.dark #courseSwitcherBar .course-instructor-line,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-instructor-line,
+body.layer-catalog.dark #courseSwitcherBar .course-card-meta,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-card-meta,
+body.dark .ilm-module-card-btn .course-instructor-line,
+body.dark-mode .ilm-module-card-btn .course-instructor-line,
+body.dark .ilm-module-card-btn .course-card-meta,
+body.dark-mode .ilm-module-card-btn .course-card-meta {
+  color: #b9b5aa !important;
+}
+
+body.layer-catalog #courseSwitcherBar .course-cat-badge,
+.ilm-module-card-btn .course-cat-badge {
+  background: rgba(31, 77, 58, 0.08) !important;
+  color: #1f4d3a !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+
+body.layer-catalog.dark #courseSwitcherBar .course-cat-badge,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-cat-badge,
+body.dark .ilm-module-card-btn .course-cat-badge,
+body.dark-mode .ilm-module-card-btn .course-cat-badge {
+  background: rgba(226, 194, 117, 0.14) !important;
+  color: #e2c275 !important;
+}
+
+body.layer-catalog #courseSwitcherBar .course-pct-badge.ilm-badge-start {
+  background: transparent !important;
+  color: #1f4d3a !important;
+  border: 1px solid rgba(31, 77, 58, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 2px 10px !important;
+  font-size: 0.76rem !important;
+}
+
+body.layer-catalog.dark #courseSwitcherBar .course-pct-badge.ilm-badge-start,
+body.layer-catalog.dark-mode #courseSwitcherBar .course-pct-badge.ilm-badge-start {
+  color: #e2c275 !important;
+  border-color: rgba(226, 194, 117, 0.34) !important;
+}
+
+.ilm-module-open-link {
+  font-weight: 700;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-module-open-link,
+body.dark-mode .ilm-module-open-link {
+  color: #8fd0ad;
+}
+
+/* ===== 7. SEPARATE LIBRARY, LEARNING PATHS & HOW WE TEACH BAND ===== */
+.ilm-acad-shell {
+  max-width: 1220px;
+  margin: 14px auto 34px;
+  padding: 0 18px;
+  direction: rtl;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Tajawal", system-ui, sans-serif;
+}
+
+body:not(.layer-catalog) #ilmAcademicCp2Shell {
+  display: none !important;
+}
+
+.ilm-acad-launcher-bar {
+  margin-bottom: 22px;
+}
+
+.ilm-acad-portal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ilm-acad-launcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #e4dccb;
+  background: #ffffff;
+  color: #1f4d3a;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.dark .ilm-acad-launcher-btn,
+body.dark-mode .ilm-acad-launcher-btn {
+  background: #18261f;
+  color: #f3efe4;
+  border-color: rgba(201, 165, 90, 0.28);
+}
+
+.ilm-acad-launcher-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 18, 14, 0.14);
+}
+
+.ilm-acad-panel {
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  border-top: 3px solid #1f4d3a;
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 26px rgba(30, 27, 22, 0.05);
+  color: #1e1b16;
+}
+
+body.dark .ilm-acad-panel,
+body.dark-mode .ilm-acad-panel {
+  background: #1b2a23;
+  border-color: #2c3d34;
+  border-top-color: #e2c275;
+  color: #f3efe4;
+}
+
+.ilm-acad-panel.ilm-acad-paths {
+  border-top-color: #c9a55a;
+}
+
+.ilm-acad-panel.hidden {
+  display: none !important;
+}
+
+.ilm-acad-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ilm-acad-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 1.52rem;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-acad-title,
+body.dark-mode .ilm-acad-title {
+  color: #e2c275;
+}
+
+.ilm-acad-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #6b6458;
+}
+
+body.dark .ilm-acad-sub,
+body.dark-mode .ilm-acad-sub {
+  color: #b9b5aa;
+}
+
+.ilm-acad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ilm-acad-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #e4dccb;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.ilm-acad-chip.active {
+  background: #1f4d3a;
+  color: #fbf7ef;
+  border-color: #1f4d3a;
+}
+
+body.dark .ilm-acad-chip.active,
+body.dark-mode .ilm-acad-chip.active {
+  background: #e2c275;
+  color: #1e1608;
+  border-color: #e2c275;
+}
+
+.ilm-acad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.ilm-acad-card {
+  background: #fbf7ef;
+  border: 1px solid #e4dccb;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.dark .ilm-acad-card,
+body.dark-mode .ilm-acad-card {
+  background: #14201a;
+  border-color: #2c3d34;
+}
+
+.ilm-acad-card-title {
+  margin: 6px 0 0;
+  font-family: "Amiri", serif;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.ilm-acad-card-meta {
+  font-size: 0.84rem;
+  color: #6b6458;
+  line-height: 1.5;
+}
+
+body.dark .ilm-acad-card-meta,
+body.dark-mode .ilm-acad-card-meta {
+  color: #b9b5aa;
+}
+
+.ilm-acad-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ilm-acad-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ilm-acad-badge.verified {
+  background: #e2f3ea;
+  color: #135339;
+  border: 1px solid #96cfb3;
+}
+
+.ilm-acad-badge.needs-review {
+  background: #fdf2da;
+  color: #87550a;
+  border: 1px solid #e4be73;
+}
+
+.ilm-acad-badge.draft {
+  background: #ecece8;
+  color: #4e4d47;
+  border: 1px solid #cdccc4;
+}
+
+.ilm-acad-badge.corpus {
+  background: #e8f0f7;
+  color: #1b4b72;
+  border: 1px solid #a4c3dc;
+}
+
+.ilm-acad-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #1f4d3a;
+  background: #1f4d3a;
+  color: #fbf7ef;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.ilm-acad-btn-outline {
+  background: transparent;
+  color: inherit;
+  border-color: rgba(31, 77, 58, 0.3);
+}
+
+body.dark .ilm-acad-btn,
+body.dark-mode .ilm-acad-btn {
+  background: linear-gradient(180deg, #e9c878, #c79a44);
+  border-color: transparent;
+  color: #1e1608;
+}
+
+body.dark .ilm-acad-btn-outline,
+body.dark-mode .ilm-acad-btn-outline {
+  background: transparent;
+  color: #f3efe4;
+  border-color: rgba(243, 239, 228, 0.28);
+}
+
+.ilm-acad-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.ilm-acad-path-card {
+  background: #fbf7ef;
+  border: 1px solid #e4dccb;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+body.dark .ilm-acad-path-card,
+body.dark-mode .ilm-acad-path-card {
+  background: #14201a;
+  border-color: #2c3d34;
+}
+
+.ilm-acad-stage {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-right: 3px solid #c9a55a;
+  background: rgba(31, 77, 58, 0.04);
+  border-radius: 8px;
+}
+
+.ilm-acad-stage-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.ilm-acad-item-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ilm-acad-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #e4dccb;
+  border-radius: 8px;
+}
+
+body.dark .ilm-acad-item,
+body.dark-mode .ilm-acad-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #2c3d34;
+}
+
+/* How We Teach 01-04 Section */
+.ilm-method-band {
+  margin-top: 26px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #f3ecdf;
+  border: 1px solid #e4dccb;
+}
+
+body.dark .ilm-method-band,
+body.dark-mode .ilm-method-band {
+  background: #18261f;
+  border-color: #2c3d34;
+}
+
+.ilm-method-head {
+  margin-bottom: 16px;
+}
+
+.ilm-method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .ilm-method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .ilm-method-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ilm-method-card {
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+body.dark .ilm-method-card,
+body.dark-mode .ilm-method-card {
+  background: #1b2a23;
+  border-color: #2c3d34;
+}
+
+.ilm-method-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1f4d3a;
+  color: #e2c275;
+  font-family: Georgia, "Amiri", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+body.dark .ilm-method-num,
+body.dark-mode .ilm-method-num {
+  background: #2f7556;
+  color: #f7f1e3;
+}
+
+.ilm-method-title {
+  margin: 0 0 6px;
+  font-family: "Amiri", serif;
+  font-size: 1.18rem;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-method-title,
+body.dark-mode .ilm-method-title {
+  color: #e2c275;
+}
+
+.ilm-method-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #6b6458;
+}
+
+body.dark .ilm-method-desc,
+body.dark-mode .ilm-method-desc {
+  color: #b9b5aa;
+}
+
+/* Solid Footer */
+body.layer-catalog #mainFooter {
+  background: #14382a !important;
+  color: #e8e4d8 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+  padding: 26px 0 !important;
+}
+
+/* ===== 8. MODALS (BOOK PASSPORT & AJURUMIYAH ACADEMY) ===== */
+.ilm-acad-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 14, 0.72);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  direction: rtl;
+}
+
+.ilm-acad-modal-backdrop.hidden {
+  display: none;
+}
+
+.ilm-acad-modal {
+  width: 100%;
+  max-width: 820px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #fbf7ef;
+  border: 1.5px solid #c9a55a;
+  border-radius: 18px;
+  padding: 24px 26px;
+  color: #1e1b16;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+}
+
+body.dark .ilm-acad-modal,
+body.dark-mode .ilm-acad-modal {
+  background: #1b2a23;
+  color: #f3efe4;
+}
+
+.ilm-acad-corpus-box {
+  margin-top: 12px;
+  background: rgba(31, 77, 58, 0.04);
+  border: 1px solid rgba(31, 77, 58, 0.16);
+  border-radius: 12px;
+  padding: 16px;
+  white-space: pre-wrap;
+  font-family: "Amiri", serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ilm-ajur-modal-shell {
+  width: 100%;
+  max-width: 1180px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #fbf7ef;
+  border: 1.5px solid #c9a55a;
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: #1e1b16;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
+}
+
+body.dark .ilm-ajur-modal-shell,
+body.dark-mode .ilm-ajur-modal-shell {
+  background: #1b2a23;
+  color: #f3efe4;
+}
+
+.ilm-ajur-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e4dccb;
+}
+
+body.dark .ilm-ajur-modal-head,
+body.dark-mode .ilm-ajur-modal-head {
+  border-bottom-color: #2c3d34;
+}
+
+.ilm-ajur-modal-frame-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e4dccb;
+}
+
+.ilm-ajur-modal-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ===== 9. STUDENT HUB PILL, EXTRA CATALOG FILTERS & CARD PEDAGOGY ===== */
+body.layer-catalog:not(.dark):not(.dark-mode) #ilmStudentProfileBtn.ilm-student-pill {
+  background: #ffffff !important;
+  color: #1f4d3a !important;
+  border: 1px solid #c9a55a !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+body.layer-catalog.dark #ilmStudentProfileBtn.ilm-student-pill,
+body.layer-catalog.dark-mode #ilmStudentProfileBtn.ilm-student-pill {
+  background: #18261f !important;
+  color: #e2c275 !important;
+  border: 1px solid rgba(226, 194, 117, 0.35) !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+.ilm-extra-filters-row {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid #e4dccb;
+}
+
+body.dark .ilm-extra-filters-row,
+body.dark-mode .ilm-extra-filters-row {
+  border-top-color: #2c3d34;
+}
+
+.ilm-extra-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ilm-extra-filter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b6458;
+  margin-left: 4px;
+}
+
+body.dark .ilm-extra-filter-label,
+body.dark-mode .ilm-extra-filter-label {
+  color: #b9b5aa;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .ilm-extra-pill {
+  background: #ffffff !important;
+  color: #1e1b16 !important;
+  border: 1px solid #e4dccb !important;
+  font-size: 0.8rem !important;
+  padding: 4px 12px !important;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .ilm-extra-pill.active {
+  background: #1f4d3a !important;
+  color: #fbf7ef !important;
+  border-color: #1f4d3a !important;
+}
+
+body.layer-catalog.dark .ilm-extra-pill,
+body.layer-catalog.dark-mode .ilm-extra-pill {
+  background: #1b2a23 !important;
+  color: #f3efe4 !important;
+  border: 1px solid #2c3d34 !important;
+  font-size: 0.8rem !important;
+  padding: 4px 12px !important;
+}
+
+body.layer-catalog.dark .ilm-extra-pill.active,
+body.layer-catalog.dark-mode .ilm-extra-pill.active {
+  background: linear-gradient(180deg, #e9c878, #c79a44) !important;
+  color: #1e1608 !important;
+  border-color: transparent !important;
+}
+
+.ilm-filter-hidden {
+  display: none !important;
+}
+
+.ilm-dept-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ilm-dept-spotlight-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(31, 77, 58, 0.1);
+  color: #1f4d3a;
+  border: 1px solid rgba(31, 77, 58, 0.22);
+}
+
+body.dark .ilm-dept-spotlight-pill,
+body.dark-mode .ilm-dept-spotlight-pill {
+  background: rgba(226, 194, 117, 0.14);
+  color: #e2c275;
+  border-color: rgba(226, 194, 117, 0.32);
+}
+
+.ilm-course-pedagogy-row {
+  margin: 4px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ilm-course-pedagogy-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ilm-level-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ilm-level-beginner {
+  background: rgba(31, 77, 58, 0.12);
+  color: #1f4d3a;
+}
+
+.ilm-level-intermediate {
+  background: rgba(199, 154, 68, 0.16);
+  color: #7a5a22;
+}
+
+.ilm-level-advanced {
+  background: rgba(114, 47, 55, 0.12);
+  color: #722f37;
+}
+
+body.dark .ilm-level-beginner,
+body.dark-mode .ilm-level-beginner {
+  background: rgba(47, 117, 86, 0.25);
+  color: #8fd0ad;
+}
+
+body.dark .ilm-level-intermediate,
+body.dark-mode .ilm-level-intermediate {
+  background: rgba(226, 194, 117, 0.16);
+  color: #e2c275;
+}
+
+body.dark .ilm-level-advanced,
+body.dark-mode .ilm-level-advanced {
+  background: rgba(244, 162, 97, 0.18);
+  color: #f4a261;
+}
+
+.ilm-feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ilm-feature-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #f3ecdf;
+  color: #6b6458;
+  border: 1px solid #e4dccb;
+}
+
+body.dark .ilm-feature-chip,
+body.dark-mode .ilm-feature-chip {
+  background: rgba(255, 255, 255, 0.06);
+  color: #b9b5aa;
+  border-color: #2c3d34;
+}
+
+.ilm-course-goal {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #6b6458;
+}
+
+body.dark .ilm-course-goal,
+body.dark-mode .ilm-course-goal {
+  color: #b9b5aa;
+}
+
+/* Student Hub Modal */
+.ilm-student-modal {
+  max-width: 860px;
+}
+
+.ilm-student-rank-box {
+  background: #f3ecdf;
+  border: 1px solid #e4dccb;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+body.dark .ilm-student-rank-box,
+body.dark-mode .ilm-student-rank-box {
+  background: #18261f;
+  border-color: #2c3d34;
+}
+
+.ilm-student-rank-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.ilm-student-rank-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(31, 77, 58, 0.14);
+  overflow: hidden;
+}
+
+body.dark .ilm-student-rank-track,
+body.dark-mode .ilm-student-rank-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ilm-student-rank-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a9782f, #e2c275);
+  border-radius: 999px;
+}
+
+.ilm-student-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 680px) {
+  .ilm-student-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ilm-student-kpi {
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.dark .ilm-student-kpi,
+body.dark-mode .ilm-student-kpi {
+  background: #18261f;
+  border-color: #2c3d34;
+}
+
+.ilm-student-kpi strong {
+  font-size: 1.15rem;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-student-kpi strong,
+body.dark-mode .ilm-student-kpi strong {
+  color: #e2c275;
+}
+
+.ilm-student-kpi span {
+  font-size: 0.78rem;
+  color: #6b6458;
+}
+
+body.dark .ilm-student-kpi span,
+body.dark-mode .ilm-student-kpi span {
+  color: #b9b5aa;
+}
+
+.ilm-student-sec-h {
+  font-family: "Amiri", serif;
+  font-size: 1.15rem;
+  margin: 14px 0 8px;
+  color: #1f4d3a;
+}
+
+body.dark .ilm-student-sec-h,
+body.dark-mode .ilm-student-sec-h {
+  color: #e2c275;
+}
+
+.ilm-ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 720px) {
+  .ilm-ladder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ilm-ladder-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e4dccb;
+  background: #ffffff;
+}
+
+body.dark .ilm-ladder-step,
+body.dark-mode .ilm-ladder-step {
+  background: #18261f;
+  border-color: #2c3d34;
+}
+
+.ilm-ladder-step.is-active {
+  border-color: #1f4d3a;
+  background: rgba(31, 77, 58, 0.06);
+}
+
+body.dark .ilm-ladder-step.is-active,
+body.dark-mode .ilm-ladder-step.is-active {
+  border-color: #e2c275;
+  background: rgba(226, 194, 117, 0.08);
+}
+
+.ilm-ladder-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: #1f4d3a;
+  color: #fbf7ef;
+  flex-shrink: 0;
+}
+
+body.dark .ilm-ladder-num,
+body.dark-mode .ilm-ladder-num {
+  background: #2f7556;
+}
+
+.ilm-ladder-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.ilm-ladder-stat {
+  font-size: 0.74rem;
+  color: #6b6458;
+}
+
+body.dark .ilm-ladder-stat,
+body.dark-mode .ilm-ladder-stat {
+  color: #b9b5aa;
+}
+
+.ilm-student-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ilm-student-course-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+}
+
+body.dark .ilm-student-course-row,
+body.dark-mode .ilm-student-course-row {
+  background: #18261f;
+  border-color: #2c3d34;
+}
+
+.ilm-student-course-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ilm-student-course-meta {
+  font-size: 0.78rem;
+  color: #6b6458;
+}
+
+body.dark .ilm-student-course-meta,
+body.dark-mode .ilm-student-course-meta {
+  color: #b9b5aa;
+}
+
+.ilm-student-course-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== 10. MADINAH-STYLE CATALOG SHOWCASE HEADER, COVERS & PILL COUNTS ===== */
+.ilm-catalog-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  margin-bottom: 14px;
+}
+
+.ilm-catalog-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(31, 77, 58, 0.09);
+  color: #1f4d3a;
+  border: 1px solid rgba(31, 77, 58, 0.18);
+  margin-bottom: 8px;
+}
+
+body.dark .ilm-catalog-eyebrow,
+body.dark-mode .ilm-catalog-eyebrow {
+  background: rgba(226, 194, 117, 0.12);
+  color: #e2c275;
+  border-color: rgba(226, 194, 117, 0.28);
+}
+
+.ilm-catalog-title {
+  margin: 0 0 6px;
+  font-family: "Amiri", serif;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: #1e1b16;
+}
+
+body.dark .ilm-catalog-title,
+body.dark-mode .ilm-catalog-title {
+  color: #f7f1e3;
+}
+
+.ilm-catalog-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #6b6458;
+  max-width: 560px;
+}
+
+body.dark .ilm-catalog-subtitle,
+body.dark-mode .ilm-catalog-subtitle {
+  color: #b9b5aa;
+}
+
+.ilm-view-all-btn {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #1f4d3a;
+  background: transparent;
+  color: #1f4d3a;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ilm-view-all-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(31, 77, 58, 0.07);
+}
+
+body.dark .ilm-view-all-btn,
+body.dark-mode .ilm-view-all-btn {
+  background: transparent;
+  border-color: rgba(226, 194, 117, 0.52);
+  color: #e2c275;
+}
+
+body.dark .ilm-view-all-btn:hover,
+body.dark-mode .ilm-view-all-btn:hover {
+  background: rgba(226, 194, 117, 0.1);
+}
+
+body.layer-catalog .faculty-nav-bar {
+  margin-top: 8px !important;
+}
+
+body.layer-catalog .faculty-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+.ilm-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(31, 77, 58, 0.1);
+  color: #1f4d3a;
+}
+
+body.layer-catalog .faculty-pill.active .ilm-pill-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fbf7ef;
+}
+
+body.layer-catalog.dark .ilm-pill-count,
+body.layer-catalog.dark-mode .ilm-pill-count {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2c275;
+}
+
+body.layer-catalog.dark .faculty-pill.active .ilm-pill-count,
+body.layer-catalog.dark-mode .faculty-pill.active .ilm-pill-count {
+  background: rgba(30, 22, 8, 0.18);
+  color: #1e1608;
+}
+
+/* Course Cover Banner */
+.ilm-course-cover {
+  position: relative;
+  height: 118px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e2c275' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.ilm-cover-fiqh {
+  background-color: #0e382b;
+  box-shadow: inset 0 -24px 36px rgba(0, 22, 16, 0.45);
+}
+
+.ilm-cover-nahw {
+  background-color: #13463a;
+  box-shadow: inset 0 -24px 36px rgba(6, 32, 26, 0.45);
+}
+
+.ilm-cover-aqliyyah {
+  background-color: #192942;
+  box-shadow: inset 0 -24px 36px rgba(10, 18, 32, 0.48);
+}
+
+.ilm-cover-hadith {
+  background-color: #46232a;
+  box-shadow: inset 0 -24px 36px rgba(32, 12, 16, 0.48);
+}
+
+.ilm-cover-level-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #fbf7ef !important;
+  color: #1e1b16 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.ilm-cover-level-pill.ilm-level-beginner {
+  color: #1f4d3a !important;
+}
+
+.ilm-cover-level-pill.ilm-level-intermediate {
+  color: #7a5a22 !important;
+}
+
+.ilm-cover-level-pill.ilm-level-advanced {
+  color: #722f37 !important;
+}
+
+.ilm-cover-calligraphy {
+  position: relative;
+  z-index: 1;
+}
+
+.ilm-cover-title {
+  font-family: "Amiri", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f7f1e3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.ilm-cover-sub {
+  font-size: 0.75rem;
+  color: #e2c275;
+  font-weight: 600;
+}
+
+.ilm-showcase-card .ilm-course-pedagogy-top .ilm-level-badge {
+  display: none;
+}
+
+body.layer-catalog #courseSwitcherBar .ilm-showcase-card .course-card-title,
+.ilm-showcase-card .course-card-title {
+  font-size: 1.05rem !important;
+  line-height: 1.38 !important;
+}
+
+body.layer-catalog #courseSwitcherBar .ilm-showcase-card .course-instructor-line,
+.ilm-showcase-card .course-instructor-line {
+  color: #1f4d3a !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+}
+
+body.layer-catalog.dark #courseSwitcherBar .ilm-showcase-card .course-instructor-line,
+body.layer-catalog.dark-mode #courseSwitcherBar .ilm-showcase-card .course-instructor-line,
+body.dark .ilm-showcase-card .course-instructor-line,
+body.dark-mode .ilm-showcase-card .course-instructor-line {
+  color: #e2c275 !important;
+}
+
+.ilm-card-cta-footer {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid #ece4d4;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1f4d3a;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+body.dark .ilm-card-cta-footer,
+body.dark-mode .ilm-card-cta-footer {
+  border-top-color: #2c3d34;
+  color: #e2c275;
+}
+
+/* ===== 11. EMPTY PILLS HIDDEN, FOCUS ACCESSIBILITY & MOBILE RTL ===== */
+body:not(.layer-catalog) #ilmCatalogShowcaseHead,
+body:not(.layer-catalog) #ilmDarseStatsStrip,
+body:not(.layer-catalog) #ilmDarseQuickTiles,
+body:not(.layer-catalog) #ilmDailyInsightBand,
+body:not(.layer-catalog) #ilmHeroRecommendationsStrip {
+  display: none !important;
+}
+
+body.layer-catalog .faculty-pill.ilm-pill-empty {
+  display: none !important;
+}
+
+body.layer-catalog .faculty-pill.ilm-pill-soon {
+  opacity: 0.72;
+  cursor: default !important;
+}
+
+.ilm-soon-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(199, 154, 68, 0.18);
+  color: #7a5a22;
+}
+
+body.dark .ilm-soon-tag,
+body.dark-mode .ilm-soon-tag {
+  background: rgba(226, 194, 117, 0.14);
+  color: #e2c275;
+}
+
+body.layer-catalog .faculty-pill:focus-visible,
+body.layer-catalog .filter-pill:focus-visible,
+body.layer-catalog .ilm-view-all-btn:focus-visible,
+body.layer-catalog .ilm-quick-tile:focus-visible,
+body.layer-catalog .ilm-rec-btn:focus-visible,
+body.layer-catalog .course-card-btn:focus-visible,
+body.layer-catalog .ilm-module-card-btn:focus-visible {
+  outline: 2px solid #c79a44 !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 639px) {
+  body.layer-catalog {
+    overflow-x: hidden;
+  }
+
+  body.layer-catalog .ilm-hero-continue-card {
+    padding: 20px 18px !important;
+  }
+
+  .ilm-hero-course-title {
+    font-size: 1.38rem;
+  }
+
+  .ilm-catalog-title {
+    font-size: 1.55rem;
+  }
+
+  .ilm-dept-section {
+    padding: 16px 14px;
+  }
+
+  body.layer-catalog .faculty-nav-bar {
+    gap: 6px !important;
+  }
+
+  body.layer-catalog .faculty-pill {
+    padding: 6px 11px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* ===== HAJJ & UMRAH CANVA PRESENTATION SUBSECTION & INTERACTIVE VIEWER ===== */
+.ilm-fiqh-hajj-banner {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 15% 20%, rgba(226, 194, 117, 0.14), transparent 52%), #0b241d;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 18, 14, 0.18);
+  color: #f7f1e3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ilm-fiqh-hajj-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ilm-fiqh-hajj-pill-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(226, 194, 117, 0.18);
+  border: 1px solid rgba(226, 194, 117, 0.45);
+  color: #ffd97d;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ilm-fiqh-hajj-pill-emerald {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(143, 208, 173, 0.32);
+  color: #a9e5c3;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.ilm-fiqh-hajj-title {
+  font-family: "Amiri", serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #f7f1e3;
+  margin: 0 0 6px 0;
+  line-height: 1.4;
+}
+
+.ilm-fiqh-hajj-sub {
+  font-size: 0.9rem;
+  color: rgba(247, 241, 227, 0.86);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.ilm-fiqh-hajj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ilm-fiqh-hajj-btn-primary {
+  background: linear-gradient(180deg, #e9c878, #c79a44);
+  color: #1e1608;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.ilm-fiqh-hajj-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.ilm-fiqh-hajj-btn-outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f1e3;
+  border: 1px solid rgba(226, 194, 117, 0.42);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ilm-fiqh-hajj-btn-outline:hover {
+  background: rgba(226, 194, 117, 0.16);
+  border-color: #e2c275;
+}
+
+.umrah-canva-deck-shell {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e4dccb);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.umrah-canva-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border, #e4dccb);
+}
+
+.umrah-slide-num-btn {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid var(--border, #d8ceb8);
+  background: var(--bg, #fbf7ef);
+  color: var(--text, #1e1b16);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.umrah-slide-num-btn.active {
+  background: var(--primary, #1f4d3a);
+  color: #ffffff;
+  border-color: var(--primary, #1f4d3a);
+}
+
+.umrah-slide-stage {
+  background: var(--bg, #fbf7ef);
+  border: 1.5px solid rgba(201, 165, 90, 0.45);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.umrah-slide-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border, #e4dccb);
+  margin-bottom: 12px;
+}
+
+.umrah-kaaba-diagram {
+  background: #0b1813;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+/* ===== 12. MAJALLAH <-> AL-LUBAB BIDIRECTIONAL NAVIGATION ===== */
+.majallah-lesson-back-mount {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.majallah-lesson-back-mount.hidden {
+  display: none !important;
+}
+
+.majallah-back-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 165, 90, 0.72);
+  background: linear-gradient(135deg, rgba(31, 77, 58, 0.08), rgba(201, 165, 90, 0.16));
+  color: #164030;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.majallah-back-pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: #d4af37;
+  box-shadow: 0 3px 10px rgba(201, 165, 90, 0.25);
+}
+
+body.dark .majallah-back-pill-btn,
+body.dark-mode .majallah-back-pill-btn {
+  background: linear-gradient(135deg, rgba(16, 46, 34, 0.92), rgba(201, 165, 90, 0.18));
+  color: #f4dc96;
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+.majallah-buyu-inline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 16px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(201, 165, 90, 0.1);
+  border: 1px solid rgba(201, 165, 90, 0.42);
+  font-size: 0.9rem;
+}
+
+body.dark .majallah-buyu-inline-bar,
+body.dark-mode .majallah-buyu-inline-bar {
+  background: rgba(201, 165, 90, 0.12);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.majallah-book-card.is-highlighted {
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.34), 0 8px 22px rgba(20, 56, 42, 0.16) !important;
+  background: rgba(254, 249, 231, 0.85) !important;
+}
+
+body.dark .majallah-book-card.is-highlighted,
+body.dark-mode .majallah-book-card.is-highlighted {
+  background: rgba(24, 56, 42, 0.92) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.42), 0 10px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+.majallah-lesson-status-note {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 165, 90, 0.48);
+  border-right: 4px solid #d4af37;
+  background: rgba(254, 249, 231, 0.7);
+  color: #3d3118;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.majallah-lesson-status-note.is-ready {
+  border-color: rgba(31, 77, 58, 0.35);
+  border-right-color: #1f4d3a;
+  background: rgba(31, 77, 58, 0.08);
+  color: #164030;
+}
+
+body.dark .majallah-lesson-status-note,
+body.dark-mode .majallah-lesson-status-note {
+  background: rgba(201, 165, 90, 0.12);
+  color: #f6e7bd;
+}
+
+body.dark .majallah-lesson-status-note.is-ready,
+body.dark-mode .majallah-lesson-status-note.is-ready {
+  background: rgba(31, 77, 58, 0.35);
+  color: #d6f0e2;
+}
+
+/* ===== 13. MAJALLAH EXTERNAL TURATH READER LAUNCHER ===== */
+.majallah-turath-reader-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.majallah-reader-controls-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg, #fbf7ef);
+  border: 1px solid var(--border, #e4dccb);
+}
+
+body.dark .majallah-reader-controls-card,
+body.dark-mode .majallah-reader-controls-card {
+  background: #14221b;
+  border-color: #2c3d34;
+}
+
+.majallah-reader-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.majallah-book-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.majallah-control-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary, #1f4d3a);
+}
+
+body.dark .majallah-control-label,
+body.dark-mode .majallah-control-label {
+  color: #e2c275;
+}
+
+.majallah-book-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #d8ceb8);
+  background: var(--surface, #ffffff);
+  color: var(--text, #1e1b16);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+body.dark .majallah-book-select,
+body.dark-mode .majallah-book-select {
+  background: #1b2a23;
+  color: #f3efe4;
+  border-color: #32483d;
+}
+
+.majallah-page-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.majallah-page-input-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.majallah-page-input {
+  width: 86px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 1px solid var(--border, #d8ceb8);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #1e1b16);
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+body.dark .majallah-page-input,
+body.dark-mode .majallah-page-input {
+  background: #1b2a23;
+  color: #f3efe4;
+  border-color: #32483d;
+}
+
+.majallah-page-total {
+  white-space: nowrap;
+}
+
+.majallah-page-nav-group button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.majallah-quick-pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.majallah-quick-pills-title {
+  font-size: 0.84rem;
+  color: var(--text-muted, #6b6458);
+}
+
+.majallah-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.majallah-reader-notice {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 165, 90, 0.55);
+  border-right: 4px solid var(--gold, #d4af37);
+  background: rgba(254, 249, 231, 0.82);
+  color: #2f2612;
+}
+
+body.dark .majallah-reader-notice,
+body.dark-mode .majallah-reader-notice {
+  background: rgba(201, 165, 90, 0.12);
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #f6e7bd;
+}
+
+.majallah-reader-notice-ar {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.majallah-reader-notice-ru {
+  margin: 0;
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.majallah-reader-launch-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e4dccb);
+  border-right: 4px solid var(--gold, #d4af37);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.dark .majallah-reader-launch-card,
+body.dark-mode .majallah-reader-launch-card {
+  background: #1b2a23;
+  border-color: #2c3d34;
+}
+
+.majallah-reader-launch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.majallah-reader-launch-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: 1.38rem;
+  color: var(--primary, #1f4d3a);
+}
+
+body.dark .majallah-reader-launch-title,
+body.dark-mode .majallah-reader-launch-title {
+  color: #e2c275;
+}
+
+.majallah-reader-launch-quote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--bg, #fbf7ef);
+  border-right: 3px solid var(--primary, #1f4d3a);
+  border-radius: 10px;
+  font-family: "Amiri", serif;
+  font-size: 1.06rem;
+  line-height: 1.85;
+}
+
+body.dark .majallah-reader-launch-quote,
+body.dark-mode .majallah-reader-launch-quote {
+  background: #14221b;
+}
+
+.majallah-reader-launch-ru {
+  margin: 0;
+  text-align: left;
+  font-size: 0.86rem;
+  color: var(--text-muted, #6b6458);
+  line-height: 1.55;
+}
+
+.majallah-reader-launch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #e4dccb);
+}
+
+.majallah-launch-primary-btn {
+  min-height: 44px;
+  padding: 10px 20px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.majallah-launch-secondary-btn {
+  min-height: 40px;
+  padding: 8px 16px !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .majallah-reader-controls-card,
+  .majallah-reader-launch-card {
+    padding: 12px;
+  }
+  .majallah-page-nav-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .majallah-launch-primary-btn,
+  .majallah-launch-secondary-btn {
+    width: 100%;
+  }
+}
+
+/* ===== 14. LESSON 76 (KHAYAR AL-QABUL / MAJLIS AL-AQD) STUDY CARDS ===== */
+.l76-ru-sub {
+  margin: 6px 0 0 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-muted, #5f584d);
+  text-align: left;
+  direction: ltr;
+}
+
+body.dark .l76-ru-sub,
+body.dark-mode .l76-ru-sub {
+  color: #b7c2b9;
+}
+
+.l76-trap-card {
+  background: rgba(254, 249, 231, 0.72);
+  border: 1px solid rgba(201, 165, 90, 0.55);
+  border-right: 4px solid #c9922a;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+body.dark .l76-trap-card,
+body.dark-mode .l76-trap-card {
+  background: rgba(201, 165, 90, 0.09);
+  border-color: rgba(212, 175, 55, 0.42);
+  border-right-color: #e2c275;
+}
+
+.l76-selfcheck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.l76-selfcheck-item {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e4dccb);
+  border-right: 4px solid var(--primary, #1f4d3a);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.dark .l76-selfcheck-item,
+body.dark-mode .l76-selfcheck-item {
+  background: #18261f;
+  border-color: #2c3d34;
+  border-right-color: #4f9d76;
+}
+
+.l76-selfcheck-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.l76-selfcheck-summary::-webkit-details-marker {
+  display: none;
+}
+
+.l76-selfcheck-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--primary, #1f4d3a);
+}
+
+body.dark .l76-selfcheck-title,
+body.dark-mode .l76-selfcheck-title {
+  color: #e2c275;
+}
+
+.l76-selfcheck-answer {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--border, #e4dccb);
+  background: rgba(31, 77, 58, 0.05);
+}
+
+body.dark .l76-selfcheck-answer,
+body.dark-mode .l76-selfcheck-answer {
+  border-top-color: #2c3d34;
+  background: rgba(31, 77, 58, 0.25);
+}

@@ -1,0 +1,895 @@
+/* ==========================================================================
+   INTERACTIVE ACADEMY LAB — SYLLOGISM BUILDER, ERROR FIXER & HIFZ CARDS
+   Archival Parchment + Andalusian Emerald + Antique Gold Styling
+   ========================================================================== */
+
+.ilab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ilab-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.ilab-subnav-btn {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ilab-subnav-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+  color: var(--primary);
+}
+
+.ilab-subnav-btn.active {
+  background: linear-gradient(135deg, #164433 0%, #1e5742 100%);
+  color: #fbf5e6;
+  border-color: #c99b44;
+  box-shadow: 0 4px 12px rgba(22, 68, 51, 0.24);
+}
+
+.ilab-panel {
+  display: none;
+}
+
+.ilab-panel.active {
+  display: block;
+}
+
+.ilab-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ilab-bilingual-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ilab-ru-note {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+  direction: ltr;
+  text-align: left;
+  margin-top: 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ====== MODULE 1: SYLLOGISM BUILDER (S, P, M) ====== */
+.syl-figures-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.syl-fig-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.syl-fig-btn.active {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(176, 132, 55, 0.22);
+}
+
+.syl-bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  border: 1.5px dashed var(--gold);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.syl-bank-label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary);
+  margin-left: 6px;
+}
+
+.syl-term-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: grab;
+  user-select: none;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 10px rgba(42, 33, 18, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.syl-term-chip:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+.syl-term-chip.selected-tap {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+
+.syl-term-chip[data-term="M"] {
+  background: linear-gradient(135deg, #fbf0d2 0%, #efd696 100%);
+  color: #5c3e08;
+  border-color: #c49334;
+}
+
+.syl-term-chip[data-term="S"] {
+  background: linear-gradient(135deg, #dff1e8 0%, #c1e2d2 100%);
+  color: #11402e;
+  border-color: #256b50;
+}
+
+.syl-term-chip[data-term="P"] {
+  background: linear-gradient(135deg, #f6e2dc 0%, #ecc5ba 100%);
+  color: #6b221a;
+  border-color: #a94438;
+}
+
+.syl-term-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  font-family: monospace;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.syl-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.syl-premise-row {
+  display: grid;
+  grid-template-columns: 165px 1fr 34px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.syl-premise-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+
+.syl-premise-title small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.syl-arrow {
+  text-align: center;
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.syl-slot {
+  min-height: 54px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.syl-slot:hover,
+.syl-slot.drag-over {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.syl-slot-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.syl-slot.filled {
+  border-style: solid;
+  border-color: var(--gold);
+}
+
+.syl-conclusion-row {
+  padding-top: 10px;
+  border-top: 2px solid var(--gold);
+}
+
+.syl-conclusion-box {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+}
+
+.syl-feedback {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  margin-bottom: 18px;
+}
+
+.syl-feedback.ok {
+  border-color: #256b50;
+  background: rgba(37, 107, 80, 0.1);
+}
+
+.syl-feedback.err {
+  border-color: #b44236;
+  background: rgba(180, 66, 54, 0.09);
+}
+
+.syl-feedback-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.syl-feedback.err .syl-feedback-title {
+  color: #9e2f24;
+}
+
+body.dark .syl-feedback.err .syl-feedback-title {
+  color: #f49b91;
+}
+
+/* Mood Checker */
+.syl-mood-box {
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--gold);
+  border-radius: 12px;
+}
+
+.syl-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.syl-mood-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.syl-mood-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.syl-mood-pill {
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.syl-mood-pill.active {
+  background: var(--primary);
+  color: #fbf5e6;
+  border-color: var(--gold);
+}
+
+/* ====== MODULE 2: FIX THE ERROR ====== */
+.err-card-syllogism {
+  padding: 18px 20px;
+  background: linear-gradient(180deg, rgba(246, 236, 213, 0.5) 0%, rgba(251, 247, 238, 0.92) 100%);
+  border: 1.5px solid var(--border);
+  border-right: 4px solid #b44236;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+body.dark .err-card-syllogism {
+  background: rgba(32, 44, 38, 0.85);
+}
+
+.err-premise-line {
+  font-family: 'Amiri', serif;
+  font-size: 1.25rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.err-conclusion-line {
+  font-family: 'Amiri', serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #9e2f24;
+  border-top: 1.5px dashed var(--gold);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+body.dark .err-conclusion-line {
+  color: #f39d93;
+}
+
+.err-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.err-option-btn {
+  text-align: right;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.err-option-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.err-option-btn.is-correct {
+  border-color: #256b50;
+  background: rgba(37, 107, 80, 0.14);
+  color: var(--primary);
+}
+
+.err-option-btn.is-wrong {
+  border-color: #b44236;
+  background: rgba(180, 66, 54, 0.12);
+}
+
+/* ====== MODULE 3: HIFZ (MEMORIZATION) FLIP CARDS ====== */
+.hifz-deck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hifz-card-stage {
+  perspective: 1100px;
+  margin-bottom: 14px;
+}
+
+.hifz-card {
+  position: relative;
+  min-height: 230px;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  background: var(--surface);
+  box-shadow: var(--shadow-paper);
+  padding: 24px 22px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.22s ease, border-color 0.2s ease;
+}
+
+.hifz-card:hover {
+  transform: translateY(-2px);
+}
+
+.hifz-card.flipped {
+  background: linear-gradient(180deg, rgba(22, 68, 51, 0.08) 0%, var(--surface) 100%);
+  border-color: var(--primary);
+}
+
+.hifz-side-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--gold-light);
+  color: #775314;
+  border: 1px solid rgba(176, 132, 55, 0.45);
+  margin-bottom: 12px;
+}
+
+body.dark .hifz-side-badge {
+  color: #f1ca78;
+}
+
+.hifz-verse-main {
+  font-family: 'Amiri', serif;
+  font-size: 1.55rem;
+  line-height: 2.05;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+body.dark .hifz-verse-main {
+  color: #f4e6c7;
+}
+
+.hifz-explain-ar {
+  font-size: 0.96rem;
+  color: var(--text);
+  max-width: 640px;
+  margin-bottom: 6px;
+}
+
+.hifz-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .syl-premise-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .syl-arrow {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+
+  .hifz-verse-main {
+    font-size: 1.32rem;
+  }
+}
+
+/* ====== INTERACTIVE FIQH MAJLIS (المجلس الفقهي التفاعلي) ====== */
+.fiqh-majlis-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fiqh-majlis-hero {
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+
+.fiqh-majlis-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.fiqh-topic-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fiqh-topic-switcher .chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.fiqh-topic-switcher .chip:hover {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.fiqh-topic-switcher .chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+/* 1. Карта раздела */
+.fiqh-roadmap-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.fm-road-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Amiri', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.fm-road-node.done {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.fm-road-node.current {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #151a17;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+}
+
+.fm-road-arrow {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Навигация по 10 инструментам */
+.fiqh-tools-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.fm-tool-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fm-tool-btn:hover {
+  border-color: var(--gold);
+}
+
+.fm-tool-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.fiqh-majlis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 18px;
+}
+
+.fm-widget-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fm-widget-card.gold-top {
+  border-top-color: var(--gold);
+}
+
+.fm-widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.fm-widget-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+body.dark .fm-widget-title,
+body.dark-mode .fm-widget-title {
+  color: #f3e4c2;
+}
+
+.fm-simplify-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+}
+
+/* 2. Дерево хукма */
+.fm-hukm-branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fm-hukm-pill {
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: 'Amiri', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fm-hukm-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.fm-detail-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+}
+
+/* 3 & 7. Варианты ответов */
+.fm-options-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fm-choice-btn {
+  text-align: right;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fm-choice-btn:hover {
+  border-color: var(--gold);
+}
+
+.fm-choice-btn.is-correct {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.fm-choice-btn.is-wrong {
+  background: rgba(166, 52, 52, 0.14);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* 4. Пошаговая схема с перетаскиванием и кнопками */
+.fm-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fm-step-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: grab;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.fm-step-item.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.fm-step-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+/* 6. Таблица мазхабов */
+.fm-madhhab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.fm-madhhab-table th {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 10px;
+  text-align: right;
+}
+
+.fm-madhhab-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.fm-madhhab-table tr.highlight-madhhab td {
+  background: var(--primary-light);
+  font-weight: 600;
+}
+
+/* 8. Карточка термина */
+.fm-term-flip {
+  background: linear-gradient(145deg, var(--surface-alt), var(--surface));
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fm-term-ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+body.dark .fm-term-ar,
+body.dark-mode .fm-term-ar {
+  color: #f3e4c2;
+}
+
+/* 10. Разбор случая (4 шага) */
+.fm-case-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.fm-case-step {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 0.88rem;
+}
+
+.fm-case-step strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 4px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .fiqh-majlis-grid {
+    grid-template-columns: 1fr;
+  }
+}

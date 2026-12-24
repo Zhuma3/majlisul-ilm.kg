@@ -1,0 +1,928 @@
+/* ==========================================================================
+   ISLAMIC HISTORY & ANDALUSIAN ARCHIVAL COLLAGE THEME
+   «أكاديمية العلوم الشرعية والعقلية»
+   Warm parchment paper + Andalusian emerald + antique gold + geometric stars
+   ========================================================================== */
+
+:root {
+  --bg: #f3ecdd;
+  --surface: #fbf7ee;
+  --surface-alt: #efe6d3;
+  --text: #2a241b;
+  --muted: #655948;
+  --primary: #164433;
+  --primary-light: #e3ece5;
+  --gold: #b08437;
+  --gold-bright: #d4a64a;
+  --gold-light: #f6ecd5;
+  --accent: #244b3c;
+  --border: #d9cbb0;
+  --danger: #a2352c;
+  --ru-bg: #f2ece0;
+  --ru-border: #c5ab7c;
+  --shadow: 0 10px 28px rgba(42, 33, 18, 0.09);
+  --shadow-paper: 0 12px 30px rgba(42, 33, 18, 0.1), 0 2px 6px rgba(42, 33, 18, 0.05);
+  --radius: 14px;
+  --paper-grid-color: rgba(143, 118, 76, 0.095);
+  --paper-sheen: linear-gradient(180deg, rgba(255, 252, 244, 0.72) 0%, rgba(246, 238, 221, 0.35) 100%);
+  --star-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23b08437' stroke-width='1.5'%3E%3Crect x='7' y='7' width='22' height='22' rx='1'/%3E%3Crect x='7' y='7' width='22' height='22' rx='1' transform='rotate(45 18 18)'/%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23b08437' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  --geo-border-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'%3E%3Cpath d='M0 7 L7 1 L14 7 L7 13 Z M24 7 L31 1 L38 7 L31 13 Z' fill='none' stroke='%23e2ba69' stroke-width='1.2' opacity='0.85'/%3E%3Ccircle cx='19' cy='7' r='1.8' fill='%23e2ba69' opacity='0.9'/%3E%3Ccircle cx='43' cy='7' r='1.8' fill='%23e2ba69' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+body.dark,
+body.dark-mode {
+  --bg: #111815;
+  --surface: #18221d;
+  --surface-alt: #202c26;
+  --text: #efe7d6;
+  --muted: #b7ad98;
+  --primary: #349670;
+  --primary-light: #1c392d;
+  --gold: #d5a64e;
+  --gold-bright: #e7be6d;
+  --gold-light: #2d2516;
+  --accent: #4c86b6;
+  --border: #324139;
+  --ru-bg: #1c2823;
+  --ru-border: #5a4c30;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --paper-grid-color: rgba(213, 166, 78, 0.06);
+  --paper-sheen: linear-gradient(180deg, rgba(255, 245, 222, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+/* ==========================================================================
+   1. ARCHIVAL PAPER BACKGROUND WITH SUBTLE GRID & TEXTURE
+   ========================================================================== */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(186, 148, 78, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 76%, rgba(22, 68, 51, 0.08), transparent 42%),
+    linear-gradient(var(--paper-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   2. HISTORICAL ANDALUSIAN COLLAGE HERO HEADER
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: visible;
+  background-color: #103224;
+  background-image:
+    linear-gradient(125deg, rgba(11, 39, 28, 0.90) 0%, rgba(19, 57, 41, 0.82) 52%, rgba(13, 40, 29, 0.92) 100%),
+    url("assets/heritage/andalus-arcade.jpg");
+  background-size: cover, cover;
+  background-position: center, center 38%;
+  color: #fbf5e6;
+  padding: 28px 0 32px;
+  border-bottom: 4px solid #c99b44;
+  box-shadow: 0 12px 34px rgba(13, 33, 24, 0.28);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 85% 18%, rgba(226, 186, 105, 0.14), transparent 36%),
+    radial-gradient(circle at 15% 80%, rgba(226, 186, 105, 0.09), transparent 32%);
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  pointer-events: none;
+  background-image: var(--geo-border-svg);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-color: rgba(10, 31, 22, 0.45);
+  border-top: 1px solid rgba(226, 186, 105, 0.45);
+  z-index: 1;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Academy label as an archival taped paper strip */
+.hero .badge-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #faf3e2 0%, #efe2c4 100%);
+  color: #164433;
+  border: 1px solid #c89d4c;
+  border-radius: 4px;
+  padding: 5px 16px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(7, 22, 16, 0.34);
+  transform: rotate(-0.6deg);
+  margin-bottom: 12px;
+}
+
+.hero .badge-pill::before,
+.hero .badge-pill::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 24px;
+  height: 10px;
+  background: rgba(246, 232, 198, 0.52);
+  border: 1px solid rgba(201, 155, 68, 0.38);
+  pointer-events: none;
+}
+
+.hero .badge-pill::before {
+  right: 10px;
+  transform: rotate(6deg);
+}
+
+.hero .badge-pill::after {
+  left: 10px;
+  transform: rotate(-6deg);
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  color: #fbf5e6;
+  text-shadow: 0 3px 12px rgba(7, 22, 16, 0.65);
+  letter-spacing: 0.01em;
+}
+
+.hero .subtitle {
+  color: #eadcc0;
+  text-shadow: 0 2px 8px rgba(7, 22, 16, 0.55);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   3. TOP BAR BUTTONS, SEARCH READABILITY & FOCUS STATES
+   ========================================================================== */
+.hero .global-search-input {
+  background: #fbf7ee !important;
+  color: #241e16 !important;
+  border: 1.5px solid #cfa352 !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(8, 26, 18, 0.22);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.hero .global-search-input::placeholder {
+  color: #6b5d47 !important;
+  opacity: 1 !important;
+}
+
+.hero .global-search-input:focus {
+  background: #102e22 !important;
+  color: #fbf5e6 !important;
+  border-color: #e4b85e !important;
+  box-shadow: 0 0 0 3px rgba(228, 184, 94, 0.3), 0 6px 18px rgba(7, 22, 16, 0.35) !important;
+  outline: none;
+}
+
+.hero .global-search-input:focus::placeholder {
+  color: #d6c8aa !important;
+}
+
+.hero .btn-outline {
+  background: rgba(11, 35, 25, 0.78) !important;
+  color: #fbf3e2 !important;
+  border: 1.5px solid rgba(219, 176, 94, 0.68) !important;
+  box-shadow: 0 3px 10px rgba(6, 20, 14, 0.25);
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.hero .btn-outline:hover {
+  background: rgba(212, 166, 74, 0.24) !important;
+  border-color: #f0c975 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.hero .btn-gold {
+  background: linear-gradient(135deg, #e5bd67 0%, #c69238 100%) !important;
+  color: #162b20 !important;
+  border: 1.5px solid #f1d084 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(10, 28, 20, 0.3);
+}
+
+.hero .btn-gold:hover {
+  background: linear-gradient(135deg, #efd085 0%, #d39f44 100%) !important;
+  color: #0e2017 !important;
+  transform: translateY(-1px);
+}
+
+/* Resume / continue lesson strip & button next to it */
+.hero .focus-progress-strip {
+  background: rgba(11, 35, 25, 0.76) !important;
+  border: 1px solid rgba(219, 176, 94, 0.45) !important;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.hero .focus-counter-title {
+  color: #fbf4e3 !important;
+}
+
+.hero #playNextLessonCard {
+  background: rgba(251, 245, 230, 0.14) !important;
+  color: #fbf5e6 !important;
+  border: 1.5px solid rgba(228, 184, 94, 0.72) !important;
+  font-weight: 700;
+}
+
+.hero #playNextLessonCard:hover {
+  background: rgba(228, 184, 94, 0.28) !important;
+  border-color: #f4d38a !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   4. FACULTIES, QUICK COURSES & ARCHIVAL COURSE CARDS
+   ========================================================================== */
+.hero .faculty-nav-bar {
+  gap: 8px;
+}
+
+.hero .faculty-pill {
+  background: rgba(10, 32, 23, 0.80) !important;
+  color: #f4ebd8 !important;
+  border: 1.5px solid rgba(214, 171, 90, 0.48) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(6, 20, 14, 0.22);
+}
+
+.hero .faculty-pill:hover {
+  background: rgba(214, 171, 90, 0.24) !important;
+  border-color: #ebc36f !important;
+  color: #ffffff !important;
+}
+
+.hero .faculty-pill.active,
+body.dark .hero .faculty-pill.active {
+  background: linear-gradient(135deg, #fbf3df 0%, #ead5a4 100%) !important;
+  color: #143d2d !important;
+  border-color: #d6a64c !important;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(8, 25, 17, 0.34);
+}
+
+.hero .quick-course-chip {
+  background: rgba(13, 40, 29, 0.82) !important;
+  color: #f5edd9 !important;
+  border: 1px solid rgba(214, 171, 90, 0.48) !important;
+  font-weight: 600;
+}
+
+.hero .quick-course-chip:hover {
+  background: rgba(214, 171, 90, 0.22) !important;
+  border-color: #efc874 !important;
+  color: #ffffff !important;
+}
+
+.hero .quick-course-chip.active,
+body.dark .hero .quick-course-chip.active {
+  background: #fbf6ea !important;
+  color: #143f2f !important;
+  border: 1.5px solid #cf9d42 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(8, 25, 17, 0.3);
+}
+
+/* Course switcher dropdown & archival paper course cards */
+.course-dropdown-panel {
+  background: rgba(14, 42, 30, 0.94) !important;
+  border: 1.5px solid rgba(214, 171, 90, 0.55) !important;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(8, 24, 17, 0.42);
+}
+
+.course-card-btn {
+  background: var(--paper-sheen), var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid #d4bc8c !important;
+  border-top: 3px solid var(--gold) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(15, 28, 21, 0.18) !important;
+}
+
+.course-card-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 10px 24px rgba(15, 28, 21, 0.24) !important;
+}
+
+.course-card-btn.active {
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e8cc 100%) !important;
+  border-color: var(--primary) !important;
+  border-top: 3px solid var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(212, 166, 74, 0.45), 0 10px 24px rgba(15, 28, 21, 0.22) !important;
+}
+
+body.dark .course-card-btn.active,
+body.dark-mode .course-card-btn.active {
+  background: linear-gradient(180deg, #213028 0%, #19251f 100%) !important;
+  border-color: var(--gold) !important;
+}
+
+.course-card-btn .course-card-title {
+  font-family: 'Amiri', serif;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.course-card-btn .course-cat-badge {
+  background: var(--gold-light) !important;
+  color: #7c5817 !important;
+  border: 1px solid rgba(176, 132, 55, 0.35);
+}
+
+body.dark .course-card-btn .course-cat-badge {
+  color: #f0ca79 !important;
+}
+
+.course-card-btn .course-instructor-line,
+.course-card-btn .course-card-meta,
+.course-card-btn .course-pct-badge {
+  color: var(--muted) !important;
+}
+
+/* ==========================================================================
+   5. ARCHIVAL STUDY WORKSPACE: SIDEBAR, PLAYER, TABS, CARDS & MATN
+   ========================================================================== */
+.lessons-sidebar,
+.theater-card,
+.unified-card,
+.academic-section-block,
+.lesson-pdf-card,
+.lubab-buyu-details,
+.lubab-buyu-helper-bar,
+.book-page-sheet {
+  background-color: var(--surface) !important;
+  background-image: var(--paper-sheen);
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-paper) !important;
+}
+
+/* Golden and emerald top architectural accent lines */
+.lessons-sidebar {
+  border-top: 4px solid var(--primary) !important;
+  position: relative;
+}
+
+.theater-card {
+  border-top: 4px solid var(--gold) !important;
+  position: relative;
+}
+
+.unified-card,
+.lesson-pdf-card,
+.academic-section-block {
+  border-top: 3px solid var(--gold) !important;
+  position: relative;
+}
+
+.lubab-buyu-details {
+  border-top: 4px solid var(--primary) !important;
+}
+
+/* Decorative 8-pointed Islamic star accents atop study cards */
+.theater-card::after,
+.unified-card::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 22px;
+  width: 28px;
+  height: 28px;
+  background-color: var(--surface);
+  background-image: var(--star-svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(42, 33, 18, 0.12);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lessons-sidebar::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 56px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--surface);
+  background-image: var(--star-svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 19px 19px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tabs navigation as cream archival pills with emerald active state */
+.tabs-nav {
+  background: rgba(251, 247, 238, 0.94) !important;
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border);
+  border-bottom: 2px solid rgba(176, 132, 55, 0.45) !important;
+}
+
+body.dark .tabs-nav,
+body.dark-mode .tabs-nav {
+  background: rgba(24, 34, 29, 0.94) !important;
+}
+
+.unified-tab-btn,
+.tab-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.unified-tab-btn:hover,
+.tab-btn:hover {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: var(--primary);
+}
+
+.unified-tab-btn.active,
+.tab-btn.active {
+  background: linear-gradient(135deg, #164433 0%, #1e5742 100%) !important;
+  color: #fbf5e6 !important;
+  border-color: #c99b44 !important;
+  box-shadow: 0 4px 12px rgba(22, 68, 51, 0.25);
+}
+
+/* Progress bars: emerald-to-gold gradient */
+.progress-fill,
+#progressBar,
+.progress-bar-container .progress-bar {
+  background: linear-gradient(90deg, #164433 0%, #266c51 55%, #c99b44 100%) !important;
+}
+
+/* Sidebar search, level filters & lesson list readability */
+#lessonSearch {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+}
+
+#lessonSearch::placeholder {
+  color: var(--muted) !important;
+}
+
+#lessonSearch:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(176, 132, 55, 0.18);
+  outline: none;
+}
+
+.level-pill {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.level-pill.active {
+  background: var(--primary) !important;
+  color: #fbf5e6 !important;
+  border-color: var(--gold) !important;
+}
+
+.chapter-header {
+  background: var(--gold-light) !important;
+  color: var(--primary) !important;
+  border-right: 3px solid var(--gold);
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.lesson-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 1px dashed rgba(176, 132, 55, 0.28);
+  border-radius: 8px;
+  color: var(--text);
+  transition: all 0.16s ease;
+}
+
+.lesson-item:hover {
+  background: var(--surface-alt) !important;
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+.lesson-item.active {
+  background: linear-gradient(90deg, rgba(22, 68, 51, 0.12) 0%, rgba(212, 166, 74, 0.16) 100%) !important;
+  border-color: rgba(176, 132, 55, 0.55) !important;
+  border-right: 4px solid var(--gold) !important;
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+body.dark .lesson-item.active {
+  color: #f6e7c4 !important;
+}
+
+/* Expressive Amiri typography for Matn, book sheets & headings */
+.unified-card-heading,
+.single-clean-title,
+.sidebar-header h2,
+.buyu-summary-title,
+.hashiya-card-title {
+  font-family: 'Amiri', serif !important;
+  color: var(--primary);
+}
+
+body.dark .unified-card-heading,
+body.dark .single-clean-title,
+body.dark .sidebar-header h2,
+body.dark .buyu-summary-title,
+body.dark .hashiya-card-title {
+  color: #f3e4c2;
+}
+
+.matn-text,
+.matn-prose-block,
+.matn-verse-card,
+.book-page-text,
+.buyu-layer-matn {
+  font-family: 'Amiri', serif !important;
+  font-size: 1.18rem;
+  line-height: 2.05;
+}
+
+.matn-prose-block,
+.matn-verse-card {
+  background: linear-gradient(180deg, rgba(246, 236, 213, 0.45) 0%, rgba(251, 247, 238, 0.85) 100%);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+body.dark .matn-prose-block,
+body.dark .matn-verse-card {
+  background: rgba(32, 44, 38, 0.72);
+}
+
+.unified-card-badge,
+.lesson-course-pill {
+  background: var(--gold-light) !important;
+  color: #775314 !important;
+  border: 1px solid rgba(176, 132, 55, 0.45) !important;
+  font-weight: 700;
+}
+
+body.dark .unified-card-badge,
+body.dark .lesson-course-pill {
+  color: #f1ca78 !important;
+}
+
+/* Polish: high-contrast Matn section headers & Dark Mode form controls */
+.academic-section-lead-title,
+.academic-section-lead-title h3,
+.academic-section-lead-title p,
+.academic-section-lead-title span {
+  color: var(--primary);
+}
+
+body.dark .academic-section-lead-title,
+body.dark .academic-section-lead-title h3,
+body.dark .academic-section-lead-title p,
+body.dark .academic-section-lead-title span,
+body.dark-mode .academic-section-lead-title {
+  color: #f3e4c2;
+}
+
+body.dark .hero .global-search-input,
+body.dark-mode .hero .global-search-input {
+  background: #142a20 !important;
+  color: #f5ecd8 !important;
+  border-color: rgba(213, 166, 78, 0.65) !important;
+}
+
+body.dark .hero .global-search-input::placeholder,
+body.dark-mode .hero .global-search-input::placeholder {
+  color: #c2b59b !important;
+}
+
+body.dark select,
+body.dark .form-select,
+body.dark .select-input,
+body.dark .academic-lesson-select,
+body.dark-mode select {
+  background-color: #19251f !important;
+  color: #efe7d6 !important;
+  border-color: #3d5146 !important;
+}
+
+body.dark .lesson-select-label,
+body.dark-mode .lesson-select-label {
+  color: #efe7d6 !important;
+}
+
+/* ==========================================================================
+   6. DEDUPLICATION OF REPEATING UI CONTROLS & BARS
+   ========================================================================== */
+/* 1) Hide duplicate lesson dropdown button under player (sidebar & ☰ الفهرس already exist) */
+#toggleLessonPickerBtn,
+#lessonPickerDrawer {
+  display: none !important;
+}
+
+/* 2) Hide duplicate lesson picker & prev/next inside #utab-sharh and duplicate slides button */
+#utab-sharh .lesson-picker-cluster,
+#utab-sharh [onclick*="openAcademicLessonSlides"] {
+  display: none !important;
+}
+
+/* 3) Hide duplicate "Mark lesson complete" button in #utab-matn (#markCurrentDoneBtn is in player header) */
+#markAcademicLessonDoneBtn {
+  display: none !important;
+}
+
+/* 4) Streamline hero progress strip: remove duplicate lesson counter, next-lesson button & 2nd progress bar */
+.hero #focusLessonCounter,
+.hero #playNextLessonCard,
+.hero .focus-progress-strip .focus-bar {
+  display: none !important;
+}
+
+.hero .focus-progress-strip {
+  padding: 8px 14px !important;
+}
+
+.hero .focus-progress-top {
+  margin-bottom: 0 !important;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+/* 5) Clean single-row top header bar: hide #toggleTheaterBtn, #toggleCourseDropdownBtn & duplicate quick strip */
+#toggleTheaterBtn,
+#toggleCourseDropdownBtn,
+#facultyQuickCoursesStrip {
+  display: none !important;
+}
+
+#courseDropdownPanel {
+  display: block !important;
+}
+
+@media (min-width: 1024px) {
+  .hero .hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .hero .global-search-wrap {
+    flex: 0 1 220px;
+    min-width: 170px;
+  }
+
+  .hero .hero-actions .btn {
+    white-space: nowrap;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* ==========================================================================
+   7. MULTI-LAYER 3-SCREEN NAVIGATION (CATALOG -> COURSE LESSONS -> LESSON)
+   ========================================================================== */
+.layer-nav-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  background-image: var(--paper-sheen);
+  border: 1.5px solid var(--border);
+  border-right: 4px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.layer-nav-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.layer-crumb-sep {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.layer-crumb-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+body.dark .layer-crumb-title,
+body.dark-mode .layer-crumb-title {
+  color: #f3e4c2;
+}
+
+/* LAYER 1: MAIN MENU / COURSE CATALOG */
+.site-slogan {
+  display: none;
+  font-family: 'Amiri', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fbf5e6;
+  text-shadow: 0 3px 14px rgba(7, 22, 16, 0.72);
+  margin: 2px 0 4px 0;
+  letter-spacing: 0.01em;
+}
+
+body.layer-catalog .site-slogan {
+  display: block;
+}
+
+body.layer-catalog #courseMainTitle,
+body.layer-catalog #courseSubtitle {
+  display: none !important;
+}
+
+body.layer-catalog #academyWorkspaceShell {
+  display: none !important;
+}
+
+body.layer-catalog #courseDropdownPanel {
+  display: block !important;
+}
+
+/* LAYER 2: SELECTED COURSE -> FULL-SCREEN LESSONS LIST */
+body.layer-course #courseDropdownPanel,
+body.layer-course .faculty-nav-bar,
+body.layer-course .focus-progress-strip {
+  display: none !important;
+}
+
+body.layer-course .hero {
+  padding: 18px 0 22px;
+}
+
+body.layer-course #academyWorkspaceShell {
+  display: block !important;
+  max-width: 1120px;
+}
+
+body.layer-course #layerCourseNavBar {
+  display: flex !important;
+}
+
+body.layer-course #layerLessonNavBar,
+body.layer-course .academy-main-column,
+body.layer-course #toggleSidebarCollapseBtn {
+  display: none !important;
+}
+
+body.layer-course #sidebar.lessons-sidebar {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 20px 22px !important;
+}
+
+body.layer-course #lessonsListContainer.lessons-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-top: 8px;
+}
+
+body.layer-course #lessonsListContainer .chapter-header {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  min-width: 0;
+}
+
+body.layer-course #lessonsListContainer .lesson-item {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 12px 14px;
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+body.layer-course #lessonsListContainer .lesson-item-title {
+  min-width: 0;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+body.layer-course #lessonsListContainer .lesson-num {
+  flex-shrink: 0;
+}
+
+/* LAYER 3: ACTIVE LESSON WORKSPACE (PLAYER + TABS) */
+body.layer-lesson #courseDropdownPanel,
+body.layer-lesson .faculty-nav-bar,
+body.layer-lesson .focus-progress-strip,
+body.layer-lesson #sidebar.lessons-sidebar {
+  display: none !important;
+}
+
+body.layer-lesson .hero {
+  padding: 16px 0 20px;
+}
+
+body.layer-lesson #academyWorkspaceShell {
+  display: block !important;
+  max-width: 1160px;
+}
+
+body.layer-lesson #layerLessonNavBar {
+  display: flex !important;
+}
+
+body.layer-lesson #layerCourseNavBar {
+  display: none !important;
+}
+
+body.layer-lesson .academy-main-column {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 640px) {
+  body.layer-course #lessonsListContainer.lessons-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Footer archival bar */
+footer {
+  background: linear-gradient(125deg, #103224 0%, #174432 100%);
+  color: #e9dec5;
+  border-top: 3px solid #c99b44;
+  margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+  .theater-card::after,
+  .unified-card::after,
+  .lessons-sidebar::after {
+    width: 24px;
+    height: 24px;
+    top: -12px;
+    left: 14px;
+  }
+
+  .hero .badge-pill {
+    transform: none;
+  }
+}
