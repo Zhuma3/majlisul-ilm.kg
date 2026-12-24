@@ -3446,6 +3446,34 @@ document.addEventListener("pointerdown", (event) => {
   }
 });
 
+const mobileDockButtons = document.querySelectorAll(".ilm-mobile-dock-btn");
+mobileDockButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.mobileTarget;
+    let destination = null;
+
+    if (target === "top") {
+      destination = document.getElementById("mainHeroHeader");
+    } else if (target === "catalog") {
+      destination = document.getElementById("ilmCatalogShowcaseHead");
+    } else if (target === "search") {
+      destination = document.getElementById("globalSearchWrap");
+      if (destination) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.setTimeout(() => globalSearchInput.focus(), 260);
+      }
+    } else if (target === "learning") {
+      destination = document.getElementById("ilmHeroContinueCard");
+    }
+
+    if (target !== "search" && destination) {
+      destination.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    mobileDockButtons.forEach((item) => item.classList.toggle("active", item === button));
+  });
+});
+
 globalSearchInput.addEventListener("input", () => {
   const q = globalSearchInput.value.trim().toLowerCase();
   if (q.length < 2) {
