@@ -214,39 +214,6 @@
     });
   }
 
-  function renderHowWeTeachBand() {
-    const root = document.getElementById("ilmHowWeTeachBand");
-    if (!root) return;
-    if (!isEnabled) {
-      root.style.display = "none";
-      return;
-    }
-    root.style.display = "";
-    const steps = [
-      { num: "01", title: "ضبط المتن الأصلي", desc: "البدء بقراءة نص المتن مضبوطاً مع الشواهد والصفحات المقابلة دون حشو يشتّت المبتدئ." },
-      { num: "02", title: "الشرح المنهجي المتسلسل", desc: "درس واحد كل يوم يربط الصوتيات بنص الشرح والحواشي المعتمدة في نافذة موحدة." },
-      { num: "03", title: "التطبيق التفاعلي والقياس", desc: "تمارين الإعراب في أكاديمية الآجرومية، ومختبر القياس في المنطق، والمجلس الفقهي." },
-      { num: "04", title: "المراجعة المتباعدة والتثبيت", desc: "محطات مراجعة كل 25 درساً وبطاقات استذكار واختبارات قصيرة لحفظ المسائل." }
-    ];
-    root.innerHTML = `
-      <div class="ilm-method-head">
-        <div>
-          <div class="ilm-daily-eyebrow">منهجية الأكاديمية</div>
-          <h2 class="ilm-daily-h2">كيف تسير رحلتك العلمية في أربع خطوات</h2>
-        </div>
-      </div>
-      <div class="ilm-method-grid">
-        ${steps.map(st => `
-          <article class="ilm-method-card">
-            <div class="ilm-method-num">${escHtml(st.num)}</div>
-            <h3 class="ilm-method-title">${escHtml(st.title)}</h3>
-            <p class="ilm-method-desc">${escHtml(st.desc)}</p>
-          </article>
-        `).join("")}
-      </div>
-    `;
-  }
-
   function escHtml(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -1935,15 +1902,6 @@
                 <a href="https://canva.link/e71ok03m42rxegf" target="_blank" rel="noopener noreferrer" class="ilm-fiqh-hajj-btn-outline" style="text-decoration:none;">
                   ↗ فتح في Canva (canva.link)
                 </a>
-                <button type="button" class="ilm-fiqh-hajj-btn-outline" onclick="if(typeof window.openMajallahModal==='function') window.openMajallahModal(1, 'adaleh');">
-                  🏛️ مجلة الأحكام العدلية ١٨٧٦ (مركز عدالة)
-                </button>
-                <a href="${MAJALLAH_ADALEH_URL}" target="_blank" rel="noopener noreferrer" class="ilm-fiqh-hajj-btn-outline" style="text-decoration:none;">
-                  ↗ فتح في مركز عدالة (adaleh.info)
-                </a>
-                <button type="button" class="ilm-fiqh-hajj-btn-outline" onclick="if(typeof window.openMajallahModal==='function') window.openMajallahModal(1, 'index');">
-                  ⚖️ شرح درر الحكام (تراث 21692)
-                </button>
               </div>
             `;
             sec.appendChild(hajjBanner);
@@ -1999,9 +1957,6 @@
 
     bar.innerHTML = `
       <div class="ilm-acad-portal-row">
-        <button type="button" class="ilm-acad-launcher-btn" id="ilmOpenMajallahPortalBtn">
-          ⚖️ مجلة الأحكام العدلية — درر الحكام (تراث 21692) ↗
-        </button>
         <button type="button" class="ilm-acad-launcher-btn" id="ilmOpenAjurumiyahPortalBtn">
           📐 أكاديمية الآجرومية التفاعلية ↗
         </button>
@@ -2014,7 +1969,6 @@
       </div>
     `;
 
-    document.getElementById("ilmOpenMajallahPortalBtn").onclick = () => openMajallahModal(1, "index");
     document.getElementById("ilmOpenAjurumiyahPortalBtn").onclick = openAjurumiyahModal;
     document.getElementById("toggleIlmAcademicLibraryBtn").onclick = () => {
       isLibraryOpen = !isLibraryOpen;
@@ -2615,14 +2569,12 @@
 
   function render() {
     syncHeroDatePill();
-    syncStudentProfilePill();
     syncFacultyPillCounts();
     bindCatalogExtraFilters();
     bindQuickLessonTools();
     ensureLauncherBar();
     renderLibrary();
     renderLearningPaths();
-    renderHowWeTeachBand();
     observeCourseCards();
     syncCalmAcademyHero();
     if (typeof window.syncMajallahBackBadge === "function") {

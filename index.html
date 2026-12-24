@@ -21,6 +21,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
+  <div id="ilmToastRegion" class="ilm-toast-region" aria-live="polite" aria-atomic="true"></div>
+
   <!-- FLOATING EXIT BAR FOR IMMERSIVE ZEN MODE -->
   <div id="zenExitBar" class="zen-exit-bar hidden">
     <div class="container zen-exit-inner">
@@ -57,7 +59,6 @@
         <button type="button" id="openAjurumiyahBtn" class="btn btn-outline" title="فتح منصة أكاديمية الآجرومية التفاعلية">📐 أكاديمية الآجرومية</button>
         <button id="openAddCourseModalBtn" class="btn btn-outline" title="إضافة سلسلة جديدة">➕ سلسلة جديدة</button>
         <button id="toggleTheaterBtn" class="btn btn-outline" title="إظهار أو إخفاء المشغّل">🎬 المشغّل</button>
-        <button type="button" id="ilmStudentProfileBtn" class="btn btn-outline ilm-student-pill" title="ملف طالب العلم والإحصائيات">🎓 ملف الطالب</button>
         <button id="themeToggle" class="btn btn-outline" title="تبديل المظهر">🌙 الوضع الليلي</button>
       </div>
     </div>
@@ -1051,7 +1052,6 @@
   <div class="ilm-acad-shell" id="ilmAcademicCp2Shell">
     <section id="ilmAcademicLibrarySection" class="ilm-acad-panel" aria-label="المكتبة العلمية الموثّقة"></section>
     <section id="ilmLearningPathsSection" class="ilm-acad-panel ilm-acad-paths" aria-label="المسارات التعليمية المقترحة"></section>
-    <section id="ilmHowWeTeachBand" class="ilm-method-band" aria-label="منهجية الدراسة في الأكاديمية"></section>
   </div>
 
   <footer class="footer" id="mainFooter">

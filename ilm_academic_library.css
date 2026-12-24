@@ -10,6 +10,17 @@ body.layer-catalog {
   background-size: 120px 120px !important;
 }
 
+@keyframes ilm-pattern-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 120px 120px; }
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode),
+body.layer-catalog.dark,
+body.layer-catalog.dark-mode {
+  animation: ilm-pattern-drift 40s linear infinite;
+}
+
 body.layer-catalog:not(.dark):not(.dark-mode) {
   background-color: #fbf7ef !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231f4d3a' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 18 L102 60 L60 102 L18 60 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
@@ -2798,4 +2809,121 @@ body.dark .l76-selfcheck-answer,
 body.dark-mode .l76-selfcheck-answer {
   border-top-color: #2c3d34;
   background: rgba(31, 77, 58, 0.25);
+}
+
+.ilm-toast-region {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ilm-toast {
+  max-width: min(340px, calc(100vw - 36px));
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 165, 90, 0.58);
+  background: #163e30;
+  color: #fffaf0;
+  box-shadow: 0 10px 28px rgba(0, 18, 14, 0.24);
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ilm-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.layer-catalog .faculty-pill,
+body.layer-catalog .btn,
+body.layer-catalog .course-card-btn,
+body.layer-catalog .ilm-module-card-btn,
+body.layer-catalog .ilm-view-all-btn,
+body.layer-catalog .ilm-quick-tile {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+body.layer-catalog .btn:hover,
+body.layer-catalog .faculty-pill:not(.ilm-pill-soon):hover,
+body.layer-catalog .ilm-view-all-btn:hover,
+body.layer-catalog .ilm-quick-tile:hover {
+  transform: translateY(-2px);
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-btn,
+body.layer-catalog .ilm-module-card-btn {
+  will-change: transform;
+}
+
+body.layer-catalog #courseSwitcherBar .course-card-btn:hover,
+body.layer-catalog .ilm-module-card-btn:hover {
+  box-shadow: 0 14px 32px rgba(31, 77, 58, 0.16) !important;
+  border-color: rgba(201, 165, 90, 0.72) !important;
+}
+
+body.layer-catalog .course-mini-bar .progress-fill,
+body.layer-catalog .progress-bar.focus-bar .progress-fill {
+  position: relative;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+body.layer-catalog .course-mini-bar .progress-fill::after,
+body.layer-catalog .progress-bar.focus-bar .progress-fill::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: ilm-progress-shimmer 2.8s ease-in-out infinite;
+}
+
+@keyframes ilm-progress-shimmer {
+  0% { inset-inline-end: 100%; }
+  100% { inset-inline-end: -28%; }
+}
+
+@media (max-width: 639px) {
+  .ilm-toast-region {
+    inset-inline: 12px;
+    bottom: 12px;
+  }
+
+  .ilm-toast {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.layer-catalog:not(.dark):not(.dark-mode),
+  body.layer-catalog.dark,
+  body.layer-catalog.dark-mode,
+  body.layer-catalog .course-mini-bar .progress-fill::after,
+  body.layer-catalog .progress-bar.focus-bar .progress-fill::after {
+    animation: none !important;
+  }
+
+  body.layer-catalog *,
+  body.layer-catalog *::before,
+  .ilm-toast {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body.layer-catalog .btn:hover,
+  body.layer-catalog .faculty-pill:not(.ilm-pill-soon):hover,
+  body.layer-catalog .course-card-btn:hover,
+  body.layer-catalog .ilm-module-card-btn:hover,
+  body.layer-catalog .ilm-view-all-btn:hover,
+  body.layer-catalog .ilm-quick-tile:hover {
+    transform: none;
+  }
 }
