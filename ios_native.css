@@ -1,0 +1,32 @@
+/* Native iOS (Capacitor) ergonomics & safe-area adjustments.
+   Scoped strictly to .is-ios-native so the web version is unaffected. */
+
+html.is-ios-native,
+body.is-ios-native {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  overscroll-behavior-y: none;
+}
+
+body.is-ios-native .hero {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+
+body.is-ios-native .zen-exit-bar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+
+body.is-ios-native .ilm-mobile-dock {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.45rem);
+}
+
+body.is-ios-native .footer {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem);
+}
+
+body.is-ios-native button,
+body.is-ios-native .btn,
+body.is-ios-native .ilm-mobile-dock-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
