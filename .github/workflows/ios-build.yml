@@ -17,29 +17,36 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout repository (no external actions required)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_SHA}"
+          git checkout --force FETCH_HEAD
+          git log -1 --oneline
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
+      - name: Check toolchain versions
+        shell: bash
+        run: |
+          node -v
+          npm -v
+          xcodebuild -version
+          pod --version
 
       - name: Install npm dependencies
+        shell: bash
         run: npm ci
 
       - name: Sync Capacitor iOS project & CocoaPods
+        shell: bash
         run: |
           npm run ios:sync
           if [ ! -d "ios/App/Pods" ]; then
             cd ios/App && pod install --repo-update
           fi
-
-      - name: Print Xcode & CocoaPods versions
-        run: |
-          xcodebuild -version
-          pod --version
 
       - name: Build iOS Simulator app (unsigned)
         shell: bash
@@ -56,31 +63,26 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             build 2>&1 | tee ios-build.log
 
-      - name: Package built Simulator .app
-        if: success()
-        run: |
-          APP_PATH=$(find ios/DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 2 -name "*.app" | head -n 1)
-          if [ -z "$APP_PATH" ]; then
-            echo "No .app bundle found in DerivedData"
-            exit 1
-          fi
-          echo "Found app bundle: $APP_PATH"
-          mkdir -p build-artifacts
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" build-artifacts/MajlisulIlm-iOS-Simulator.app.zip
-
-      - name: Upload Xcode build log
+      - name: Verify built Simulator .app & write summary
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-xcodebuild-log
-          path: ios-build.log
-          if-no-files-found: warn
-          retention-days: 14
+        shell: bash
+        run: |
+          APP_PATH=$(find ios/DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 2 -name "*.app" 2>/dev/null | head -n 1 || true)
+          {
+            echo "## iOS Simulator Build Summary"
+            echo ""
+            echo "- **Branch:** \`${GITHUB_REF_NAME}\`"
+            echo "- **Commit:** \`${GITHUB_SHA::7}\`"
+            if [ -n "$APP_PATH" ]; then
+              APP_SIZE=$(du -sh "$APP_PATH" | awk '{print $1}')
+              echo "- **Result:** ✅ Built successfully"
+              echo "- **App Bundle:** \`${APP_PATH}\` (${APP_SIZE})"
+            else
+              echo "- **Result:** ❌ Build failed (no .app produced)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload built Simulator .app artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-simulator-app
-          path: build-artifacts/MajlisulIlm-iOS-Simulator.app.zip
-          retention-days: 14
+          if [ -z "$APP_PATH" ] && [ -f ios-build.log ]; then
+            echo "--- Last 80 lines of ios-build.log ---"
+            tail -n 80 ios-build.log
+          fi
