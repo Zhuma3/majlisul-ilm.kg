@@ -1,0 +1,42 @@
+{
+  "appId": "kg.majlisulilm.app",
+  "appName": "عِلْم",
+  "webDir": "www",
+  "server": {
+    "hostname": "majlisul-ilm.kg",
+    "iosScheme": "capacitor",
+    "allowNavigation": [
+      "*.youtube.com",
+      "youtube.com",
+      "*.youtube-nocookie.com",
+      "*.googlevideo.com",
+      "*.ytimg.com",
+      "noembed.com",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ]
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": true,
+    "scrollEnabled": true,
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#fbf7ef",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#164433",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#1f4d3a",
+      "overlaysWebView": false
+    }
+  }
+}

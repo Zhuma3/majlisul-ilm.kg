@@ -1,0 +1,25 @@
+{
+  "name": "majlisul-ilm-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS app wrapper (Capacitor) for عِلْم — أكاديمية العلوم الشرعية والعقلية (majlisul-ilm.kg)",
+  "scripts": {
+    "build:www": "node scripts/build-www.mjs",
+    "ios:sync": "npm run build:www && npx cap sync ios",
+    "ios:copy": "npm run build:www && npx cap copy ios",
+    "ios:open": "npx cap open ios",
+    "ios:run": "npm run ios:sync && npx cap run ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
