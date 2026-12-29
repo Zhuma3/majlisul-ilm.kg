@@ -482,7 +482,7 @@
     if (iframe) {
       if (!iframe.getAttribute("src")) {
         iframe.addEventListener("load", () => syncAzharIframeTheme(iframe));
-        iframe.setAttribute("src", "./azhar-exam-prep/index.html?v=1");
+        iframe.setAttribute("src", "./azhar-exam-prep/index.html?v=2");
       } else {
         syncAzharIframeTheme(iframe);
       }

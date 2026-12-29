@@ -159,21 +159,21 @@ ${css}
           <a href="#tf" class="nav-link" data-nav-route="tf">
             <span class="icon-tf"></span>
             <span>صواب وخطأ</span>
-            <span class="nav-count" data-nav-count="tf">56</span>
+            <span class="nav-count" data-nav-count="tf">58</span>
           </a>
         </li>
         <li>
           <a href="#cards" class="nav-link" data-nav-route="cards">
             <span class="icon-cards"></span>
             <span>البطاقات</span>
-            <span class="nav-count" data-nav-count="cards">91</span>
+            <span class="nav-count" data-nav-count="cards">93</span>
           </a>
         </li>
         <li>
           <a href="#quiz" class="nav-link" data-nav-route="quiz">
             <span class="icon-quiz"></span>
             <span>الاختبارات</span>
-            <span class="nav-count" data-nav-count="quiz">86</span>
+            <span class="nav-count" data-nav-count="quiz">88</span>
           </a>
         </li>
         <li>
