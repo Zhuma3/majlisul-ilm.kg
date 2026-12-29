@@ -1733,7 +1733,7 @@
       cards.forEach(card => {
         card.classList.add("ilm-showcase-card");
         const titleEl = card.querySelector(".course-card-title");
-        const cObj = titleEl ? byTitle.get(titleEl.textContent.trim()) : null;
+        const cObj = titleEl ? byTitle.get(titleEl.dataset.arTitle || titleEl.textContent.trim()) : null;
         const courseId = (cObj && cObj.id) ? cObj.id : "";
         const meta = (courseId && COURSE_PEDAGOGY_META[courseId]) || {
           level: "intermediate",
@@ -1826,7 +1826,7 @@
 
         cards.forEach(card => {
           const titleEl = card.querySelector(".course-card-title");
-          const cObj = titleEl ? byTitle.get(titleEl.textContent.trim()) : null;
+          const cObj = titleEl ? byTitle.get(titleEl.dataset.arTitle || titleEl.textContent.trim()) : null;
           let deptId = getGranularDepartmentId(cObj);
           if (!buckets.has(deptId)) deptId = "fiqh";
           buckets.get(deptId).push(card);

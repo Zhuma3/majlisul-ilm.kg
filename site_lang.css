@@ -1,0 +1,63 @@
+/* Кнопка выбора языка рядом с ярлыком раздела: не сдвигает остальную шапку. */
+.site-lang-toggle {
+  margin-inline-start: 10px;
+  padding: 3px 12px;
+  vertical-align: middle;
+  font: 600 0.82rem/1.5 "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color: #f3efe4;
+  background: rgba(24, 38, 31, 0.85);
+  border: 1px solid #c9a55a;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.site-lang-toggle:focus-visible {
+  outline: 2px solid #c9a55a;
+  outline-offset: 2px;
+}
+
+body.layer-catalog:not(.dark):not(.dark-mode) .site-lang-toggle {
+  color: #1f4d3a;
+  background: #ffffff;
+  border-color: #e4dccb;
+}
+
+/* Ниже: только русский интерфейс. Он идёт слева направо, а тексты уроков сохраняют dir="rtl". */
+html[lang="ru"] body {
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html[lang="ru"] .hero-actions {
+  flex-wrap: wrap !important;
+}
+
+html[lang="ru"] .layer-nav-bar,
+html[lang="ru"] .ilm-acad-shell,
+html[lang="ru"] .ilm-acad-modal-backdrop,
+html[lang="ru"] .ilm-fiqh-hajj-banner,
+html[lang="ru"] #qaidahFullReaderModal .modal-header {
+  direction: ltr;
+}
+
+html[lang="ru"] .course-card-btn,
+html[lang="ru"] .search-result-item,
+html[lang="ru"] .lesson-play-btn {
+  text-align: left;
+}
+
+/* Акцентная полоса стоит у начала строки. */
+html[lang="ru"] .layer-nav-bar,
+html[lang="ru"] .unified-builtin-pdf-bar {
+  border-right: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+}
+
+html[lang="ru"] .chapter-header {
+  border-right: 0;
+  border-left: 3px solid var(--gold);
+}
+
+html[lang="ru"] .lesson-item.active {
+  border-right: 1px solid var(--gold) !important;
+  border-left: 4px solid var(--gold) !important;
+}
