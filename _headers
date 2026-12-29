@@ -10,3 +10,6 @@
 
 /manifest.webmanifest
   Cache-Control: no-cache
+
+/azhar-exam-prep/index.html
+  Cache-Control: no-cache

@@ -104,6 +104,7 @@ body.layer-catalog.dark-mode .global-search-input {
 body.layer-catalog:not(.dark):not(.dark-mode) #openQawaidReaderBtn,
 body.layer-catalog:not(.dark):not(.dark-mode) #openMajallahBtn,
 body.layer-catalog:not(.dark):not(.dark-mode) #openAjurumiyahBtn,
+body.layer-catalog:not(.dark):not(.dark-mode) #openAzharExamBtn,
 body.layer-catalog:not(.dark):not(.dark-mode) #themeToggle {
   background: #ffffff !important;
   color: #1f4d3a !important;
@@ -117,6 +118,8 @@ body.layer-catalog.dark #openMajallahBtn,
 body.layer-catalog.dark-mode #openMajallahBtn,
 body.layer-catalog.dark #openAjurumiyahBtn,
 body.layer-catalog.dark-mode #openAjurumiyahBtn,
+body.layer-catalog.dark #openAzharExamBtn,
+body.layer-catalog.dark-mode #openAzharExamBtn,
 body.layer-catalog.dark #themeToggle,
 body.layer-catalog.dark-mode #themeToggle {
   background: #18261f !important;

@@ -531,6 +531,7 @@
       "openQawaidReaderBtn",
       "openMajallahBtn",
       "openAjurumiyahBtn",
+      "openAzharExamBtn",
       "openPdfProofBtn",
       "ilmStudentProfileBtn"
     ].forEach(function (id) {

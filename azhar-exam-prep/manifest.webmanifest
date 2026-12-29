@@ -1,0 +1,19 @@
+{
+  "name": "منصة مراجعة امتحانات الأزهر — الفرقة الأولى شريعة إسلامية",
+  "short_name": "مراجعة الأزهر",
+  "description": "منصة عربية شاملة لمراجعة امتحانات الفرقة الأولى بكلية الشريعة الإسلامية — جامعة الأزهر (وفق مقرر 19 ديسمبر 2026م).",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#14533B",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -438,6 +438,58 @@
     modal.classList.remove("hidden");
   }
 
+  function syncAzharIframeTheme(iframe) {
+    if (!iframe || !iframe.contentWindow) return;
+    const isDark = document.body.classList.contains("dark") || document.body.classList.contains("dark-mode");
+    try {
+      iframe.contentWindow.postMessage({ type: "ILM_SYNC_THEME", dark: isDark }, "*");
+    } catch (e) {}
+  }
+
+  function openAzharExamModal() {
+    let modal = document.getElementById("ilmAzharExamModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "ilmAzharExamModal";
+      modal.className = "ilm-acad-modal-backdrop hidden";
+      modal.innerHTML = `
+        <div class="ilm-ajur-modal-shell" role="dialog" aria-modal="true" aria-label="منصة مراجعة امتحانات الأزهر">
+          <div class="ilm-ajur-modal-head">
+            <div>
+              <div class="ilm-hero-continue-eyebrow">جامعة الأزهر • الفرقة الأولى شريعة إسلامية</div>
+              <h2 class="ilm-acad-title" style="margin:2px 0 0;">منصة مراجعة امتحانات الأزهر (5 مواد • الفصل الأول)</h2>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <a href="./azhar-exam-prep/index.html" target="_blank" rel="noopener" class="ilm-acad-btn ilm-acad-btn-outline" style="text-decoration:none;">فتح في تبويب مستقل ↗</a>
+              <button type="button" class="ilm-acad-btn" id="ilmAzharExamModalCloseBtn">← العودة إلى الأكاديمية</button>
+            </div>
+          </div>
+          <div class="ilm-ajur-modal-frame-wrap">
+            <iframe id="ilmAzharExamModalIframe" class="ilm-ajur-modal-frame" title="منصة مراجعة امتحانات الأزهر"></iframe>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      document.getElementById("ilmAzharExamModalCloseBtn").onclick = () => modal.classList.add("hidden");
+      modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          modal.classList.add("hidden");
+        }
+      });
+    }
+    const iframe = document.getElementById("ilmAzharExamModalIframe");
+    if (iframe) {
+      if (!iframe.getAttribute("src")) {
+        iframe.addEventListener("load", () => syncAzharIframeTheme(iframe));
+        iframe.setAttribute("src", "./azhar-exam-prep/index.html?v=1");
+      } else {
+        syncAzharIframeTheme(iframe);
+      }
+    }
+    modal.classList.remove("hidden");
+  }
+
   const COURSE_PEDAGOGY_META = {
     alfiyyah: {
       level: "intermediate",
@@ -2509,6 +2561,12 @@
       ajurHeroBtn.addEventListener("click", openAjurumiyahModal);
     }
 
+    const azharHeroBtn = document.getElementById("openAzharExamBtn");
+    if (azharHeroBtn && !azharHeroBtn.dataset.ilmBound) {
+      azharHeroBtn.dataset.ilmBound = "1";
+      azharHeroBtn.addEventListener("click", openAzharExamModal);
+    }
+
     const fbar = document.getElementById("facultyDisciplineBar");
     if (!fbar) return;
     const courses = typeof window.getAllCoursesMap === "function" ? Object.values(window.getAllCoursesMap()) : [];
@@ -2616,6 +2674,7 @@
     render,
     openBookPassport,
     openAjurumiyahModal,
+    openAzharExamModal,
     openStudentProfileModal,
     syncCalmAcademyHero,
     enhanceCourseCardsFriendlyProgress,
@@ -2623,4 +2682,5 @@
     enable,
     isEnabled: () => isEnabled
   };
+  window.openAzharExamModal = openAzharExamModal;
 })();
