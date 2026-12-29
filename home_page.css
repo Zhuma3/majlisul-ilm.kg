@@ -1,0 +1,160 @@
+/* New home page (Arabic + Russian). Shown while body.home-active is set by home_page.js.
+   Everything is scoped to #homePage so the course and lesson screens are unaffected. */
+
+#homePage { display: none; }
+body.home-active #homePage { display: block; }
+
+body.home-active > #mainHeroHeader,
+body.home-active > #platformViewModeBar,
+body.home-active > #academyWorkspaceShell,
+body.home-active > #ilmAcademicCp2Shell,
+body.home-active > footer { display: none !important; }
+
+#homePage {
+  --hp-paper: #ffffff;
+  --hp-band: #e6efe9;
+  --hp-ink: #12241c;
+  --hp-green: #14533b;
+  --hp-btn: #14533b;
+  --hp-red: #a32a22;
+  --hp-muted: #4b5f55;
+  --hp-line: #a9c0b3;
+  --hp-head: "Amiri", serif;
+  --hp-head-weight: 700;
+  --hp-h1: clamp(48px, 7vw, 92px);
+  --hp-h2: clamp(32px, 3.6vw, 46px);
+  --hp-h3: 27px;
+  background: var(--hp-paper);
+  color: var(--hp-ink);
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+#homePage[lang="ru"] {
+  --hp-head: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+  --hp-head-weight: 600;
+  --hp-h1: clamp(40px, 5.4vw, 72px);
+  --hp-h2: clamp(28px, 3vw, 38px);
+  --hp-h3: 22px;
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+}
+body.dark #homePage {
+  --hp-paper: #101915;
+  --hp-band: #18261f;
+  --hp-ink: #eaf1ed;
+  --hp-green: #8fd0b0;
+  --hp-red: #f09a8f;
+  --hp-muted: #a9bbb1;
+  --hp-line: #38503f;
+}
+
+#homePage h1, #homePage h2, #homePage h3, #homePage p, #homePage ul, #homePage figure { margin: 0; padding: 0; }
+#homePage ul { list-style: none; }
+#homePage button {
+  margin: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit;
+  text-align: start; cursor: pointer;
+}
+#homePage button:focus-visible, #homePage a:focus-visible, #homePage input:focus-visible {
+  outline: 3px solid var(--hp-red); outline-offset: 3px;
+}
+
+#homePage .hp-wrap {
+  box-sizing: border-box; width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Header */
+#homePage .hp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 14px; }
+#homePage .hp-brand { display: flex; align-items: center; gap: 14px; margin-inline-end: auto; }
+#homePage .hp-mark { font-family: "Amiri", serif; font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--hp-green); }
+#homePage .hp-domain { font-size: 16px; color: var(--hp-muted); }
+#homePage .hp-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+#homePage .hp-nav button { min-height: 44px; font-size: 17px; }
+#homePage .hp-nav .hp-lang { font-weight: 600; color: var(--hp-green); text-decoration: underline; text-underline-offset: 4px; }
+#homePage .hp-nav button:hover { color: var(--hp-red); }
+#homePage .hp-search { flex: 0 1 250px; min-width: 200px; }
+#homePage .global-search-wrap { position: relative; width: 100%; max-width: none; margin: 0; }
+#homePage .global-search-input {
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--hp-line) !important;
+  border-radius: 6px !important; background: var(--hp-paper) !important; color: var(--hp-ink) !important;
+  box-shadow: none !important; font: inherit; font-size: 16px;
+}
+#homePage .global-search-input::placeholder { color: var(--hp-muted); opacity: 1; }
+
+#homePage .search-results-dropdown { inset-inline: auto 0; max-width: calc(100vw - 40px); }
+
+/* Hero */
+#homePage .hp-band { background: var(--hp-band); }
+#homePage .hp-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 44px 64px; padding-block: clamp(36px, 5vw, 72px); }
+#homePage .hp-lead { flex: 1 1 380px; min-width: 0; }
+#homePage .hp-page { flex: 1 1 440px; min-width: 0; }
+#homePage h1, #homePage h2, #homePage h3 { font-family: var(--hp-head); font-weight: var(--hp-head-weight); color: var(--hp-green); }
+#homePage h1 { font-size: var(--hp-h1); line-height: 1.25; text-wrap: balance; }
+#homePage[lang="ru"] h1 { line-height: 1.08; }
+#homePage h2 { font-size: var(--hp-h2); line-height: 1.3; }
+#homePage .hp-sub { margin: 22px 0 30px; max-width: 32em; font-size: 20px; line-height: 1.7; }
+#homePage .hp-actions { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+#homePage .hp-btn { min-height: 54px; padding: 12px 26px; border-radius: 6px; font-size: 18px; font-weight: 600; }
+#homePage .hp-btn-main { background: var(--hp-btn); color: #fff; }
+#homePage .hp-btn-main:hover { background: #0e3f2c; }
+#homePage .hp-btn-quiet { padding-inline: 0; color: var(--hp-green); }
+#homePage .hp-btn-quiet:hover { color: var(--hp-red); text-decoration: underline; }
+
+/* The opening verse, set like a manuscript page: matn in red, notes below */
+#homePage .hp-frame { padding: 7px; border: 2px solid var(--hp-green); background: var(--hp-paper); }
+#homePage .hp-frame-in { border: 1px solid var(--hp-green); }
+#homePage .hp-matn {
+  padding: 34px 16px 30px; text-align: center; font-family: "Amiri", serif; font-weight: 700;
+  font-size: clamp(27px, 3.1vw, 40px); line-height: 1.85; color: var(--hp-red);
+}
+#homePage .hp-notes { display: flex; flex-wrap: wrap; gap: 18px 32px; padding: 20px 24px 24px; border-top: 1px solid var(--hp-green); }
+#homePage .hp-notes > div { flex: 1 1 200px; }
+#homePage .hp-note-title { margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--hp-green); }
+#homePage .hp-note-text { font-size: 16px; line-height: 1.75; }
+#homePage .hp-irab { font-family: "Amiri", serif; font-size: 20px; line-height: 1.8; }
+#homePage figcaption { margin-top: 12px; font-size: 16px; color: var(--hp-muted); }
+
+/* Courses */
+#homePage .hp-courses { padding-block: clamp(48px, 6vw, 88px) 40px; }
+#homePage .hp-intro { margin: 8px 0 32px; font-size: 19px; color: var(--hp-muted); }
+#homePage .hp-science { display: flex; flex-wrap: wrap; gap: 4px 48px; padding-block: 18px; border-top: 1px solid var(--hp-line); }
+#homePage .hp-science h3 { flex: 1 1 220px; padding-top: 12px; font-size: var(--hp-h3); line-height: 1.4; }
+#homePage .hp-science ul { flex: 999 1 560px; min-width: 0; }
+#homePage .hp-course { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; width: 100%; padding: 14px 0; }
+#homePage .hp-course-main { flex: 1 1 300px; min-width: 0; }
+#homePage .hp-course-title, #homePage .hp-course-by, #homePage .hp-item-title, #homePage .hp-item-text { display: block; }
+#homePage .hp-course-title { font-size: 20px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+#homePage .hp-course-by { font-size: 16px; color: var(--hp-muted); }
+#homePage .hp-course-level { flex: 0 0 110px; font-size: 16px; color: var(--hp-muted); }
+#homePage .hp-course-count { flex: 0 0 120px; font-size: 16px; font-weight: 600; color: var(--hp-green); }
+#homePage .hp-course:hover .hp-course-title, #homePage .hp-item:hover .hp-item-title { color: var(--hp-red); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Library and practice */
+#homePage .hp-tools { display: flex; flex-wrap: wrap; gap: 48px 80px; padding-block: 24px clamp(48px, 6vw, 88px); }
+#homePage .hp-tools > section { flex: 1 1 340px; min-width: 0; }
+#homePage .hp-tools ul { margin-top: 12px; }
+#homePage .hp-item { width: 100%; padding: 14px 0; }
+#homePage .hp-item-title { font-size: 21px; font-weight: 600; line-height: 1.45; color: var(--hp-green); }
+#homePage .hp-item-text { font-size: 17px; color: var(--hp-muted); }
+
+/* Footer */
+#homePage .hp-foot { background: #14533b; color: #fff; }
+#homePage .hp-foot .hp-wrap { padding-block: 52px 36px; }
+#homePage .hp-ayah { text-align: center; font-family: "Amiri", serif; font-size: clamp(34px, 5vw, 60px); line-height: 1.7; }
+#homePage .hp-ayah-src { margin: 4px 0 44px; text-align: center; font-size: 17px; color: #d5e5dc; }
+#homePage .hp-foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 16px; color: #d5e5dc; }
+
+/* Way back from the full catalogue */
+#homeBackBar { display: none; }
+body.home-classic.layer-catalog #homeBackBar { display: block; padding: 14px 20px 0; text-align: center; }
+#homeBackBar button {
+  min-height: 44px; padding: 8px 18px; border: 1px solid #14533b; border-radius: 6px; background: #fff; color: #14533b;
+  font: 600 16px "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; cursor: pointer;
+}
+body.dark #homeBackBar button { background: #18261f; border-color: #8fd0b0; color: #8fd0b0; }
+
+@media (max-width: 1023px) {
+  #homePage .hp-search { flex: 1 1 100%; }
+  #homePage .search-results-dropdown { inset-inline: 0; min-width: 0; }
+}
+body.is-ios-native #homePage .hp-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+body.is-ios-native #homeBackBar { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
