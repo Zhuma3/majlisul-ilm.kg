@@ -20,11 +20,11 @@ const EXCLUDED_TOP_LEVEL = new Set([
   "package.json",
   "package-lock.json",
   "capacitor.config.json",
+  "wrangler.json",
   "IOS_APP_GUIDE.md",
   "README.md",
   "CLAUDE.md",
   ".claude",
-  "_headers",
 ]);
 
 function copyRecursive(src, dest) {

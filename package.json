@@ -6,6 +6,7 @@
   "scripts": {
     "build:azhar": "node scripts/build-azhar.mjs",
     "build:www": "node scripts/build-www.mjs",
+    "deploy:pages": "npx wrangler pages deploy www --project-name majlisul-ilm",
     "ios:sync": "npm run build:www && npx cap sync ios",
     "ios:copy": "npm run build:www && npx cap copy ios",
     "ios:open": "npx cap open ios",

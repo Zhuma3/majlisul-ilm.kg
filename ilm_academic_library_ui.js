@@ -95,6 +95,10 @@
         <span class="ilm-qt-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
         <span>أكاديمية الآجرومية</span>
       </button>
+      <button type="button" class="ilm-quick-tile ilm-quick-tile-azhar" id="ilmQuickAzharBtn">
+        <span class="ilm-qt-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-7h6v7"/><path d="M12 5V3"/></svg></span>
+        <span>مراجعة امتحانات الأزهر</span>
+      </button>
       <button type="button" class="ilm-quick-tile" id="ilmQuickLibBtn">
         <span class="ilm-qt-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span>
         <span>المكتبة العلمية (19)</span>
@@ -111,6 +115,9 @@
     };
     document.getElementById("ilmQuickAjurBtn").onclick = () => {
       openAjurumiyahModal();
+    };
+    document.getElementById("ilmQuickAzharBtn").onclick = () => {
+      openAzharExamModal();
     };
     document.getElementById("ilmQuickLibBtn").onclick = () => {
       isLibraryOpen = true;
