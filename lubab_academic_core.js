@@ -3449,6 +3449,16 @@ function resolveHashiyaTopicForLubabLesson(lessonId) {
   const les = typeof getLubabLessonData === "function" ? getLubabLessonData(num) : null;
   const textToScan = `${les ? (les.moduleTitleAr || "") + " " + (les.titleAr || "") : ""}`;
 
+  // Lessons 1-74 follow the videos, so the topic is decided by the lesson number
+  if (num >= 59 && num <= 74) return HANAFI_HASHIYA_TOPICS.hajj;
+  if (num >= 46 && num <= 53) return HANAFI_HASHIYA_TOPICS.zakah;
+  if (num >= 19 && num <= 45) return HANAFI_HASHIYA_TOPICS.salah;
+  if (num >= 10 && num <= 13) return HANAFI_HASHIYA_TOPICS.tayammum;
+  if (num >= 5 && num <= 9) return HANAFI_HASHIYA_TOPICS.ghusl;
+  if (num >= 1 && num <= 4) return HANAFI_HASHIYA_TOPICS.wudu;
+  // No excerpts yet for hayd and najasat (14-18) or fasting (54-58)
+  if ((num >= 14 && num <= 18) || (num >= 54 && num <= 58)) return null;
+
   if ((num >= 98 && num <= 100) || /كتاب الرهن/.test(textToScan)) {
     return HANAFI_HASHIYA_TOPICS.rahn;
   }
@@ -3464,16 +3474,6 @@ function resolveHashiyaTopicForLubabLesson(lessonId) {
   if ((num >= 75 && num <= 97) || /بيوع|بيع|خيار القبول|أثمان|سلم|صرف|ربا|مرابحة/.test(textToScan)) {
     return HANAFI_HASHIYA_TOPICS.buyu;
   }
-
-  // Lessons 1-74 follow the videos, so the topic is decided by the lesson number
-  if (num >= 59 && num <= 74) return HANAFI_HASHIYA_TOPICS.hajj;
-  if (num >= 46 && num <= 53) return HANAFI_HASHIYA_TOPICS.zakah;
-  if (num >= 19 && num <= 45) return HANAFI_HASHIYA_TOPICS.salah;
-  if (num >= 10 && num <= 13) return HANAFI_HASHIYA_TOPICS.tayammum;
-  if (num >= 5 && num <= 9) return HANAFI_HASHIYA_TOPICS.ghusl;
-  if (num >= 1 && num <= 4) return HANAFI_HASHIYA_TOPICS.wudu;
-  // No excerpts yet for hayd and najasat (14-18) or fasting (54-58)
-  if ((num >= 14 && num <= 18) || (num >= 54 && num <= 58)) return null;
 
   if (/حج|عمرة|إحرام|طواف|سعي|عرفة|هدي|إحصار/.test(textToScan)) {
     return HANAFI_HASHIYA_TOPICS.hajj;
