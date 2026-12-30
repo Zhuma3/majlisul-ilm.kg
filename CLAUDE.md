@@ -35,3 +35,5 @@
 ## Проверки
 
 Агенты в `.claude/agents/` только читают файлы: `content-checker` (уроки), `ui-reviewer` (интерфейс), `release-checker` (перед публикацией).
+
+Плагин `security-guidance` (`.claude/settings.json`) предупреждает об опасном коде и о ключах в коммитах. Проверки моделью в нём выключены (`ENABLE_CODE_SECURITY_REVIEW=0`), чтобы не тратить лимит.
