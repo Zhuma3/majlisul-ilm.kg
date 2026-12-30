@@ -701,7 +701,7 @@ body.dark-mode .lesson-select-label {
 
 @media (min-width: 1024px) {
   .hero .hero-actions {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
   }
 

@@ -374,6 +374,24 @@
       align-items: center;
       gap: 10px;
     }
+    /* Узкий экран: меню отдельной строкой с прокруткой, кнопки переносятся */
+    @media (max-width: 1080px) {
+      .header-inner { flex-wrap: wrap; }
+      .header-nav {
+        order: 3;
+        flex: 1 0 100%;
+        min-width: 0;
+        overflow-x: auto;
+      }
+      .nav-pill-link { white-space: nowrap; }
+      .header-actions { flex-wrap: wrap; }
+      .header-actions .btn { white-space: nowrap; }
+    }
+    @media (max-width: 680px) {
+      header.site-header { position: static; }
+      .header-inner { padding: 12px 16px; gap: 10px; }
+      .logo-seal { flex-shrink: 0; }
+    }
 
     /* ==========================================================================
        HERO BANNER: THE GATE OF ARISTOTELIAN & ISLAMIC LOGIC

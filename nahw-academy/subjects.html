@@ -666,9 +666,13 @@
       .subjects-grid.compact-mode {
         grid-template-columns: 1fr;
       }
-      .cta-btn {
-        padding: 8px 12px;
-        font-size: 0.78rem;
+      /* Не помещаются рядом с меню; ссылка на академию есть в меню */
+      .header-utils {
+        gap: 6px;
+      }
+      .header-utils .cta-btn,
+      #viewModeBtn {
+        display: none;
       }
     }
 
