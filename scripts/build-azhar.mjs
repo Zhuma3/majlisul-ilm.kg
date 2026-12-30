@@ -73,7 +73,19 @@ function buildIconAssets() {
 
 function renderTemplate({ css, js, inlineSvg, encodedUri, includeExternal }) {
   const externalHead = includeExternal
-    ? `  <link rel="manifest" href="./manifest.webmanifest" />
+    ? `  <link rel="canonical" href="https://majlisul-ilm.pages.dev/azhar-exam-prep/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="عِلْم" />
+  <meta property="og:locale" content="ar" />
+  <meta property="og:url" content="https://majlisul-ilm.pages.dev/azhar-exam-prep/" />
+  <meta property="og:title" content="منصة مراجعة امتحانات الأزهر — الفرقة الأولى شريعة إسلامية" />
+  <meta property="og:description" content="ملخصات وصواب وخطأ وبطاقات مراجعة ومحاكي امتحان وأسئلة مقالية للفرقة الأولى بكلية الشريعة الإسلامية." />
+  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="أكاديمية العلوم الشرعية والعقلية" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
