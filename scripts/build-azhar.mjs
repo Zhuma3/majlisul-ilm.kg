@@ -152,35 +152,35 @@ ${css}
           <a href="#sheets" class="nav-link" data-nav-route="sheets">
             <span class="icon-sheets"></span>
             <span>الدروس والملخصات</span>
-            <span class="nav-count" data-nav-count="sheets">41</span>
+            <span class="nav-count" data-nav-count="sheets">42</span>
           </a>
         </li>
         <li>
           <a href="#tf" class="nav-link" data-nav-route="tf">
             <span class="icon-tf"></span>
             <span>صواب وخطأ</span>
-            <span class="nav-count" data-nav-count="tf">64</span>
+            <span class="nav-count" data-nav-count="tf">67</span>
           </a>
         </li>
         <li>
           <a href="#cards" class="nav-link" data-nav-route="cards">
             <span class="icon-cards"></span>
             <span>البطاقات</span>
-            <span class="nav-count" data-nav-count="cards">101</span>
+            <span class="nav-count" data-nav-count="cards">104</span>
           </a>
         </li>
         <li>
           <a href="#quiz" class="nav-link" data-nav-route="quiz">
             <span class="icon-quiz"></span>
             <span>الاختبارات</span>
-            <span class="nav-count" data-nav-count="quiz">96</span>
+            <span class="nav-count" data-nav-count="quiz">100</span>
           </a>
         </li>
         <li>
           <a href="#essays" class="nav-link" data-nav-route="essays">
             <span class="icon-essays"></span>
             <span>المقالي</span>
-            <span class="nav-count" data-nav-count="essays">27</span>
+            <span class="nav-count" data-nav-count="essays">29</span>
           </a>
         </li>
         <li>
