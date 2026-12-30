@@ -1483,6 +1483,7 @@
     const saveStateAudit = await runSaveStateInterceptionAudit();
     const syntheticUserDataAudit = await runIsolatedSyntheticUserDataAudit();
     const liveFunctionalAudit = await runLiveApplicationFunctionalAudit();
+    if (window.IlmCourseText) await window.IlmCourseText.loadAll(); // the CP2 audit measures the book texts
     const cp2Audit = (typeof window !== "undefined" && window.IlmAcademicRepo)
       ? runCp2AcademicRepositoryAudit()
       : null;

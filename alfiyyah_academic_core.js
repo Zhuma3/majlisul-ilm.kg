@@ -564,11 +564,11 @@ window.renderAlfiyyahBottomMatnForLesson = renderAlfiyyahBottomMatnForLesson;
 
 // Enrich COURSES_VIDEO_DATA.alfiyyah.videos titles with verse range & topic while preserving lesson 1..133 and videoId
 (function enrichAlfiyyahVideoTitles() {
-  const corpus = getAlfiyyahCorpus();
-  if (!corpus || !Array.isArray(corpus.lessons)) return;
+  const lessonIndex = window.ALFIYYAH_LESSON_INDEX;
+  if (!Array.isArray(lessonIndex)) return;
   if (typeof COURSES_VIDEO_DATA !== "undefined" && COURSES_VIDEO_DATA.alfiyyah && Array.isArray(COURSES_VIDEO_DATA.alfiyyah.videos)) {
     COURSES_VIDEO_DATA.alfiyyah.videos.forEach((v, idx) => {
-      const l = corpus.lessons[idx];
+      const l = lessonIndex[idx];
       if (l) {
         const vRange = l.verseStart === l.verseEnd
           ? `البيت ${l.verseStart}`
@@ -676,7 +676,7 @@ window.renderAlfiyyahBottomMatnForLesson = renderAlfiyyahBottomMatnForLesson;
   if (typeof _prevGetLessonQuizQuestions === "function") {
     _global.getLessonQuizQuestions = function(course, lessonNum) {
       if (course && course.id === "alfiyyah") {
-        const l = getAlfiyyahLessonData(lessonNum);
+        const l = (window.ALFIYYAH_LESSON_INDEX || [])[Number(lessonNum) - 1];
         if (l && Array.isArray(l.questions) && l.questions.length >= 3) {
           return l.questions.slice(0, 3).map(q => ({
             q: q.q,

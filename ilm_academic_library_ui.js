@@ -2246,7 +2246,6 @@
     if (p.book.digital_corpus.has_local_corpus) {
       const range = p.book.digital_corpus.content_page_range || "1";
       const firstKey = range.split("-")[0];
-      const pg = window.IlmAcademicRepo.getLocalCorpusPageText(bookId, firstKey);
       corpusViewerHtml = `
         <div style="margin-top:14px; border-top:1px solid #d9cbb0; padding-top:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
@@ -2256,7 +2255,7 @@
               <button type="button" class="ilm-acad-btn" id="ilmCorpusLoadPageBtn">عرض الصفحة</button>
             </div>
           </div>
-          <div id="ilmCorpusViewerText" class="ilm-acad-corpus-box">${escHtml(pg ? pg.body : "")}${pg && pg.footnotes ? "\n\n--- الحاشية ---\n" + escHtml(pg.footnotes) : ""}</div>
+          <div id="ilmCorpusViewerText" class="ilm-acad-corpus-box"></div>
         </div>
       `;
     }
@@ -2287,12 +2286,25 @@
     }
     const loadBtn = document.getElementById("ilmCorpusLoadPageBtn");
     if (loadBtn) {
-      loadBtn.onclick = () => {
+      const box = document.getElementById("ilmCorpusViewerText");
+      const corpusCourseId = window.IlmCourseText.courseIdForVar(p.book.digital_corpus.global_var_name);
+      const showCorpusPage = async () => {
+        if (!window.IlmCourseText.isReady(corpusCourseId)) {
+          box.textContent = "⏳ جارٍ تحميل نص الكتاب…";
+          try {
+            await window.IlmCourseText.load(corpusCourseId);
+          } catch (e) {
+            box.textContent = "⚠️ تعذّر تحميل نص الكتاب. اضغط «عرض الصفحة» لإعادة المحاولة.";
+            return;
+          }
+          if (!box.isConnected) return; // another passport was opened meanwhile
+        }
         const key = document.getElementById("ilmCorpusPageInput").value.trim();
         const pg = window.IlmAcademicRepo.getLocalCorpusPageText(bookId, key);
-        const box = document.getElementById("ilmCorpusViewerText");
         box.textContent = pg ? (pg.body + (pg.footnotes ? "\n\n--- الحاشية ---\n" + pg.footnotes : "")) : "الصفحة غير موجودة في هذا النطاق.";
       };
+      loadBtn.onclick = showCorpusPage;
+      showCorpusPage();
     }
   }
 
