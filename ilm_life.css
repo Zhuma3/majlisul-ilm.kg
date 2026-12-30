@@ -1,0 +1,190 @@
+/* Живой слой интерфейса: розетка прогресса и отклик на действия.
+   Разметку страниц не меняет. Отключить: убрать ilm_life.css и ilm_life.js из index.html. */
+
+/* ---- Розетка прогресса в карточке «متابعة التعلم» ---- */
+body.layer-catalog .ilm-hero-continue-card {
+  position: relative;
+  overflow: hidden;
+}
+
+body.layer-catalog .ilm-hero-continue-card > :not(.ilm-rosette) {
+  position: relative;
+  z-index: 1;
+}
+
+.ilm-rosette {
+  position: absolute;
+  left: 34px;
+  bottom: 10px;
+  width: 164px;
+  height: 164px;
+  pointer-events: none;
+}
+
+.ilm-rosette svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ilm-rosette .r-line {
+  fill: none;
+  stroke: #e2c275;
+  stroke-opacity: 0.55;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.ilm-rosette .r-fill {
+  fill: #e2c275;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ilm-rosette .r-next {
+  stroke: #8fd0ad;
+  stroke-opacity: 1;
+  stroke-width: 1.4;
+}
+
+.ilm-rosette text {
+  fill: #f7f1e3;
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  text-anchor: middle;
+}
+
+.ilm-rosette .r-done { font-size: 23px; font-weight: 700; }
+.ilm-rosette .r-total { font-size: 13px; fill: #e2c275; }
+
+.ilm-rosette.is-drawing .r-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ilm-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 250ms);
+}
+
+@keyframes ilm-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (min-width: 640px) {
+  body.layer-catalog .ilm-hero-continue-card .ilm-hero-course-meta,
+  body.layer-catalog .ilm-hero-continue-card .ilm-hero-friendly-progress,
+  body.layer-catalog .ilm-hero-continue-card .focus-progress-top {
+    padding-left: 200px;
+  }
+}
+
+@media (max-width: 639px) {
+  .ilm-rosette {
+    left: -46px;
+    bottom: 52px;
+    width: 190px;
+    height: 190px;
+    opacity: 0.2;
+  }
+
+  .ilm-rosette text { display: none; }
+}
+
+/* ---- Девиз проступает справа налево, как под пером ---- */
+/* Запас сверху и снизу, чтобы маска не срезала огласовки */
+body .site-slogan.is-writing {
+  padding-block: 0.5em !important;
+  margin-block: -0.5em !important;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 55%);
+  mask-image: linear-gradient(to left, #000 45%, transparent 55%);
+  -webkit-mask-size: 230% 100%;
+  mask-size: 230% 100%;
+  animation: ilm-write 1.5s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes ilm-write {
+  from { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+  to { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+
+/* ---- Обложки курсов: узор раскрывается под рукой ---- */
+.ilm-course-cover {
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ilm-cover-calligraphy {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ilm-card-cta-footer span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .course-card-btn:hover .ilm-course-cover {
+    background-size: 118px 118px;
+    background-position: 26px 12px;
+  }
+
+  .course-card-btn:hover .ilm-cover-calligraphy { transform: translateY(-5px); }
+  .course-card-btn:hover .ilm-card-cta-footer span { transform: translateX(-6px); }
+}
+
+/* ---- Нажатие ощущается ---- */
+.btn:active,
+.faculty-pill:not([disabled]):active,
+.filter-pill:active,
+.ilm-mobile-dock-btn:active,
+body.layer-catalog .btn:active,
+body.layer-catalog .faculty-pill:not(.ilm-pill-soon):active {
+  transform: scale(0.96);
+}
+
+.course-card-btn:active { transform: scale(0.985); }
+
+.ilm-mobile-dock-icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.ilm-mobile-dock-btn.active .ilm-mobile-dock-icon { transform: translateY(-2px) scale(1.12); }
+
+/* ---- Лепестки при завершении урока ---- */
+.ilm-petal {
+  position: fixed;
+  z-index: 99999;
+  width: 11px;
+  height: 20px;
+  margin: -10px 0 0 -5.5px;
+  background: #d9a441;
+  clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%);
+  pointer-events: none;
+}
+
+/* ---- Смена темы расходится от кнопки ---- */
+html.ilm-theme-swap::view-transition-old(root),
+html.ilm-theme-swap::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-slogan.is-writing,
+  .ilm-rosette.is-drawing .r-line { animation: none; stroke-dashoffset: 0; -webkit-mask-image: none; mask-image: none; }
+
+  .ilm-rosette .r-fill,
+  .ilm-course-cover,
+  .ilm-cover-calligraphy,
+  .ilm-card-cta-footer span,
+  .ilm-mobile-dock-icon { transition: none; }
+
+  .course-card-btn:hover .ilm-cover-calligraphy,
+  .course-card-btn:hover .ilm-card-cta-footer span,
+  .btn:active,
+  .course-card-btn:active { transform: none; }
+}
+
+/* На телефоне ярлык не закрывает огласовки девиза */
+@media (max-width: 639px) {
+  body.layer-catalog .hero .badge-pill { margin-bottom: 16px !important; }
+}

@@ -22,6 +22,8 @@ const EXCLUDED_TOP_LEVEL = new Set([
   "capacitor.config.json",
   "IOS_APP_GUIDE.md",
   "README.md",
+  "CLAUDE.md",
+  ".claude",
   "_headers",
 ]);
 
