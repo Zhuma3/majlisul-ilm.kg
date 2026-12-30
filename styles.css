@@ -3089,6 +3089,12 @@ body.zen-mode .cinema-card {
   margin: 0;
 }
 
+@media (max-width: 680px) {
+  .academic-section-header {
+    flex-wrap: wrap;
+  }
+}
+
 .section-num {
   font-size: 0.95rem;
   font-weight: bold;
