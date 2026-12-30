@@ -1,6 +1,7 @@
 # Node & build outputs
 node_modules/
 www/
+.wrangler/
 
 # iOS / Xcode generated & local files
 ios/App/Pods/
