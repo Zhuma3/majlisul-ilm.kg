@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YouTube</title>
+<style>html,body,iframe{margin:0;width:100%;height:100%;border:0;background:#000;overflow:hidden;display:block}</style>
+</head>
+<body>
+<script>
+/* Served at /embed/* (see _redirects). Shows the YouTube player to the iPhone app from an https page
+   and passes the player's messages both ways, so the app's YT.Player API keeps working. */
+(function () {
+  const APP_ORIGIN = "capacitor://majlisul-ilm.kg";
+  const YT_ORIGIN = "https://www.youtube.com";
+  const id = location.pathname.split("/").filter(Boolean)[1] || "";
+  if (!/^[\w-]{1,64}$/.test(id)) return;
+
+  const params = new URLSearchParams(location.search);
+  params.set("origin", location.origin);
+  params.delete("widget_referrer");
+
+  const frame = document.createElement("iframe");
+  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.src = YT_ORIGIN + "/embed/" + id + "?" + params;
+
+  window.addEventListener("message", function (ev) {
+    if (ev.source === window.parent && ev.origin === APP_ORIGIN) {
+      frame.contentWindow.postMessage(ev.data, YT_ORIGIN);
+    } else if (ev.source === frame.contentWindow && ev.origin === YT_ORIGIN && window.parent !== window) {
+      window.parent.postMessage(ev.data, APP_ORIGIN);
+    }
+  });
+  document.body.appendChild(frame);
+})();
+</script>
+</body>
+</html>

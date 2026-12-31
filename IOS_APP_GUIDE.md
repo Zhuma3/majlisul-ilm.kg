@@ -12,6 +12,12 @@ This repository includes a native **Capacitor iOS** project (`ios/`) that bundle
    ```
    *(or via Homebrew: `brew install cocoapods`)*
 
+## Without a Terminal
+
+Run the **iOS Capacitor Build Check** workflow (Actions tab), download the `majlisul-ilm-iphone` artifact and unzip it. It already contains CocoaPods and the web files: open `ios/App/App.xcworkspace`, choose your Team and press Run.
+
+YouTube videos and the hadith/Quran search in the app go through the published site (`yt_embed.html`, `_redirects`, `functions/api/_middleware.js`), so those files must be deployed.
+
 ## First-Time Setup & Run on iPhone / Simulator
 
 Clone or pull this repository on your Mac, then run:

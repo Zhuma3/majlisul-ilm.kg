@@ -1487,6 +1487,12 @@ window.ytPlayer = null;
 window.ytApiReady = false;
 let fallbackMode = false;
 
+// In the iPhone app pages have no https Referer, and YouTube then refuses to play (error 153).
+// The app therefore loads the player through /embed/ on the published site (yt_embed.html).
+const YT_APP_HOST = "https://majlisul-ilm.pages.dev";
+const IS_NATIVE_APP = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+const YT_HOST = IS_NATIVE_APP ? YT_APP_HOST : "https://www.youtube.com";
+
 function buildDirectEmbedUrl(course, lessonNum, autoplay, startSec = 0) {
   const meta = getLessonMetaForCourse(course, lessonNum);
   const startParam = startSec > 0 ? { start: String(Math.floor(startSec)) } : {};
@@ -1498,7 +1504,7 @@ function buildDirectEmbedUrl(course, lessonNum, autoplay, startSec = 0) {
       autoplay: autoplay ? "1" : "0",
       ...startParam
     });
-    return `https://www.youtube.com/embed/${meta.videoId}?${params.toString()}`;
+    return `${YT_HOST}/embed/${meta.videoId}?${params.toString()}`;
   } else {
     const playlistIdx = course.reverseIndex
       ? Math.max(0, (Number(course.totalLessons) || 1) - lessonNum)
@@ -1512,7 +1518,7 @@ function buildDirectEmbedUrl(course, lessonNum, autoplay, startSec = 0) {
       autoplay: autoplay ? "1" : "0",
       ...startParam
     });
-    return `https://www.youtube.com/embed/videoseries?${params.toString()}`;
+    return `${YT_HOST}/embed/videoseries?${params.toString()}`;
   }
 }
 
@@ -1735,6 +1741,7 @@ function initYouTubeEmbed() {
       config.playerVars.list = activeInitCourse.playlistId;
       config.playerVars.listType = "playlist";
     }
+    if (IS_NATIVE_APP) config.host = YT_HOST;
     ytPlayer = new YT.Player("ytPlayer", config);
     window.ytPlayer = ytPlayer;
     window.ytApiReady = true;

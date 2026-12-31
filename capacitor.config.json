@@ -6,6 +6,7 @@
     "hostname": "majlisul-ilm.kg",
     "iosScheme": "capacitor",
     "allowNavigation": [
+      "majlisul-ilm.pages.dev",
       "*.youtube.com",
       "youtube.com",
       "*.youtube-nocookie.com",

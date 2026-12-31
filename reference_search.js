@@ -60,10 +60,13 @@
     section.classList.add("hidden");
   });
 
+  // The iPhone app has no server of its own, so it asks the published site.
+  const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://majlisul-ilm.pages.dev" : "";
+
   async function quranFetch(path) {
     let response;
     try {
-      response = await fetch(path);
+      response = await fetch(API_BASE + path);
     } catch (error) {
       response = null;
     }
@@ -227,7 +230,7 @@
     sunnahResults.innerHTML = "";
 
     try {
-      const response = await fetch(`/api/sunnah/collection?collection=${encodeURIComponent(collection)}&number=${encodeURIComponent(number)}`);
+      const response = await fetch(`${API_BASE}/api/sunnah/collection?collection=${encodeURIComponent(collection)}&number=${encodeURIComponent(number)}`);
       if (response.status === 503 || response.status === 404) {
         const url = `https://sunnah.com/${collection}:${number}`;
         sunnahResults.innerHTML = `<div class="ilm-reference-empty">المفتاح السري غير مُعدّ للـ API. افتح السجل الأصلية مباشرةً من <a href="${url}" target="_blank" rel="noopener noreferrer">Sunnah.com (${escapeHtml(number)})</a>.</div>`;
@@ -268,7 +271,7 @@
     dorarResults.innerHTML = "";
 
     try {
-      const response = await fetch(`/api/dorar?q=${encodeURIComponent(query)}&limit=10`);
+      const response = await fetch(`${API_BASE}/api/dorar?q=${encodeURIComponent(query)}&limit=10`);
       const payload = await response.json().catch(() => ({}));
       if (response.status === 404 || (response.status === 503 && payload.error === "token_missing")) {
         dorarResults.innerHTML = `<div class="ilm-reference-empty">خدمة الدرر السنية تحتاج توكنًا خاصًا لمؤسسة موسوعة الدرر السنية. <a href="https://dorar.net/api-services/request" target="_blank" rel="noopener noreferrer">طلب الوصول الرسمي</a>.</div>`;
