@@ -5,6 +5,7 @@
   "description": "iOS app wrapper (Capacitor) for عِلْم — أكاديمية العلوم الشرعية والعقلية (majlisul-ilm.kg)",
   "scripts": {
     "build:alfiyyah": "node scripts/build-alfiyyah-index.mjs",
+    "build:lessons": "node scripts/build-lesson-pages.mjs",
     "build:azhar": "node scripts/build-azhar.mjs",
     "build:www": "node scripts/build-www.mjs",
     "ios:sync": "npm run build:www && npx cap sync ios",
