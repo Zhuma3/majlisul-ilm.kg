@@ -2653,6 +2653,50 @@ function getLubabMaxPage() {
   return 904;
 }
 
+// Russian translation of the book, one file per volume, loaded only when a page is opened
+const LUBAB_RU_VOLUMES = {
+  1: { file: "lubab_book_ru_1.js?v=5", global: "LUBAB_BOOK_RU_1" },
+  2: { file: "lubab_book_ru_2.js?v=4", global: "LUBAB_BOOK_RU_2" }
+};
+const lubabRuLoading = {};
+
+function loadLubabRuVolume(volume) {
+  const cfg = LUBAB_RU_VOLUMES[volume];
+  if (!cfg) return Promise.resolve(null);
+  if (window[cfg.global]) return Promise.resolve(window[cfg.global]);
+  if (!lubabRuLoading[volume]) {
+    lubabRuLoading[volume] = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = cfg.file;
+      s.onload = () => resolve(window[cfg.global] || null);
+      s.onerror = () => { delete lubabRuLoading[volume]; s.remove(); resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+  return lubabRuLoading[volume];
+}
+
+function formatLubabRuPage(page) {
+  const paragraphs = (text, format) => text.split("\n").map(line => `<p>${format(line)}</p>`).join("");
+  const sharh = line => escapeHtml(line).replace(/\*([^*]+)\*/g, `<strong class="lubab-matn-cite">$1</strong>`);
+  return `
+    <details class="lubab-ru-page" lang="ru" dir="ltr" open>
+      <summary>Русский перевод страницы</summary>
+      ${page.matn ? `<div class="lubab-ru-matn"><span class="lubab-matn-badge">Матн аль-Кудури</span>${paragraphs(page.matn, escapeHtml)}</div>` : ""}
+      ${page.sharh ? `<div class="lubab-ru-sharh"><span class="lubab-ru-label">Шарх аль-Майдани</span>${paragraphs(page.sharh, sharh)}</div>` : ""}
+      ${page.note ? `<p class="lubab-ru-note"><strong>Замечание переводчика:</strong> ${escapeHtml(page.note)}</p>` : ""}
+      <p class="lubab-ru-note">Перевод сделан для сайта, учитель ханафитского фикха его ещё не проверил. В квадратных скобках вставки переводчика.</p>
+    </details>`;
+}
+
+function renderLubabRuPage(pageNum) {
+  loadLubabRuVolume(getLubabPageMeta(pageNum).v).then(pages => {
+    const slot = document.getElementById("lubabRuPageSlot");
+    if (!slot || slot.dataset.page !== String(pageNum) || !pages || !pages[pageNum]) return;
+    slot.innerHTML = formatLubabRuPage(pages[pageNum]);
+  });
+}
+
 function renderLubabBookPage(pageNum) {
   const maxEmbeddedPage = getLubabMaxPage();
   const parsedPage = parseInt(pageNum, 10) || 4;
@@ -2701,7 +2745,7 @@ function renderLubabBookPage(pageNum) {
   const textContainer = document.getElementById("bookPageTextContent");
   if (textContainer) {
     const rawText = (typeof LUBAB_BOOK_PAGES !== "undefined" && LUBAB_BOOK_PAGES[String(pageNum)]) || "";
-    textContainer.innerHTML = formatLubabPageText(rawText);
+    textContainer.innerHTML = `${formatLubabPageText(rawText)}<div id="lubabRuPageSlot" data-page="${pageNum}"></div>`;
 
     textContainer.innerHTML += `
       <div class="lubab-page-source-bar">
@@ -2718,6 +2762,7 @@ function renderLubabBookPage(pageNum) {
         </div>
       </div>
     `;
+    renderLubabRuPage(pageNum);
   }
 }
 

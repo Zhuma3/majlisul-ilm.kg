@@ -25,6 +25,7 @@
 - `azhar-exam-prep/index.html` собирается командой `npm run build:azhar`. Правь исходники в `azhar-exam-prep/js` и `css`, затем собирай.
 - `alfiyyah_index_data.js` собирается из `alfiyyah_book_data.js` командой `npm run build:alfiyyah`. Изменил книгу — собери индекс заново и увеличь `?v=` у индекса в `index.html` и у книги в `alfiyyah_academic_core.js`.
 - Уроки «аль-Любаб» 1–75 и 118–271 лежат в `lubab_lessons_1_74.js` и `lubab_lessons_118_271.js`. После правки запусти `node scripts/check-lubab-lessons.mjs`: он сверяет каждую цитату со страницей `lubab_book_data.js`.
+- Русский перевод книги «аль-Любаб» лежит по томам в `lubab_book_ru_N.js`, ключ = номер страницы Shamela. Правила оформления в начале файла. Изменил том — увеличь его `?v=` в `LUBAB_RU_VOLUMES` в `lubab_academic_core.js`.
 - `lesson/**/*.html` и `sitemap.xml` собирает `npm run build:lessons`, руками не правь. Запускай после правки названий или тем уроков; для «Альфии» сначала `npm run build:alfiyyah`.
 - `www/` создаёт `npm run build:www`, руками не правь. Новые служебные файлы в корне добавляй в `EXCLUDED_TOP_LEVEL` в `scripts/build-www.mjs`.
 - Ключи API не помещай в код для браузера: внешние запросы с ключом идут через `functions/api/`.
