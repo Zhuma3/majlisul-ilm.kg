@@ -66,7 +66,19 @@ function lessonInfo(course, video) {
   }
 }
 
-function layout({ url, title, description, body }) {
+// Длительность "1:00:23" или "49:13" в ISO 8601: PT1H0M23S.
+const isoDuration = d => {
+  const [s, m, h = 0] = d.split(":").map(Number).reverse();
+  return `PT${h ? `${h}H` : ""}${m}M${s}S`;
+};
+// Организация, которая ведёт сайт; та же запись стоит у курсов как provider.
+const PROVIDER = { "@type": "EducationalOrganization", name: "أكاديمية العلوم الشرعية والعقلية", url: `${SITE}/` };
+const breadcrumbs = items => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([url, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + url }))
+});
+
+function layout({ url, title, description, body, graph }) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -86,6 +98,7 @@ function layout({ url, title, description, body }) {
   <meta name="theme-color" content="#1f4d3a" />
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
   <link rel="stylesheet" href="/lesson/lesson.css?v=1" />
+  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
 ${body}
@@ -110,11 +123,19 @@ for (const course of courses) {
   counts[course.id] = withPage.length;
   const shared = id => course.videos.filter(v => v.videoId === id).length > 1;
 
+  const inLanguage = cyr(course.instructor) ? "ky" : "ar";
+  const courseRef = { "@type": "Course", "@id": `${SITE}${base}#course`, name: course.title, url: SITE + base };
+  const courseDescription = `فهرس دروس «${course.title}» (${course.instructor}): عدد الدروس المرئية ${lessons.length}.`;
+
   urls.push(base);
   files.set(`${course.id}/index.html`, layout({
     url: base,
     title: `${course.title} — فهرس الدروس | عِلْم`,
-    description: `فهرس دروس «${course.title}» (${course.instructor}): عدد الدروس المرئية ${lessons.length}.`,
+    description: courseDescription,
+    graph: [
+      { ...courseRef, description: courseDescription, inLanguage, provider: PROVIDER },
+      breadcrumbs([HOME, INDEX, [base, course.title]])
+    ],
     body: `<main>
 ${crumbs([HOME, INDEX])}
 <h1${langAttr(course.title)}>${esc(course.title)}</h1>
@@ -137,6 +158,18 @@ ${lessons.map(l => {
       url,
       title: `${l.topic} — ${course.title}، الدرس ${l.n} | عِلْم`,
       description: `الدرس ${l.n} من «${course.title}»: ${l.topic}. ${course.instructor}.`,
+      graph: [
+        {
+          "@type": "LearningResource",
+          name: l.topic,
+          url: SITE + url,
+          inLanguage,
+          position: l.n,
+          ...(l.video.duration && !shared(l.video.videoId) ? { timeRequired: isoDuration(l.video.duration) } : {}),
+          isPartOf: courseRef
+        },
+        breadcrumbs([HOME, INDEX, [base, course.title], [url, l.topic]])
+      ],
       body: `<main>
 ${crumbs([HOME, INDEX, [base, course.title]])}
 <h1>${esc(l.topic)}</h1>
@@ -161,6 +194,13 @@ ${l.objectives.map(o => `<li>${esc(o.ar)}${o.ru ? `<span class="ru" lang="ru" di
 files.set("index.html", layout({
   url: "/lesson/",
   title: "فهرس الدروس | أكاديمية العلوم الشرعية والعقلية",
+  graph: [
+    {
+      "@type": "ItemList",
+      itemListElement: courses.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `${SITE}/lesson/${c.id}/` }))
+    },
+    breadcrumbs([HOME, INDEX])
+  ],
   description: `فهرس المقررات المرئية: ${courses.map(c => c.title.split("|")[0].trim()).join("، ")}.`,
   body: `<main>
 ${crumbs([HOME])}

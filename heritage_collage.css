@@ -157,7 +157,7 @@ body {
   transform: rotate(-6deg);
 }
 
-.hero h1 {
+.hero #courseMainTitle {
   font-family: 'Amiri', serif;
   color: #fbf5e6;
   text-shadow: 0 3px 12px rgba(7, 22, 16, 0.65);
@@ -778,6 +778,10 @@ body.layer-catalog .site-slogan {
   display: block;
 }
 
+/* Название сайта — единственный h1: на главной видно его, внутри курса — раздел и название курса. */
+body.layer-course .site-name-pill,
+body.layer-lesson .site-name-pill,
+body.layer-catalog #courseBadgePill,
 body.layer-catalog #courseMainTitle,
 body.layer-catalog #courseSubtitle {
   display: none !important;
