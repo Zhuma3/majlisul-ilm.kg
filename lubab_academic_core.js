@@ -2657,7 +2657,8 @@ function getLubabMaxPage() {
 const LUBAB_RU_VOLUMES = {
   1: { file: "lubab_book_ru_1.js?v=5", global: "LUBAB_BOOK_RU_1" },
   2: { file: "lubab_book_ru_2.js?v=5", global: "LUBAB_BOOK_RU_2" },
-  3: { file: "lubab_book_ru_3.js?v=2", global: "LUBAB_BOOK_RU_3" }
+  3: { file: "lubab_book_ru_3.js?v=2", global: "LUBAB_BOOK_RU_3" },
+  4: { file: "lubab_book_ru_4.js?v=1", global: "LUBAB_BOOK_RU_4" }
 };
 const lubabRuLoading = {};
 
