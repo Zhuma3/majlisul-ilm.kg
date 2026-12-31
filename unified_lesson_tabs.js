@@ -347,11 +347,13 @@
       }
     }
 
-    if (cid === "fiqh" && typeof LUBAB_30_LESSONS !== "undefined") {
-      const lesson = LUBAB_30_LESSONS[String(n)];
+    if (cid === "fiqh") {
+      const lesson = (typeof getLubabLessonData === "function")
+        ? getLubabLessonData(n)
+        : ((typeof LUBAB_30_LESSONS !== "undefined") ? LUBAB_30_LESSONS[String(n)] : null);
       if (lesson) {
         return {
-          badge: `⚖️ متن مختصر القدوري • ${lesson.moduleTitleAr || "الفقه الحنفي"} (ص ${lesson.startPage}–${lesson.endPage})`,
+          badge: `⚖️ متن مختصر القدوري • ${lesson.moduleTitleAr || "الفقه الحنفي"} (${lesson.pagesDisplay || `ص ${lesson.startPage}–${lesson.endPage}`})`,
           title: lesson.titleAr || `الدرس ${n}`,
           html: `<div class="matn-prose-block">${lesson.matnExcerpt || "متن القدوري المقرر لهذا الدرس."}</div>`
         };

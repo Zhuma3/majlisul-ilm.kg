@@ -5025,64 +5025,104 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
+function toArabicDigits(num) {
+  return String(num).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+}
+
+function getLubabPageMeta(pageNum) {
+  const key = String(pageNum);
+  if (typeof LUBAB_BOOK_PAGE_META !== "undefined" && LUBAB_BOOK_PAGE_META && LUBAB_BOOK_PAGE_META[key]) {
+    return LUBAB_BOOK_PAGE_META[key];
+  }
+  const n = parseInt(pageNum, 10) || 1;
+  if (n <= 226) return { v: 1, p: n === 1 ? 1 : n + 1 };
+  if (n <= 458) return { v: 2, p: n - 224 };
+  if (n <= 693) return { v: 3, p: n - 456 };
+  return { v: 4, p: n - 691 };
+}
+
+function formatLubabPageMetaLabel(pageNum) {
+  const meta = getLubabPageMeta(pageNum);
+  return `ج ${toArabicDigits(meta.v)}، ص ${toArabicDigits(meta.p)}`;
+}
+
 function getLubabLessonData(lessonId) {
   const idStr = String(lessonId);
+  const mapped = (typeof LUBAB_LESSON_PAGE_MAP !== "undefined" && LUBAB_LESSON_PAGE_MAP) ? LUBAB_LESSON_PAGE_MAP[idStr] : null;
   if (LUBAB_30_LESSONS[idStr]) {
-    return LUBAB_30_LESSONS[idStr];
-  }
-
-  // Fallback for lessons > 30 from FIQH_SECTIONS:
-  const num = parseInt(lessonId) || 1;
-  let modTitle = "أبواب الفقه الحنفي";
-  let modRu = "Разделы ханафитского фикха";
-  if (num <= 25) {
-    modTitle = "كتاب الطهارات وأبواب الصلاة";
-    modRu = "Очищение и молитва";
-  } else if (num <= 50) {
-    modTitle = "أبواب الصلاة والجنائز والزكاة والصوم";
-    modRu = "Молитва, джаназа, закят и пост";
-  } else if (num <= 75) {
-    modTitle = "كتاب الحج والأيمان والنذور والجهاد";
-    modRu = "Хадж, клятвы, обеты и джихад";
-  } else {
-    modTitle = "كتاب البيوع والمعاملات والنكاح والفرائض";
-    modRu = "Торговля, брак и наследство";
-  }
-
-  let lessonTitleAr = `الدرس ${num}: مسائل فقهية من اللباب في شرح الكتاب`;
-  if (typeof COURSES_VIDEO_DATA !== "undefined" && COURSES_VIDEO_DATA.fiqh && COURSES_VIDEO_DATA.fiqh.videos) {
-    const v = COURSES_VIDEO_DATA.fiqh.videos.find(x => x.lesson === num);
-    if (v && v.title) {
-      lessonTitleAr = v.title;
+    const base = LUBAB_30_LESSONS[idStr];
+    if (mapped) {
+      const sp = mapped.startPage || base.startPage;
+      const ep = mapped.endPage || base.endPage;
+      const numId = parseInt(lessonId, 10) || 1;
+      if (numId <= 30) {
+        return Object.assign({}, base, {
+          titleAr: mapped.titleAr || base.titleAr,
+          moduleTitleAr: mapped.moduleTitleAr || base.moduleTitleAr,
+          moduleTitleRu: mapped.moduleTitleRu || base.moduleTitleRu,
+          matnExcerpt: mapped.matnExcerpt || base.matnExcerpt,
+          startPage: sp,
+          endPage: ep,
+          pagesDisplay: mapped.pagesDisplay,
+          shamelaUrl: `https://shamela.ws/book/21496/${sp}`,
+          turathUrl: `https://app.turath.io/book/21496?page=${sp}`
+        });
+      }
+      return Object.assign({}, base, {
+        startPage: sp,
+        endPage: ep,
+        pagesDisplay: base.pagesDisplay || mapped.pagesDisplay,
+        shamelaUrl: base.shamelaUrl || `https://shamela.ws/book/21496/${sp}`,
+        turathUrl: base.turathUrl || `https://app.turath.io/book/21496?page=${sp}`
+      });
     }
+    return base;
   }
+
+  // Exact mapped data for all remaining lessons (31..75, 118..271) — no fake modulo fallback
+  const num = parseInt(lessonId, 10) || 1;
+  const sp = (mapped && mapped.startPage) || 4;
+  const ep = (mapped && mapped.endPage) || sp;
+  const modTitle = (mapped && mapped.moduleTitleAr) || "أبواب الفقه الحنفي";
+  const modRu = (mapped && mapped.moduleTitleRu) || "Разделы ханафитского фикха";
+  const pagesDisplay = (mapped && mapped.pagesDisplay) || `${formatLubabPageMetaLabel(sp)} (الشاملة ${toArabicDigits(sp)})`;
+
+  let lessonTitleAr = (mapped && mapped.titleAr) || `الدرس ${num}: مسائل فقهية من اللباب في شرح الكتاب`;
+  if (!mapped && typeof COURSES_VIDEO_DATA !== "undefined" && COURSES_VIDEO_DATA.fiqh && COURSES_VIDEO_DATA.fiqh.videos) {
+    const v = COURSES_VIDEO_DATA.fiqh.videos.find(x => x.lesson === num);
+    if (v && v.title) lessonTitleAr = v.title;
+  }
+
+  const realExcerpt = (mapped && mapped.matnExcerpt) ||
+    ((typeof LUBAB_BOOK_PAGES !== "undefined" && LUBAB_BOOK_PAGES[String(sp)]) ? String(LUBAB_BOOK_PAGES[String(sp)]).split("ــ")[0].trim().slice(0, 360) : "مسائل كتاب اللباب في شرح الكتاب للإمام الميداني على مختصر القدوري في الفقه الحنفي.");
 
   return {
     id: num,
-    module: Math.ceil(num / 25),
+    module: getLubabPageMeta(sp).v,
     moduleTitleAr: modTitle,
     moduleTitleRu: modRu,
     titleAr: lessonTitleAr,
-    titleRu: `Урок ${num}: Разбор книги «Аль-Любаб фи шарх аль-Китаб»`,
-    startPage: Math.min(83, Math.max(1, (num * 3) % 83 + 1)),
-    endPage: Math.min(83, Math.max(1, (num * 3) % 83 + 4)),
+    titleRu: `Урок ${num}: ${modRu} — «Аль-Любаб фи шарх аль-Китаб»`,
+    startPage: sp,
+    endPage: ep,
+    pagesDisplay: pagesDisplay,
     objectives: [
-      { ar: "ضبط المسائل الفقهية وتحرير أدلتها النقلية والعقلية", ru: "Изучение фикх-вопросов и их доказательств" },
-      { ar: "التمييز بين الفرض والواجب والسنة على مذهب أبي حنيفة", ru: "Различение фарда, ваджиба и сунны по Абу Ханифе" }
+      { ar: `مطالعة نص «${modTitle}» ومراجعة عبارة مختصر القدوري وشرح الميداني (${pagesDisplay})`, ru: `Чтение раздела «${modRu}» по «Мухтасар аль-Кудури» и «Аль-Любаб»` },
+      { ar: "التمييز بين الفرض والواجب والسنة والمذهب المعتمد للفتوى عند أئمة الحنفية", ru: "Различение фарда, ваджиба, сунны и принятого мнения ханафитской школы" }
     ],
     sections: [
-      { titleAr: "1. تفكيك عبارة متن القدوري وشرح الميداني", titleRu: "1. Разбор текста Кудури и комментария Мейдани" }
+      { titleAr: `1. قراءة متن القدوري وشرح الميداني: ${pagesDisplay}`, titleRu: "1. Чтение текста Кудури и комментария Мейдани" }
     ],
     keyRules: [
       {
-        verse: "«اللباب في شرح الكتاب» للعلامة الميداني الحنفي على مختصر القدوري.",
+        verse: `«${modTitle}» — اللباب في شرح الكتاب (${pagesDisplay}).`,
         rule: "العبرة في الفتوى بالمذهب المعتمد والمشهور عند كبار أئمة الحنفية.",
         ru: "Фетва выносится по признанному мнению ханафитской школы."
       }
     ],
-    matnExcerpt: "مسائل كتاب اللباب في شرح الكتاب للإمام الميداني على مختصر القدوري في الفقه الحنفي.",
-    shamelaUrl: "https://shamela.ws/book/21496/1",
-    turathUrl: "https://app.turath.io/book/21496?page=1",
+    matnExcerpt: realExcerpt,
+    shamelaUrl: `https://shamela.ws/book/21496/${sp}`,
+    turathUrl: `https://app.turath.io/book/21496?page=${sp}`,
     quiz: []
   };
 }
@@ -5136,37 +5176,35 @@ function getLubabMaxPage() {
     const keys = Object.keys(LUBAB_BOOK_PAGES).map(Number).filter(n => !isNaN(n));
     if (keys.length > 0) return Math.max(...keys);
   }
-  return 83;
+  return 904;
 }
 
 function renderLubabBookPage(pageNum) {
   const maxEmbeddedPage = getLubabMaxPage();
   const parsedPage = parseInt(pageNum, 10) || 4;
-  const les = typeof getLubabLessonData === "function" ? getLubabLessonData(currentLubabLessonId) : null;
-  const isExternalVolPage = parsedPage > maxEmbeddedPage;
-  pageNum = isExternalVolPage ? parsedPage : Math.max(1, Math.min(maxEmbeddedPage, parsedPage));
+  pageNum = Math.max(1, Math.min(maxEmbeddedPage, parsedPage));
   currentLubabPage = pageNum;
+  const pageMeta = getLubabPageMeta(pageNum);
+  const volLabel = formatLubabPageMetaLabel(pageNum);
 
   const printedEl = document.getElementById("bookPrintedPageNum");
-  if (printedEl) printedEl.textContent = String(pageNum);
+  if (printedEl) printedEl.textContent = `${pageMeta.p} (${volLabel})`;
   const pdfEl = document.getElementById("bookPdfPageNum");
   if (pdfEl) pdfEl.textContent = String(pageNum);
 
   const headNum = document.getElementById("bookPageHeadNumber");
-  if (headNum) headNum.textContent = `ص ${pageNum}`;
+  if (headNum) headNum.textContent = `${volLabel} (الشاملة ${pageNum})`;
   const footNum = document.getElementById("bookPageFootNumber");
-  if (footNum) footNum.textContent = `— ${pageNum} —`;
+  if (footNum) footNum.textContent = `— ${volLabel} • ص ${pageNum} —`;
   const pageInd = document.getElementById("bookPageIndicator");
   if (pageInd) {
-    pageInd.innerHTML = isExternalVolPage
-      ? `📖 الصفحة في الشاملة وتراث: <strong id="bookPrintedPageNum">${pageNum}</strong> (${escapeHtml((les && les.pagesDisplay) || "الجزء الثاني")}) &nbsp;|&nbsp; ملف الحفظ المحلّي: <strong id="bookPdfPageNum">${pageNum}</strong>`
-      : `📖 الصفحة المطبوعة: <strong id="bookPrintedPageNum">${pageNum}</strong> من ${maxEmbeddedPage} &nbsp;|&nbsp; PDF: <strong id="bookPdfPageNum">${pageNum}</strong>`;
+    pageInd.innerHTML = `📖 <strong>${volLabel}</strong> &nbsp;|&nbsp; الشاملة وتراث: <strong id="bookPrintedPageNum">${pageNum}</strong> من ${maxEmbeddedPage} &nbsp;|&nbsp; <strong id="bookPdfPageNum" style="display:none">${pageNum}</strong>`;
   }
 
   const prevBtn = document.getElementById("bookPrevPageBtn");
   const nextBtn = document.getElementById("bookNextPageBtn");
   if (prevBtn) prevBtn.disabled = (pageNum <= 1);
-  if (nextBtn) nextBtn.disabled = isExternalVolPage ? (les && les.endPage ? pageNum >= les.endPage : true) : (pageNum >= maxEmbeddedPage);
+  if (nextBtn) nextBtn.disabled = (pageNum >= maxEmbeddedPage);
 
   if (typeof renderLubabLessonPageChips === "function") {
     renderLubabLessonPageChips(currentLubabLessonId);
@@ -5174,7 +5212,7 @@ function renderLubabBookPage(pageNum) {
 
   const runningHeader = document.querySelector(".book-running-header-title");
   if (runningHeader) {
-    runningHeader.textContent = "كتاب اللباب في شرح الكتاب — العلامة عبد الغني الميداني الحنفي (شرح مختصر القدوري)";
+    runningHeader.textContent = "كتاب اللباب في شرح الكتاب — العلامة عبد الغني الميداني الحنفي (الأجزاء ١ – ٤ كاملةً)";
   }
   const runningFooter = document.querySelector(".book-running-footer-edition");
   if (runningFooter) {
@@ -5182,31 +5220,19 @@ function renderLubabBookPage(pageNum) {
   }
 
   const select = document.getElementById("bookPageSelect");
-  if (select && !isExternalVolPage && select.value !== String(pageNum)) {
+  if (select && select.value !== String(pageNum)) {
     select.value = String(pageNum);
   }
 
   const textContainer = document.getElementById("bookPageTextContent");
   if (textContainer) {
-    const rawText = (!isExternalVolPage && typeof LUBAB_BOOK_PAGES !== "undefined" && LUBAB_BOOK_PAGES[String(pageNum)]) || "";
-    if (rawText) {
-      textContainer.innerHTML = formatLubabPageText(rawText);
-    } else if (isExternalVolPage && les && les.matnExcerpt) {
-      textContainer.innerHTML = `
-        <div class="lubab-matn-block" dir="rtl">
-          <span class="lubab-matn-badge">متن القدوري وشرح اللباب (${escapeHtml(les.pagesDisplay || `ص ${pageNum}`)})</span>
-          <div class="lubab-matn-text">${escapeHtml(les.matnExcerpt)}</div>
-        </div>
-        <p class="lubab-sharh-p" dir="rtl">النص التفصيلي الكامل لصفحات الجزء الثاني من «اللباب في شرح الكتاب» (ص ${pageNum}) متاحٌ مباشرةً عبر روابط المكتبة الشاملة ومنصة تراث أدناه.</p>
-      `;
-    } else {
-      textContainer.innerHTML = formatLubabPageText(rawText);
-    }
+    const rawText = (typeof LUBAB_BOOK_PAGES !== "undefined" && LUBAB_BOOK_PAGES[String(pageNum)]) || "";
+    textContainer.innerHTML = formatLubabPageText(rawText);
 
     textContainer.innerHTML += `
       <div class="lubab-page-source-bar">
         <div class="source-bar-info">
-          <span>📖 رقم الصفحة المعتمدة في الشاملة وتراث: <strong>ص ${pageNum}</strong></span>
+          <span>📖 الموضع المطبوع: <strong>${volLabel}</strong> • رقم الشاملة وتراث: <strong>${pageNum}</strong> من ${maxEmbeddedPage}</span>
         </div>
         <div class="source-bar-links">
           <a href="https://shamela.ws/book/21496/${pageNum}" target="_blank" rel="noopener noreferrer" class="lubab-source-link shamela-btn">
@@ -5248,9 +5274,12 @@ function renderLubabBottomMatnForLesson(lessonNum, overridePage) {
   }
 
   const maxPage = getLubabMaxPage();
+  const pageToDisplayMeta = formatLubabPageMetaLabel(pageToDisplay);
+  const pagesLabel = les.pagesDisplay || `${formatLubabPageMetaLabel(les.startPage)} – ${formatLubabPageMetaLabel(les.endPage)}`;
   let pageSelectOptions = "";
   for (let p = 1; p <= maxPage; p++) {
-    pageSelectOptions += `<option value="${p}" ${p === pageToDisplay ? 'selected' : ''}>صفحة ${p}</option>`;
+    const pm = getLubabPageMeta(p);
+    pageSelectOptions += `<option value="${p}" ${p === pageToDisplay ? 'selected' : ''}>ص ${p} (ج ${toArabicDigits(pm.v)} ص ${toArabicDigits(pm.p)})</option>`;
   }
 
   container.innerHTML = `
@@ -5274,7 +5303,7 @@ function renderLubabBottomMatnForLesson(lessonNum, overridePage) {
 
       <!-- LESSON PAGE CHIPS -->
       <div class="lubab-chips-row">
-        <span class="lubab-chips-label">📖 صفحات هذا الدرس في الكتاب المطبوع والشاملة:</span>
+        <span class="lubab-chips-label">📖 صفحات هذا الدرس في الكتاب المطبوع والشاملة (${escapeHtml(pagesLabel)}):</span>
         <div class="lubab-chips-container">${pageChipsHtml}</div>
       </div>
 
@@ -5282,7 +5311,7 @@ function renderLubabBottomMatnForLesson(lessonNum, overridePage) {
       <div class="lubab-matn-highlight-box">
         <div class="matn-box-header">
           <span class="matn-badge-gold">متن مختصر القدوري المعتمد</span>
-          <span class="matn-pages-span">الصفحات: ${les.startPage} – ${les.endPage}</span>
+          <span class="matn-pages-span">${escapeHtml(pagesLabel)}</span>
         </div>
         <div class="matn-box-text">${escapeHtml(les.matnExcerpt)}</div>
       </div>
@@ -5290,7 +5319,7 @@ function renderLubabBottomMatnForLesson(lessonNum, overridePage) {
       <!-- CONTINUOUS BOOK PAGE TEXT (AUTHENTIC SHARH AL-MAYDANI & MATN) -->
       <div class="lubab-book-page-viewer" id="lubabBottomPageTextViewer">
         <div class="lubab-viewer-page-head">
-          <span>نص الصفحة <strong>${pageToDisplay}</strong> من أصل ${maxPage} صفحة محققة:</span>
+          <span>نص الصفحة <strong>${pageToDisplay}</strong> من أصل ${maxPage} صفحة محققة (<strong>${pageToDisplayMeta}</strong>):</span>
           <div class="viewer-font-controls" dir="ltr">
             <button type="button" class="lubab-mini-btn" onclick="adjustLubabBottomFontSize(-1)">A-</button>
             <button type="button" class="lubab-mini-btn" onclick="adjustLubabBottomFontSize(1)">A+</button>
@@ -5347,7 +5376,8 @@ function populateLubabBookPageSelect() {
   const maxPage = getLubabMaxPage();
   let html = "";
   for (let i = 1; i <= maxPage; i++) {
-    html += `<option value="${i}">صفحة ${i} (الجزء الأول)</option>`;
+    const pm = getLubabPageMeta(i);
+    html += `<option value="${i}">صفحة ${i} — ج ${toArabicDigits(pm.v)} ص ${toArabicDigits(pm.p)}</option>`;
   }
   select.innerHTML = html;
   if (select.dataset) select.dataset.bookSource = "fiqh";
@@ -5476,55 +5506,27 @@ function populateLubabAcademicLessonSelect(activeLessonId) {
   const select = document.getElementById("academicLessonSelect");
   if (!select) return;
 
-  let optionsHtml = `
-    <optgroup label="كتاب الطهارات (الدروس 1 – 10)">
-      <option value="1">الدرس 01: فرض الطهارة وسنن الوضوء (ص 4–9)</option>
-      <option value="2">الدرس 02: آداب الوضوء ومستحباته (ص 9–13)</option>
-      <option value="3">الدرس 03: نواقض الوضوء وأحكام المعذور (ص 14–22)</option>
-      <option value="4">الدرس 04: أحكام الغسل وفرائضه وموجباته (ص 23–28)</option>
-      <option value="5">الدرس 05: أحكام المياه والآبار والأسآر (ص 29–35)</option>
-      <option value="6">الدرس 06: المسح على الخفين والجبائر (ص 35–40)</option>
-      <option value="7">الدرس 07: أحكام التيمم وشرائطه ومبطلاته (ص 41–48)</option>
-      <option value="8">الدرس 08: دماء النساء: الحيض والنفاس والاستحاضة (ص 49–56)</option>
-      <option value="9">الدرس 09: الأنجاس وأحكام تطهيرها والاستنجاء (ص 57–65)</option>
-      <option value="10">الدرس 10: كتاب الصلاة ومواقيتها المفروضة والمكروهة (ص 66–72)</option>
-    </optgroup>
-    <optgroup label="أبواب الصلاة والجنائز (الدروس 11 – 22)">
-      <option value="11">الدرس 11: باب الأذان والإقامة وأحكامهما وسننهما (ص 73–77)</option>
-      <option value="12">الدرس 12: شروط الصلاة: الطهارة والستر والاستقبال والنية (ص 78–80)</option>
-      <option value="13">الدرس 13: صفة الصلاة: التحريمة والقيام والقراءة (ص 81–83)</option>
-      <option value="14">الدرس 14: صفة الصلاة: الركوع والسجود والقعود والتشهد والتسليم (ص 81–83)</option>
-      <option value="15">الدرس 15: باب الإمامة وأحكام الجماعة ومواقف المصلين</option>
-      <option value="16">الدرس 16: مفسدات الصلاة ومكروهاتها وضابط العمل الكثير</option>
-      <option value="17">الدرس 17: صلاة الوتر والنوافل وسنن الرواتب والتراويح</option>
-      <option value="18">الدرس 18: سجود السهو وسجود التلاوة والشك في الصلاة</option>
-      <option value="19">الدرس 19: صلاة المريض وصلاة المسافر وأحكام القصر</option>
-      <option value="20">الدرس 20: صلاة الجمعة وشروط وجوبها وشروط صحتها</option>
-      <option value="21">الدرس 21: صلاة العيدين وتكبيرات التشريق والأضحية</option>
-      <option value="22">الدرس 22: أحكام الجنائز والغسل والتكفين والصلاة على الميت</option>
-    </optgroup>
-    <optgroup label="كتاب الزكاة والصوم والحج (الدروس 23 – 30)">
-      <option value="23">الدرس 23: كتاب الزكاة: شروط الوجوب وزكاة السوائم</option>
-      <option value="24">الدرس 24: زكاة الذهب والفضة والأموال وعروض التجارة</option>
-      <option value="25">الدرس 25: زكاة الزروع والثمار (العُشر) ومصارف الزكاة</option>
-      <option value="26">الدرس 26: صدقة الفطر: شروطها، وقتها، ومقدارها</option>
-      <option value="27">الدرس 27: كتاب الصوم: شروط وجوبه ورؤية الهلال وأقسام الصيام</option>
-      <option value="28">الدرس 28: مفسدات الصيام وما يوجب القضاء والكفارة والاعتكاف</option>
-      <option value="29">الدرس 29: كتاب الحج: شروطه والمواقيت وصفة الإحرام</option>
-      <option value="30">الدرس 30: أفعال الحج: الطواف والسعي والوقوف بعرفة والجنايات</option>
-    </optgroup>
-  `;
+  const volNames = {
+    1: "الجزء الأول: العبادات — الطهارة، الصلاة، الزكاة، الصوم، الحج (الشاملة ١–٢٢٦)",
+    2: "الجزء الثاني: المعاملات — البيوع، الصرف، الرهن، الإجارة، الشفعة، الشركات… (الشاملة ٢٢٧–٤٥٨)",
+    3: "الجزء الثالث: الأسرة والجنايات والحدود والصيد والأضحية (الشاملة ٤٥٩–٦٩٣)",
+    4: "الجزء الرابع: الأيمان والدعوى والشهادات والقضاء والسير والوصايا والفرائض (الشاملة ٦٩٤–٩٠٤)"
+  };
 
-  // Dynamically append any lessons 31-271 from COURSES_VIDEO_DATA.fiqh
-  if (typeof COURSES_VIDEO_DATA !== "undefined" && COURSES_VIDEO_DATA.fiqh && COURSES_VIDEO_DATA.fiqh.videos) {
-    const moreVideos = COURSES_VIDEO_DATA.fiqh.videos.filter(v => v.lesson > 30);
-    if (moreVideos.length > 0) {
-      optionsHtml += `<optgroup label="سائر أبواب الفقه الحنفي (الدروس 31 – 271)">`;
-      moreVideos.forEach(v => {
-        const cleanTitle = (v.title || "").replace(/اللباب شرح مختصر القدوري للإمام عبد الغني الغنيمي الميداني/g, "").replace(/\/\//g, "/").trim();
-        optionsHtml += `<option value="${v.lesson}">الدرس ${v.lesson}: ${escapeHtml(cleanTitle || v.title)}</option>`;
-      });
-      optionsHtml += `</optgroup>`;
+  const groups = { 1: [], 2: [], 3: [], 4: [] };
+  const totalLessons = (typeof getActiveCourse === "function" && getActiveCourse()?.totalLessons) || 271;
+  for (let n = 1; n <= totalLessons; n++) {
+    const les = getLubabLessonData(n);
+    const v = getLubabPageMeta(les.startPage || 1).v;
+    const rangeTxt = les.startPage === les.endPage ? `ص ${les.startPage}` : `ص ${les.startPage}–${les.endPage}`;
+    const shortTitle = (les.titleAr || `الدرس ${n}`).slice(0, 72);
+    groups[v].push(`<option value="${n}">الدرس ${String(n).padStart(2, "0")}: ${escapeHtml(shortTitle)} (${rangeTxt})</option>`);
+  }
+
+  let optionsHtml = "";
+  for (const v of [1, 2, 3, 4]) {
+    if (groups[v].length > 0) {
+      optionsHtml += `<optgroup label="${volNames[v]}">${groups[v].join("")}</optgroup>`;
     }
   }
 
