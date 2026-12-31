@@ -2655,7 +2655,7 @@ function getLubabMaxPage() {
 
 // Russian translation of the book, one file per volume, loaded only when a page is opened
 const LUBAB_RU_VOLUMES = {
-  1: { file: "lubab_book_ru_1.js?v=1", global: "LUBAB_BOOK_RU_1" },
+  1: { file: "lubab_book_ru_1.js?v=2", global: "LUBAB_BOOK_RU_1" },
   2: { file: "lubab_book_ru_2.js?v=4", global: "LUBAB_BOOK_RU_2" }
 };
 const lubabRuLoading = {};
