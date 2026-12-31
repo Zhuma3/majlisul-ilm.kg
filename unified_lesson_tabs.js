@@ -2993,6 +2993,49 @@
   // ====== 3-LAYER NAVIGATION CONTROLLER (CATALOG -> COURSE LESSONS -> LESSON) ======
   let currentAcademyLayer = "catalog";
 
+  // ====== LESSON LINKS: #/course/<id>, #/lesson/<id>/<n> ======
+  let routeTimer = null;
+
+  function currentRoute() {
+    if (currentAcademyLayer === "catalog") return "";
+    const id = encodeURIComponent(getActiveCourse().id);
+    return currentAcademyLayer === "course"
+      ? `#/course/${id}`
+      : `#/lesson/${id}/${getActiveProgress().currentLesson || 1}`;
+  }
+
+  function syncRoute(replace) {
+    clearTimeout(routeTimer);
+    routeTimer = null;
+    const route = currentRoute();
+    if (location.hash === route || location.hash.startsWith("#/labs/")) return;
+    history[replace ? "replaceState" : "pushState"](null, "", route || location.pathname + location.search);
+  }
+
+  // Отложено, чтобы switchCourse + setAcademyLayer за один клик дали одну запись в истории.
+  function scheduleRouteSync() {
+    if (!routeTimer) routeTimer = setTimeout(() => syncRoute(false), 0);
+  }
+
+  function applyRoute() {
+    const hash = location.hash;
+    if (hash.startsWith("#/labs/")) return;
+    if (hash !== currentRoute()) {
+      const m = hash.match(/^#\/(course|lesson)\/([^/]+)(?:\/(\d+))?$/);
+      let id = "";
+      try { id = m ? decodeURIComponent(m[2]) : ""; } catch (e) {}
+      if (Object.hasOwn(getAllCoursesMap(), id)) {
+        if (getActiveCourse().id !== id) window.switchCourse(id, false);
+        if (m[1] === "lesson") window.selectAndPlayLesson(Number(m[3]) || 1, false);
+        else window.setAcademyLayer("course");
+      } else if (!hash || hash.startsWith("#/")) {
+        window.setAcademyLayer("catalog");
+      }
+      // Иначе это якорь внутри урока (#l76-sec-matn): остаёмся в уроке, syncRoute вернёт его адрес.
+    }
+    syncRoute(true);
+  }
+
   function updateLayerBreadcrumbs(course, lessonNum) {
     if (!course) return;
     const n = parseInt(lessonNum, 10) || 1;
@@ -3010,6 +3053,7 @@
     const allowedLayers = ["catalog", "course", "lesson"];
     const nextLayer = allowedLayers.includes(layer) ? layer : "catalog";
     currentAcademyLayer = nextLayer;
+    scheduleRouteSync();
 
     document.body.classList.remove("layer-catalog", "layer-course", "layer-lesson");
     document.body.classList.add(`layer-${nextLayer}`);
@@ -3107,6 +3151,7 @@
     const course = getActiveCourse();
     const prog = (typeof getActiveProgress === "function") ? getActiveProgress() : { currentLesson: 1 };
     const n = parseInt(lessonNum || prog.currentLesson || 1, 10) || 1;
+    scheduleRouteSync();
 
     // 1. Compact counter & course pill with Madrasa Level
     const lvlInfo = COURSE_LEVEL_MAP[course.id] || { level: 1, label: "المستوى 1: المبتدئ" };
@@ -3222,8 +3267,11 @@
       syncUnifiedWorkspace(c.id, p.currentLesson || 1);
     }
     window.setAcademyLayer("catalog", { scroll: false });
+    const openHajj = window.location.hash === "#hajj-umrah";
+    applyRoute();
+    window.addEventListener("hashchange", applyRoute);
 
-    if (window.location.hash === "#hajj-umrah") {
+    if (openHajj) {
       setTimeout(() => {
         if (typeof window.openFiqhHajjUmrahSection === "function") {
           window.openFiqhHajjUmrahSection("lesson");
