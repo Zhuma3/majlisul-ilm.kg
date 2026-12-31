@@ -28,8 +28,51 @@ function getAlfiyyahCorpus() {
   return (typeof window !== "undefined" && window.ALFIYYAH_CORPUS) ? window.ALFIYYAH_CORPUS : null;
 }
 
+// alfiyyah_book_data.js (9 МБ) загружается только при открытии курса; до этого хватает ALFIYYAH_INDEX.
+let alfiyyahCorpusPromise = null;
+// Возвращает promise: true — текст загружен, false — загрузить не удалось (можно вызвать снова).
+function loadAlfiyyahCorpus() {
+  if (!alfiyyahCorpusPromise) {
+    alfiyyahCorpusPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "alfiyyah_book_data.js?v=6";
+      script.onload = () => {
+        if (state.activeCourseId === "alfiyyah") {
+          window.renderAcademicLessonPanel(getActiveProgress().currentLesson || 1);
+        }
+        resolve(true);
+      };
+      script.onerror = () => {
+        alfiyyahCorpusPromise = null;
+        script.remove();
+        if (state.activeCourseId === "alfiyyah") renderAlfiyyahCorpusStatus(true);
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return alfiyyahCorpusPromise;
+}
+
+function retryAlfiyyahCorpus() {
+  renderAlfiyyahCorpusStatus(false);
+  loadAlfiyyahCorpus();
+}
+
+function renderAlfiyyahCorpusStatus(failed) {
+  const html = failed
+    ? `<div class="matn-prose-block" role="alert">تعذّر تحميل نص الشرح. <button type="button" class="btn btn-gold btn-xs" onclick="retryAlfiyyahCorpus()">إعادة المحاولة</button></div>`
+    : `<div class="matn-prose-block" role="status">جارٍ تحميل نص الشرح…</div>`;
+  ["academicLessonExplanationContent", "bookPageTextContent"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+  const quizContainer = document.getElementById("panelQuizContainer");
+  if (quizContainer) quizContainer.innerHTML = "";
+}
+
 function getAlfiyyahLessonData(lessonNum) {
-  const corpus = getAlfiyyahCorpus();
+  const corpus = getAlfiyyahCorpus() || window.ALFIYYAH_INDEX;
   if (!corpus || !Array.isArray(corpus.lessons)) return null;
   const idx = Math.max(1, Math.min(corpus.lessons.length, Number(lessonNum) || 1));
   return corpus.lessons[idx - 1] || corpus.lessons[0];
@@ -469,6 +512,12 @@ function answerAlfiyyahPanelQuiz(lessonNum, qIdx, oIdx) {
 window.answerAlfiyyahPanelQuiz = answerAlfiyyahPanelQuiz;
 
 function renderAlfiyyahAcademicLessonPanel(lessonNum) {
+  if (!getAlfiyyahCorpus()) {
+    renderAlfiyyahCorpusStatus(false);
+    if (document.body.matches(".layer-course, .layer-lesson")) loadAlfiyyahCorpus();
+    currentAlfiyyahLessonId = Number(lessonNum) || 1;
+    return;
+  }
   const lesson = getAlfiyyahLessonData(lessonNum);
   if (!lesson) return;
   currentAlfiyyahLessonId = lesson.lesson;
@@ -564,7 +613,7 @@ window.renderAlfiyyahBottomMatnForLesson = renderAlfiyyahBottomMatnForLesson;
 
 // Enrich COURSES_VIDEO_DATA.alfiyyah.videos titles with verse range & topic while preserving lesson 1..133 and videoId
 (function enrichAlfiyyahVideoTitles() {
-  const corpus = getAlfiyyahCorpus();
+  const corpus = window.ALFIYYAH_INDEX;
   if (!corpus || !Array.isArray(corpus.lessons)) return;
   if (typeof COURSES_VIDEO_DATA !== "undefined" && COURSES_VIDEO_DATA.alfiyyah && Array.isArray(COURSES_VIDEO_DATA.alfiyyah.videos)) {
     COURSES_VIDEO_DATA.alfiyyah.videos.forEach((v, idx) => {

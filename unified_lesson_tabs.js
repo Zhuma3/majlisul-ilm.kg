@@ -3063,6 +3063,9 @@
     const course = (typeof getActiveCourse === "function") ? getActiveCourse() : null;
     const prog = (typeof getActiveProgress === "function") ? getActiveProgress() : { currentLesson: 1 };
     if (course) {
+      if (course.id === "alfiyyah" && nextLayer !== "catalog" && typeof loadAlfiyyahCorpus === "function") {
+        loadAlfiyyahCorpus();
+      }
       updateLayerBreadcrumbs(course, prog.currentLesson || 1);
       if (nextLayer === "course") {
         renderLessonsSidebar(course, prog.currentLesson || 1);
