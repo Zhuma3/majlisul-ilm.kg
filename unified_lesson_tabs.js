@@ -604,7 +604,7 @@
     const links = [];
 
     if (course.id === "alfiyyah") {
-      links.push({ label: "📕 فتح PDF شرح ابن عقيل (الشاملة)", href: "ibn_aqil_shamela.pdf" });
+      links.push({ label: "📕 فتح PDF شرح ابن عقيل (الشاملة)", href: "assets/ibn_aqil_shamela.pdf" });
     } else if (course.id === "fiqh") {
       links.push({ label: "🌐 اللباب في شرح الكتاب (الشاملة)", href: "https://shamela.ws/book/21496" });
       links.push({ label: "📖 منصة تراث", href: "https://app.turath.io/book/21496?page=1" });

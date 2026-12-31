@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majlisul-ilm.pages.dev/sitemap.xml
