@@ -9,7 +9,7 @@
 // 3. 03_collation_and_emendations.csv (32 collation entries & apparatus)
 // 4. 04_clean_matn.md (Vocalized & unvocalized clean Matn + apparatus [ت-1]..[ت-8])
 // 5. 05_lesson.md (8-fragment layered Sharh, 16-term glossary, marked examples, 8 quiz items)
-// 6. 06_quality_report.md (10-point quality audit & problematic loci)
+// 6. 06_quality_report.md (what was checked against scans, what was not)
 // ==========================================================================
 
 const TAHDHIB_DIPLOMATIC_PAGES = {
@@ -1071,7 +1071,7 @@ function generateMantiqAcademicExplanationHtml(lessonId) {
           <a href="tahdhib_edition/03_collation_and_emendations.csv" target="_blank" class="btn btn-gold btn-xs">📊 03_collation.csv</a>
           <a href="tahdhib_edition/04_clean_matn.md" target="_blank" class="btn btn-gold btn-xs">✨ 04_clean_matn.md</a>
           <a href="tahdhib_edition/05_lesson.md" target="_blank" class="btn btn-gold btn-xs">🎓 05_lesson.md</a>
-          <a href="tahdhib_edition/06_quality_report.md" target="_blank" class="btn btn-gold btn-xs">✅ 06_quality_report.md</a>
+          <a href="tahdhib_edition/06_quality_report.md" target="_blank" class="btn btn-gold btn-xs">📋 06_quality_report.md</a>
         </div>
       </div>
     </div>
