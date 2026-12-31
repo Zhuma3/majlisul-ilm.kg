@@ -30,3 +30,8 @@ body.is-ios-native .ilm-mobile-dock-btn {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* Страниц lesson/ нет в сборке iOS (см. EXCLUDED_TOP_LEVEL). */
+body.is-ios-native #lessonIndexLink {
+  display: none;
+}

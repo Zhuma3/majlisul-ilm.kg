@@ -25,6 +25,10 @@ const EXCLUDED_TOP_LEVEL = new Set([
   "CLAUDE.md",
   ".claude",
   "_headers",
+  "404.html",
+  "lesson",
+  "robots.txt",
+  "sitemap.xml",
 ]);
 
 function copyRecursive(src, dest) {

@@ -23,6 +23,9 @@
 
 - Изменил JS или CSS, который подключён в `index.html` с `?v=N`, — увеличь `N`, иначе посетители получат старый файл.
 - `azhar-exam-prep/index.html` собирается командой `npm run build:azhar`. Правь исходники в `azhar-exam-prep/js` и `css`, затем собирай.
+- `alfiyyah_index_data.js` собирается из `alfiyyah_book_data.js` командой `npm run build:alfiyyah`. Изменил книгу — собери индекс заново и увеличь `?v=` у индекса в `index.html` и у книги в `alfiyyah_academic_core.js`.
+- Уроки «аль-Любаб» 1–75 и 118–271 лежат в `lubab_lessons_1_74.js` и `lubab_lessons_118_271.js`. После правки запусти `node scripts/check-lubab-lessons.mjs`: он сверяет каждую цитату со страницей `lubab_book_data.js`.
+- `lesson/**/*.html` и `sitemap.xml` собирает `npm run build:lessons`, руками не правь. Запускай после правки названий или тем уроков; для «Альфии» сначала `npm run build:alfiyyah`.
 - `www/` создаёт `npm run build:www`, руками не правь. Новые служебные файлы в корне добавляй в `EXCLUDED_TOP_LEVEL` в `scripts/build-www.mjs`.
 - Ключи API не помещай в код для браузера: внешние запросы с ключом идут через `functions/api/`.
 - После правки страницы открой её в браузере и проверь.
@@ -30,8 +33,9 @@
 ## «Тахзиб аль-мантик»
 
 - Матн сверяй со сканами `assets/tahdhib_facsimiles/dawat_pdf_pNNN.png`: номер файла = печатная страница + 1. Чистый матн мукаддимы: `tahdhib_edition/04_clean_matn.md`, шарх и хашия: `02_diplomatic_transcription.md`.
-- `03_collation_and_emendations.csv` и `06_quality_report.md` содержат неверный матн и ложные отметки «100%». Не опирайся на них, пока они не исправлены; после исправления удали эту строку.
 
 ## Проверки
 
 Агенты в `.claude/agents/` только читают файлы: `content-checker` (уроки), `ui-reviewer` (интерфейс), `release-checker` (перед публикацией).
+
+Плагин `security-guidance` (`.claude/settings.json`) предупреждает об опасном коде и о ключах в коммитах. Проверки моделью в нём выключены (`ENABLE_CODE_SECURITY_REVIEW=0`), чтобы не тратить лимит.

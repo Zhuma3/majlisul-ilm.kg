@@ -73,7 +73,19 @@ function buildIconAssets() {
 
 function renderTemplate({ css, js, inlineSvg, encodedUri, includeExternal }) {
   const externalHead = includeExternal
-    ? `  <link rel="manifest" href="./manifest.webmanifest" />
+    ? `  <link rel="canonical" href="https://majlisul-ilm.pages.dev/azhar-exam-prep/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="عِلْم" />
+  <meta property="og:locale" content="ar" />
+  <meta property="og:url" content="https://majlisul-ilm.pages.dev/azhar-exam-prep/" />
+  <meta property="og:title" content="منصة مراجعة امتحانات الأزهر — الفرقة الأولى شريعة إسلامية" />
+  <meta property="og:description" content="ملخصات وصواب وخطأ وبطاقات مراجعة ومحاكي امتحان وأسئلة مقالية للفرقة الأولى بكلية الشريعة الإسلامية." />
+  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="أكاديمية العلوم الشرعية والعقلية" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -152,35 +164,35 @@ ${css}
           <a href="#sheets" class="nav-link" data-nav-route="sheets">
             <span class="icon-sheets"></span>
             <span>الدروس والملخصات</span>
-            <span class="nav-count" data-nav-count="sheets">42</span>
+            <span class="nav-count" data-nav-count="sheets">43</span>
           </a>
         </li>
         <li>
           <a href="#tf" class="nav-link" data-nav-route="tf">
             <span class="icon-tf"></span>
             <span>صواب وخطأ</span>
-            <span class="nav-count" data-nav-count="tf">67</span>
+            <span class="nav-count" data-nav-count="tf">97</span>
           </a>
         </li>
         <li>
           <a href="#cards" class="nav-link" data-nav-route="cards">
             <span class="icon-cards"></span>
             <span>البطاقات</span>
-            <span class="nav-count" data-nav-count="cards">104</span>
+            <span class="nav-count" data-nav-count="cards">120</span>
           </a>
         </li>
         <li>
           <a href="#quiz" class="nav-link" data-nav-route="quiz">
             <span class="icon-quiz"></span>
             <span>الاختبارات</span>
-            <span class="nav-count" data-nav-count="quiz">100</span>
+            <span class="nav-count" data-nav-count="quiz">130</span>
           </a>
         </li>
         <li>
           <a href="#essays" class="nav-link" data-nav-route="essays">
             <span class="icon-essays"></span>
             <span>المقالي</span>
-            <span class="nav-count" data-nav-count="essays">29</span>
+            <span class="nav-count" data-nav-count="essays">33</span>
           </a>
         </li>
         <li>

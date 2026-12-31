@@ -482,7 +482,7 @@
     if (iframe) {
       if (!iframe.getAttribute("src")) {
         iframe.addEventListener("load", () => syncAzharIframeTheme(iframe));
-        iframe.setAttribute("src", "./azhar-exam-prep/index.html?v=4");
+        iframe.setAttribute("src", "./azhar-exam-prep/index.html?v=5");
       } else {
         syncAzharIframeTheme(iframe);
       }
@@ -2293,6 +2293,17 @@
         const box = document.getElementById("ilmCorpusViewerText");
         box.textContent = pg ? (pg.body + (pg.footnotes ? "\n\n--- الحاشية ---\n" + pg.footnotes : "")) : "الصفحة غير موجودة في هذا النطاق.";
       };
+      if (p.book.digital_corpus.global_var_name === "ALFIYYAH_CORPUS" && !window.ALFIYYAH_CORPUS) {
+        const box = document.getElementById("ilmCorpusViewerText");
+        box.textContent = "جارٍ تحميل النص…";
+        loadBtn.disabled = true;
+        loadAlfiyyahCorpus().then(ok => {
+          if (!box.isConnected) return;
+          loadBtn.disabled = false;
+          if (ok) loadBtn.onclick();
+          else box.textContent = "تعذّر تحميل النص. أغلق البطاقة وافتحها لإعادة المحاولة.";
+        });
+      }
     }
   }
 

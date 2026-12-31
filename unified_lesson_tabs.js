@@ -347,13 +347,15 @@
       }
     }
 
-    if (cid === "fiqh" && typeof LUBAB_30_LESSONS !== "undefined") {
-      const lesson = LUBAB_30_LESSONS[String(n)];
+    if (cid === "fiqh") {
+      const lesson = (typeof getLubabLessonData === "function")
+        ? getLubabLessonData(n)
+        : ((typeof LUBAB_30_LESSONS !== "undefined") ? LUBAB_30_LESSONS[String(n)] : null);
       if (lesson) {
         return {
           badge: `⚖️ متن مختصر القدوري • ${lesson.moduleTitleAr || "الفقه الحنفي"} (${lesson.pagesDisplay || `ص ${lesson.startPage}–${lesson.endPage}`})`,
           title: lesson.titleAr || `الدرس ${n}`,
-          html: `<div class="matn-prose-block" lang="ar" dir="rtl">${lesson.matnExcerpt || "متن القدوري المقرر لهذا الدرس."}</div>${lesson.matnNote ? `<p class="lubab-lesson-note" lang="ar" dir="rtl">تنبيه على خطأ طباعي: ${lesson.matnNote}</p>` : ""}`
+          html: `<div class="matn-prose-block" lang="ar" dir="rtl">${lesson.matnExcerpt || "متن القدوري المقرر لهذا الدرس."}</div>${lesson.matnNote ? `<p class="lubab-lesson-note" lang="ar" dir="rtl">تنبيه على خطأ طباعي: ${lesson.matnNote}</p>` : ""}${lesson.textNote ? `<p class="lubab-lesson-note" lang="ru" dir="ltr">${lesson.textNote}</p>` : ""}`
         };
       }
     }
@@ -604,7 +606,7 @@
     const links = [];
 
     if (course.id === "alfiyyah") {
-      links.push({ label: "📕 فتح PDF شرح ابن عقيل (الشاملة)", href: "ibn_aqil_shamela.pdf" });
+      links.push({ label: "📕 فتح PDF شرح ابن عقيل (الشاملة)", href: "assets/ibn_aqil_shamela.pdf" });
     } else if (course.id === "fiqh") {
       links.push({ label: "🌐 اللباب في شرح الكتاب (الشاملة)", href: "https://shamela.ws/book/21496" });
       links.push({ label: "📖 منصة تراث", href: "https://app.turath.io/book/21496?page=1" });
@@ -2993,6 +2995,49 @@
   // ====== 3-LAYER NAVIGATION CONTROLLER (CATALOG -> COURSE LESSONS -> LESSON) ======
   let currentAcademyLayer = "catalog";
 
+  // ====== LESSON LINKS: #/course/<id>, #/lesson/<id>/<n> ======
+  let routeTimer = null;
+
+  function currentRoute() {
+    if (currentAcademyLayer === "catalog") return "";
+    const id = encodeURIComponent(getActiveCourse().id);
+    return currentAcademyLayer === "course"
+      ? `#/course/${id}`
+      : `#/lesson/${id}/${getActiveProgress().currentLesson || 1}`;
+  }
+
+  function syncRoute(replace) {
+    clearTimeout(routeTimer);
+    routeTimer = null;
+    const route = currentRoute();
+    if (location.hash === route || location.hash.startsWith("#/labs/")) return;
+    history[replace ? "replaceState" : "pushState"](null, "", route || location.pathname + location.search);
+  }
+
+  // Отложено, чтобы switchCourse + setAcademyLayer за один клик дали одну запись в истории.
+  function scheduleRouteSync() {
+    if (!routeTimer) routeTimer = setTimeout(() => syncRoute(false), 0);
+  }
+
+  function applyRoute() {
+    const hash = location.hash;
+    if (hash.startsWith("#/labs/")) return;
+    if (hash !== currentRoute()) {
+      const m = hash.match(/^#\/(course|lesson)\/([^/]+)(?:\/(\d+))?$/);
+      let id = "";
+      try { id = m ? decodeURIComponent(m[2]) : ""; } catch (e) {}
+      if (Object.hasOwn(getAllCoursesMap(), id)) {
+        if (getActiveCourse().id !== id) window.switchCourse(id, false);
+        if (m[1] === "lesson") window.selectAndPlayLesson(Number(m[3]) || 1, false);
+        else window.setAcademyLayer("course");
+      } else if (!hash || hash.startsWith("#/")) {
+        window.setAcademyLayer("catalog");
+      }
+      // Иначе это якорь внутри урока (#l76-sec-matn): остаёмся в уроке, syncRoute вернёт его адрес.
+    }
+    syncRoute(true);
+  }
+
   function updateLayerBreadcrumbs(course, lessonNum) {
     if (!course) return;
     const n = parseInt(lessonNum, 10) || 1;
@@ -3010,6 +3055,7 @@
     const allowedLayers = ["catalog", "course", "lesson"];
     const nextLayer = allowedLayers.includes(layer) ? layer : "catalog";
     currentAcademyLayer = nextLayer;
+    scheduleRouteSync();
 
     document.body.classList.remove("layer-catalog", "layer-course", "layer-lesson");
     document.body.classList.add(`layer-${nextLayer}`);
@@ -3063,6 +3109,9 @@
     const course = (typeof getActiveCourse === "function") ? getActiveCourse() : null;
     const prog = (typeof getActiveProgress === "function") ? getActiveProgress() : { currentLesson: 1 };
     if (course) {
+      if (course.id === "alfiyyah" && nextLayer !== "catalog" && typeof loadAlfiyyahCorpus === "function") {
+        loadAlfiyyahCorpus();
+      }
       updateLayerBreadcrumbs(course, prog.currentLesson || 1);
       if (nextLayer === "course") {
         renderLessonsSidebar(course, prog.currentLesson || 1);
@@ -3104,6 +3153,7 @@
     const course = getActiveCourse();
     const prog = (typeof getActiveProgress === "function") ? getActiveProgress() : { currentLesson: 1 };
     const n = parseInt(lessonNum || prog.currentLesson || 1, 10) || 1;
+    scheduleRouteSync();
 
     // 1. Compact counter & course pill with Madrasa Level
     const lvlInfo = COURSE_LEVEL_MAP[course.id] || { level: 1, label: "المستوى 1: المبتدئ" };
@@ -3219,8 +3269,11 @@
       syncUnifiedWorkspace(c.id, p.currentLesson || 1);
     }
     window.setAcademyLayer("catalog", { scroll: false });
+    const openHajj = window.location.hash === "#hajj-umrah";
+    applyRoute();
+    window.addEventListener("hashchange", applyRoute);
 
-    if (window.location.hash === "#hajj-umrah") {
+    if (openHajj) {
       setTimeout(() => {
         if (typeof window.openFiqhHajjUmrahSection === "function") {
           window.openFiqhHajjUmrahSection("lesson");
