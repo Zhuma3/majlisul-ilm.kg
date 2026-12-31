@@ -26,6 +26,7 @@ const EXCLUDED_TOP_LEVEL = new Set([
   ".claude",
   "_headers",
   "404.html",
+  "lesson",
   "robots.txt",
   "sitemap.xml",
 ]);

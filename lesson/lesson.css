@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #fbf7ef; --ink: #2a241b; --muted: #655948; --brand: #1f4d3a; --line: #e0d5bf; --on-brand: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10201a; --ink: #f1eadb; --muted: #b9b09d; --brand: #8fd0b0; --line: #2c4439; --on-brand: #10201a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.1rem/1.8 "IBM Plex Sans Arabic", system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 24px 20px 64px; overflow-wrap: anywhere; }
+h1 { margin: 16px 0 8px; color: var(--brand); font: 700 1.9rem/1.5 Amiri, "Geeza Pro", serif; }
+h2 { margin: 32px 0 8px; font-size: 1.2rem; }
+p { margin: 6px 0; }
+a { color: var(--brand); }
+a:focus-visible { outline: 3px solid #b08437; outline-offset: 2px; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.ru { display: block; color: var(--muted); text-align: left; }
+.open { display: inline-block; margin: 16px 0; padding: 10px 26px; border-radius: 999px; background: var(--brand); color: var(--on-brand); text-decoration: none; }
+.verses { font: 1.35rem/2 Amiri, "Geeza Pro", serif; }
+.verses b { color: var(--muted); font-size: 0.9rem; }
+li { margin: 6px 0; }
+.steps { display: grid; gap: 8px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
