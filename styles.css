@@ -4167,6 +4167,23 @@ body:not(.dark-mode) .lubab-viewer-page-body {
 }
 
 /* TYPOGRAPHY ELEMENTS */
+.lubab-ru-page {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border, #d6c9a8);
+  border-radius: 8px;
+  text-align: left;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.lubab-ru-page summary { cursor: pointer; font-weight: 700; }
+.lubab-ru-page p { margin: 8px 0; text-indent: 0; }
+.lubab-ru-matn, .lubab-ru-sharh { margin-top: 14px; }
+.lubab-ru-matn p { font-weight: 600; }
+.lubab-ru-label { font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
+.lubab-ru-page .lubab-ru-note { color: var(--text-muted); font-size: 0.88rem; }
+
 .lubab-page-meta-tag {
   color: #94a3b8;
   font-size: 0.88rem;
