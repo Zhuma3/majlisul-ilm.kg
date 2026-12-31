@@ -355,7 +355,7 @@
         return {
           badge: `⚖️ متن مختصر القدوري • ${lesson.moduleTitleAr || "الفقه الحنفي"} (${lesson.pagesDisplay || `ص ${lesson.startPage}–${lesson.endPage}`})`,
           title: lesson.titleAr || `الدرس ${n}`,
-          html: `<div class="matn-prose-block">${lesson.matnExcerpt || "متن القدوري المقرر لهذا الدرس."}</div>`
+          html: `<div class="matn-prose-block" lang="ar" dir="rtl">${lesson.matnExcerpt || "متن القدوري المقرر لهذا الدرس."}</div>${lesson.matnNote ? `<p class="lubab-lesson-note" lang="ar" dir="rtl">تنبيه على خطأ طباعي: ${lesson.matnNote}</p>` : ""}${lesson.textNote ? `<p class="lubab-lesson-note" lang="ru" dir="ltr">${lesson.textNote}</p>` : ""}`
         };
       }
     }

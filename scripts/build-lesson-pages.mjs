@@ -25,6 +25,8 @@ vm.runInContext(read("alfiyyah_index_data.js"), ctx);
 const appSrc = read("app.js");
 const coursesEnd = appSrc.indexOf("\n};", appSrc.indexOf("const BUILTIN_COURSES = {")) + 3;
 vm.runInContext(appSrc.slice(0, coursesEnd), ctx);
+vm.runInContext(read("lubab_lessons_1_74.js"), ctx);
+vm.runInContext(read("lubab_lessons_118_271.js"), ctx);
 vm.runInContext(slice("lubab_academic_core.js", "const LUBAB_30_LESSONS = {", "let currentLubabPage"), ctx);
 vm.runInContext(slice("munazara_academic_core.js", "const MUNAZARA_10_LESSONS = {", "const MUNAZARA_SOURCES_REGISTRY"), ctx);
 const { courses, lubab, munazara, alfiyyah } = vm.runInContext(
