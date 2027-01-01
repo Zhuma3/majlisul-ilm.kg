@@ -1261,6 +1261,7 @@
       <div class="topbar-actions">
         <div class="lang-switch" role="group" aria-label="Тилди тандоо">
           <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" type="button" aria-pressed="true" aria-label="Кыргыз тилине өтүү">Кыргызча</button>
+          <button class="lang-switch-btn" id="langRuBtn" data-set-lang="ru" type="button" aria-pressed="false" aria-label="Переключиться на русский язык">Русский</button>
           <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button" aria-pressed="false" aria-label="التبديل إلى اللغة العربية">العربية</button>
         </div>
         <button class="btn btn-sm" id="themeToggleBtn" type="button" aria-label="Жарык темага өтүү">☀ Жарык</button>
@@ -1289,9 +1290,9 @@
       };
 
       let appState = loadState();
-      if (appState.lang !== "ar" && appState.lang !== "ky") appState.lang = "ky";
+      if (appState.lang !== "ar" && appState.lang !== "ky" && appState.lang !== "ru") appState.lang = "ky";
       let manifest = null;
-      const loadedModulesByLang = { ky: new Map(), ar: new Map() };
+      const loadedModulesByLang = { ky: new Map(), ru: new Map(), ar: new Map() };
       let loadedModules = loadedModulesByLang[appState.lang];
       let loadError = null;
       let selectedModelWord = {};
@@ -1441,6 +1442,147 @@
           loadErrTitle: "Сабак файлдарын (JSON) жүктөө мүмкүн болгон жок",
           retryLoad: "Кайра жүктөө",
           loadingManifest: "Программанын мазмуну жүктөлүүдө…"
+        },
+        ru: {
+          dir: "ltr",
+          textCls: "ky",
+          pageTitle: "Академия Аджуррумия · أكاديمية الآجرومية",
+          brandPrimary: "أكاديمية الآجرومية",
+          brandSub: "Академия Аджуррумия · Курс нахву",
+          goHomeTitle: "Вернуться на главную",
+          themeLight: "☀ Светлая",
+          themeDark: "🌙 Тёмная",
+          themeLightAria: "Переключиться на светлую тему",
+          themeDarkAria: "Переключиться на тёмную тему",
+          legendTitle: "Цветовые обозначения иъраба и частей речи",
+          legendToggleAria: "Показать или скрыть таблицу цветовых обозначений",
+          hide: "Скрыть",
+          show: "Показать",
+          legendCols: ["Арабский", "Транскрипция", "Русское значение / Падеж"],
+          legendRows: [
+            ["c-raf", "var(--raf)", "الرَّفْعُ", "Рафъ", "Именительный падеж · фаиль / мубтада / хабар"],
+            ["c-nasb", "var(--nasb)", "النَّصْبُ", "Насб", "Винительный падеж · прямое дополнение / мансуб"],
+            ["c-khafd", "var(--khafd)", "الْخَفْضُ / الْجَرُّ", "Хафд / Джарр", "Родительный падеж · предлог (джарр) / идафа"],
+            ["c-jazm", "var(--jazm)", "الْجَزْمُ", "Джазм", "Усечённое наклонение глагола мудари"],
+            ["c-ism", "var(--ism)", "اِسْمٌ", "Исм", "Имя (существительное, прилагательное, местоимение)"],
+            ["c-fil", "var(--fil)", "فِعْلٌ", "Фиъл", "Глагол"],
+            ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Служебное слово / частица"]
+          ],
+          serverAlert: `<strong>Для <code class="en-inline">fetch()</code> нужен локальный сервер:</strong> открытие файла через <code class="en-inline">file://</code> блокирует загрузку уроков. Команда:`,
+          heroTitle: "Матн «Аль-Аджуррумия» — Программа курса",
+          modulesReady: (a, b) => `Всего ${b} уроков`,
+          heroSubtitle: (cur) => `Программа в 4 этапа · Общий прогресс: <strong>${cur}%</strong>`,
+          deviceHint: "Прогресс сохраняется на этом устройстве (в браузере)",
+          statSessions: "📚 Сессии:",
+          statDrills: "✍️ Упражнения:",
+          statRecall: "🗣 Повторение:",
+          startBtn: "Начать →",
+          continueBtn: (n) => `Продолжить (урок ${n}) →`,
+          openModuleBtn: (n) => `Открыть урок ${n} →`,
+          phaseLabel: (n, t) => `Этап ${n}: ${t}`,
+          unitLabel: (n) => `Урок ${n}`,
+          lockedBadge: (n) => `Урок ${n} · 🔒 Закрыт`,
+          notAvail: "Пока недоступно",
+          sessionsShort: "3 × 45 мин",
+          reviewShort: (rng) => `Повтор: ${rng}`,
+          sessionsDoneTitle: "Завершённые сессии",
+          sessionsCount: (d, t) => `${d}/${t} сессий`,
+          drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} упражнений · ${rd}/${rt} повторение`,
+          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `Сессии: ${sd}/${st} · Упражнения: ${dd}/${dt} · Повторение: ${rd}/${rt}`,
+          reviewHeaderBadge: (rng) => `↻ Интервальное повторение · ${rng}`,
+          reviewHeading: "ПОВТОРЕНИЕ ПЕРЕД УРОКОМ",
+          reviewSub: (d, t) => `Устное повторение прошлых уроков (выполнено ${d} из ${t}).`,
+          hideReview: "Скрыть повторение",
+          showReview: "Открыть повторение",
+          fromUnit: (n) => `Из урока ${n}`,
+          reviewed: "Повторено",
+          showAnswer: "Показать ответ",
+          matnHeading: "Текст матна (نَصُّ الْمَتْنِ)",
+          matnBadge: "Полностью огласованный арабский матн",
+          restatementHeading: "ПОЯСНЕНИЕ ПРАВИЛА",
+          conditionsHeading: "Условия и правила",
+          governorHeading: "Амиль (Управляющее слово · الْعَامِلُ)",
+          governorPresent: "Действующий амиль",
+          governorNone: "Амиль отсутствует (классификация слов)",
+          governorEmptyText: "В этом уроке амиль не рассматривается — сначала разбираются речь (калам) и части речи.",
+          recallHeading: "Устное повторение (الِاسْتِذْكَارُ)",
+          recallProgress: (d, t) => `Освоено ${d} из ${t}`,
+          qPrefix: (i) => `В${i}:`,
+          mastered: "Освоил",
+          modelBadge: (i) => `Модель ${i} · Нажмите на слово, чтобы увидеть разбор`,
+          showAllWords: "Показать все слова",
+          showingAllWords: (n) => `Показаны все слова (${n})`,
+          uninflected: "Неизменяемое (مَبْنِيّ)",
+          kvProof: "Признак:",
+          kvRole: "Роль:",
+          kvCase: "Падеж / состояние:",
+          kvSign: "Признак падежа:",
+          kvReason: "Причина:",
+          notesHeading: "Полезные заметки и пояснения",
+          classifyBadge: "Классификация частей речи",
+          irabBadge: "Упражнение по иърабу",
+          explainBadge: "Объяснение правила",
+          doneBadge: "✓ Выполнено",
+          inProgressBadge: "В процессе",
+          selfGradeBadge: "Самопроверка",
+          masteredBadge: "✓ Освоено",
+          step1Badge: "Шаг 1: Нажмите на подчёркнутое слово",
+          step2Badge: "Шаг 2: Выберите параметры иъраба",
+          chooseProof: "Выберите признак…",
+          legacySavedPrefix: "Ранее сохранённый ответ: ",
+          legacyNotice: "Этот ответ сохранён в другой языковой версии; выберите новый ответ выше или нажмите «Сбросить».",
+          typeLabel: "Тип:",
+          proofLabel: "Признак:",
+          correctText: "✓ Верно",
+          wrongRightIs: (v) => `✗ Верно: ${v}`,
+          proofAfterCheck: "Образец признака появится после проверки",
+          checkAnswers: "Проверить ответы",
+          resetDrill: "Сбросить",
+          clickTargetHint: (tok) => `Нажмите на подчёркнутое слово (<span class="ar" style="font-size:1.1rem;font-weight:700;">${esc(tok)}</span>), чтобы начать разбор.`,
+          openIrabHint: "Нажмите на подчёркнутое слово выше, чтобы открыть поля иъраба.",
+          fieldCase: "Падеж / состояние *",
+          chooseCase: "Выберите состояние…",
+          fieldSign: "Признак *",
+          chooseSign: "Выберите признак…",
+          fieldRole: "Синтаксическая роль",
+          chooseRole: "Выберите роль…",
+          rolePlaceholder: "Например: Фаиль (деятель), Мафъул бихи, Глагол мудари",
+          fieldReason: "Причина",
+          chooseReason: "Выберите причину…",
+          reasonPlaceholder: "Например: Имя в ед. числе, Целое множественное муж. рода",
+          checkIrab: "Проверить иъраб",
+          irabAllOk: "✓ Все поля иъраба верны!",
+          irabCoreOk: "✓ Падеж и признак верны!",
+          irabErr: "✗ Проверьте выделенные поля по эталонному разбору ниже.",
+          yourPick: (v) => `(Ваш выбор: ${v})`,
+          explainPlaceholder: "Запишите свой ответ, прежде чем открывать эталон…",
+          revealShown: "Эталонный ответ открыт",
+          revealBtn: "Показать эталонный ответ",
+          modelAnswerTitle: "Эталонный ответ",
+          gradePass: "Освоил ✓",
+          gradeRetry: "Повторить ↺",
+          unsupportedDrill: "Неподдерживаемый тип упражнения: ",
+          backDash: "← На главную",
+          reviewBtn: (n) => `↻ Интервальное повторение (${n})`,
+          notesBtn: "📝 Заметки к уроку",
+          moduleMetaLine: (ph, num, sub) => `Этап ${ph} · Урок ${num} · ${sub}`,
+          notesTitle: (num) => `Заметки к уроку (урок ${num})`,
+          notesAutoSave: "Сохраняется на этом устройстве",
+          notesPlaceholder: "Записывайте сюда свои заметки, вопросы и пояснения преподавателя…",
+          sessionsPlanTitle: "План урока (3 × 45 минут)",
+          sessionsPlanBadge: (d, t) => `Завершено ${d} / ${t} сессий`,
+          sessionRowTitle: (i, m) => `Сессия ${i} · ${m} минут`,
+          timerLabel: "Таймер занятия (45 минут):",
+          timerPause: "⏸ Пауза",
+          timerStart: "▶ Начать 45 минут",
+          timerReset: "↺ Сбросить",
+          tabsAria: "Разделы урока",
+          tabRule: "Правило (القاعدة)",
+          tabModels: "Образец иъраба (النموذج)",
+          tabDrills: "Упражнения (التدريبات)",
+          loadErrTitle: "Не удалось загрузить файлы уроков (JSON)",
+          retryLoad: "Повторить загрузку",
+          loadingManifest: "Загрузка программы курса…"
         },
         ar: {
           dir: "rtl",
@@ -1593,7 +1735,7 @@
       };
 
       function getLang() {
-        return appState.lang === "ar" ? "ar" : "ky";
+        return appState.lang === "ar" ? "ar" : (appState.lang === "ru" ? "ru" : "ky");
       }
 
       function t() {
@@ -1668,10 +1810,15 @@
         if (gh) gh.title = u.goHomeTitle;
 
         const kyBtn = document.getElementById("langKyBtn");
+        const ruBtn = document.getElementById("langRuBtn");
         const arBtn = document.getElementById("langArBtn");
         if (kyBtn) {
           kyBtn.classList.toggle("active", lang === "ky");
           kyBtn.setAttribute("aria-pressed", lang === "ky" ? "true" : "false");
+        }
+        if (ruBtn) {
+          ruBtn.classList.toggle("active", lang === "ru");
+          ruBtn.setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
         }
         if (arBtn) {
           arBtn.classList.toggle("active", lang === "ar");
@@ -1787,11 +1934,60 @@
         "verb": "Этиш (فِعْلٌ)"
       };
 
+      const RU_LABELS = {
+        "ism": "Исм · имя (اِسْم)",
+        "fi'l": "Фиъл · глагол (فِعْل)",
+        "harf": "Харф · частица (حَرْف)",
+        "raf'": "Рафъ (الرَّفْعُ)",
+        "nasb": "Насб (النَّصْبُ)",
+        "khafd": "Хафд / Джарр (الْخَفْضُ)",
+        "jazm": "Джазм (الْجَزْمُ)",
+        "damma": "Дамма (الضَّمَّةُ)",
+        "fatha": "Фатха (الْفَتْحَةُ)",
+        "kasra": "Касра (الْكَسْرَةُ)",
+        "sukun": "Сукун (السُّكُونُ)",
+        "waw": "Вав (الْوَاوُ)",
+        "alif": "Алиф (الْأَلِفُ)",
+        "ya'": "Йа (الْيَاءُ)",
+        "nun": "Нун (النُّونُ)",
+        "hadhf": "Хазф / усечение (الْحَذْفُ)"
+      };
+
+      const LEGACY_ROLE_RU = {
+        "fa'il": "Фаиль · деятель (فَاعِلٌ)",
+        "na'ib al-fa'il": "Наиб аль-фаиль · страдат. залог (نَائِبُ الْفَاعِلِ)",
+        "maf'ul bihi": "Мафъул бихи · прямое дополнение (مَفْعُولٌ بِهِ)",
+        "maf'ul mutlaq": "Мафъул мутлак · отглагольное имя (مَفْعُولٌ مُطْلَقٌ)",
+        "maf'ul min ajlihi": "Мафъул мин ажлихи · причина (مَفْعُولٌ مِنْ أَجْلِهِ)",
+        "maf'ul ma'ahu": "Мафъул мааху · соучастие (مَفْعُولٌ مَعَهُ)",
+        "zarf zaman": "Обстоятельство времени (ظَرْفُ زَمَانٍ)",
+        "zarf makan": "Обстоятельство места (ظَرْفُ مَكَانٍ)",
+        "mubtada'": "Мубтада · подлежащее (مُبْتَدَأٌ)",
+        "khabar": "Хабар · сказуемое (خَبَرٌ)",
+        "ism kana": "Имя «кана» (اسْمُ كَانَ)",
+        "khabar kana": "Сказуемое «кана» (خَبَرُ كَانَ)",
+        "ism inna": "Имя «инна» (اسْمُ إِنَّ)",
+        "khabar inna": "Сказуемое «инна» (خَبَرُ إِنَّ)",
+        "hal": "Халь · состояние (حَالٌ)",
+        "tamyiz": "Тамйиз · уточнение (تَمْيِيزٌ)",
+        "mustathna": "Мустасна · исключаемое (مُسْتَثْنًى)",
+        "ism la": "Имя «ла» отрицания рода (اسْمُ لَا)",
+        "munada": "Мунада · обращение (مُنَادًى)",
+        "majrur": "Маджрур · с предлогом джарр (مَجْرُورٌ)",
+        "mudaf ilayhi": "Мудаф илайхи · в идафе (مُضَافٌ إِلَيْهِ)",
+        "na't": "Наът · определение (نَعْتٌ)",
+        "ma'tuf": "Маътуф · однородный член (مَعْطُوفٌ)",
+        "tawkid": "Таукид · усиление (تَوْكِيدٌ)",
+        "badal": "Бадаль · приложение / замена (بَدَلٌ)",
+        "fi'l mudari'": "Глагол мудари (فِعْلٌ مُضَارِعٌ)",
+        "verb": "Глагол (فِعْلٌ)"
+      };
+
       function arLabel(val) {
         if (!val) return "—";
-        if (getLang() === "ky") {
-          return KY_LABELS[val] || LEGACY_ROLE_KY[val] || val;
-        }
+        const lang = getLang();
+        if (lang === "ky") return KY_LABELS[val] || LEGACY_ROLE_KY[val] || val;
+        if (lang === "ru") return RU_LABELS[val] || LEGACY_ROLE_RU[val] || val;
         return AR_LABELS[val] || LEGACY_ROLE_AR[val] || val;
       }
 
@@ -1806,17 +2002,26 @@
           })
           .filter((n) => n !== null)
           .sort((a, b) => a - b);
-        const isKy = getLang() === "ky";
-        if (!nums.length) return pullFrom.join(isKy ? ", " : "، ");
+        const lang = getLang();
+        const isLtr = lang !== "ar";
+        if (!nums.length) return pullFrom.join(isLtr ? ", " : "، ");
         if (short) {
           if (nums.length === 1) return `${nums[0]}`;
           const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
           return isContiguous ? `${nums[0]}–${nums[nums.length - 1]}` : nums.join(", ");
         }
-        if (nums.length === 1) return isKy ? `${nums[0]}-сабак` : `الوحدة ${nums[0]}`;
+        if (nums.length === 1) {
+          return lang === "ky" ? `${nums[0]}-сабак` : (lang === "ru" ? `урок ${nums[0]}` : `الوحدة ${nums[0]}`);
+        }
         const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
-        if (isContiguous) return isKy ? `${nums[0]}–${nums[nums.length - 1]}-сабактар` : `الوحدات ${nums[0]}–${nums[nums.length - 1]}`;
-        return isKy ? `${nums.join(", ")}-сабактар` : `الوحدات ${nums.join("، ")}`;
+        if (isContiguous) {
+          return lang === "ky"
+            ? `${nums[0]}–${nums[nums.length - 1]}-сабактар`
+            : (lang === "ru" ? `уроки ${nums[0]}–${nums[nums.length - 1]}` : `الوحدات ${nums[0]}–${nums[nums.length - 1]}`);
+        }
+        return lang === "ky"
+          ? `${nums.join(", ")}-сабактар`
+          : (lang === "ru" ? `уроки ${nums.join(", ")}` : `الوحدات ${nums.join("، ")}`);
       }
 
       function isArText(str) {
@@ -1828,7 +2033,7 @@
 
       function textDirClass(str) {
         if (isArText(str)) return "ar";
-        return getLang() === "ky" ? "ky" : "en";
+        return getLang() === "ar" ? "en" : "ky";
       }
 
       function getCaseClass(caseVal) {
@@ -1935,7 +2140,7 @@
       function renderLegend() {
         const open = appState.showLegend !== false;
         const u = t();
-        const isKy = getLang() === "ky";
+        const isLtr = getLang() !== "ar";
         return `
           <section class="legend-card">
             <div class="legend-header">
@@ -1953,16 +2158,16 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${u.legendRows.map(([cls, color, arTerm, kyTrans, desc]) => isKy ? `
+                    ${u.legendRows.map(([cls, color, arTerm, trans, desc]) => isLtr ? `
                       <tr>
                         <td><span class="legend-chip ${cls} ar"><span class="dot" style="background:${color}"></span><span>${esc(arTerm)}</span></span></td>
-                        <td class="ky" style="font-weight:600;white-space:nowrap;">${esc(kyTrans)}</td>
+                        <td class="ky" style="font-weight:600;white-space:nowrap;">${esc(trans)}</td>
                         <td class="ky muted">${esc(desc)}</td>
                       </tr>
                     ` : `
                       <tr>
                         <td><span class="legend-chip ${cls} ar"><span class="dot" style="background:${color}"></span><span>${esc(arTerm)}</span></span></td>
-                        <td class="ar muted">${esc(kyTrans || "—")}</td>
+                        <td class="ar muted">${esc(trans || "—")}</td>
                       </tr>
                     `).join("")}
                   </tbody>
@@ -1989,7 +2194,8 @@
 
       function renderDashboard() {
         const u = t();
-        const isKy = getLang() === "ky";
+        const lang = getLang();
+        const isLtr = lang !== "ar";
         const overall = calcOverallProgress();
         const hasStarted = overall.totalSessionsDone > 0 || overall.totalDrillsDone > 0 || overall.totalRecallDone > 0;
         const activeMeta = manifest.modules.find((m) => m.id === appState.activeModuleId && loadedModules.has(m.id))
@@ -2007,7 +2213,7 @@
             .map((meta) => {
               const mod = loadedModules.get(meta.id);
               const isAvailable = meta.available && Boolean(mod);
-              const subTitle = (meta.title && meta.title.ky) || "";
+              const subTitle = (meta.title && (meta.title[lang] || meta.title.ky)) || "";
               if (!isAvailable) {
                 return `
                   <article class="module-card locked" aria-disabled="true">
@@ -2015,7 +2221,7 @@
                       <div>
                         <span class="badge">${esc(u.lockedBadge(meta.number))}</span>
                         <h3 class="ar" style="margin:8px 0 2px;font-size:1.18rem;">${esc(meta.title.ar)}</h3>
-                        ${isKy && subTitle ? `<p class="ky muted" style="margin:0;font-size:0.82rem;">${esc(subTitle)}</p>` : ""}
+                        ${isLtr && subTitle ? `<p class="ky muted" style="margin:0;font-size:0.82rem;">${esc(subTitle)}</p>` : ""}
                       </div>
                       ${renderRing(0, 52, 5)}
                     </div>
@@ -2036,7 +2242,7 @@
                 `<span class="session-dot ${ms.sessions[s.id] ? "done" : ""}" title="${esc(s.label)}"></span>`
               ).join("");
               const pullFrom = (mod.review && mod.review.pullFrom) || [];
-              const cardKyTitle = (mod.title && mod.title.ky) || subTitle;
+              const cardSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || subTitle;
 
               return `
                 <article class="module-card active" data-open-module="${esc(mod.id)}" tabindex="0" role="button">
@@ -2047,7 +2253,7 @@
                         ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom, true)))}</span>` : ""}
                       </div>
                       <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
-                      ${isKy && cardKyTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardKyTitle)}</p>` : ""}
+                      ${isLtr && cardSubTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardSubTitle)}</p>` : ""}
                     </div>
                     ${renderRing(prog.pct, 56, 5)}
                   </div>
@@ -2060,12 +2266,12 @@
             })
             .join("");
 
-          const phaseMain = isKy ? (phase.title.ky || phase.title.ar) : phase.title.ar;
+          const phaseMain = isLtr ? (phase.title[lang] || phase.title.ky || phase.title.ar) : phase.title.ar;
           return `
             <details class="phase-block" open>
               <summary class="phase-header">
                 <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;"><span class="phase-chevron" aria-hidden="true">▾</span>${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
-                ${isKy ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
+                ${isLtr ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
               </summary>
               <div class="phase-grid">${cards}</div>
             </details>
@@ -2653,13 +2859,14 @@
 
       function renderModuleView(mod) {
         const u = t();
-        const isKy = getLang() === "ky";
+        const lang = getLang();
+        const isLtr = lang !== "ar";
         const ms = getModState(mod.id);
         const prog = calcModuleProgress(mod);
         const availableMods = manifest.modules.filter((m) => m.available && loadedModules.has(m.id));
         const pulledCount = getPulledReviewItems(mod).length;
         const metaRec = manifest.modules.find((m) => m.id === mod.id);
-        const modKyTitle = (mod.title && mod.title.ky) || (metaRec && metaRec.title && metaRec.title.ky) || "";
+        const modSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || (metaRec && metaRec.title && (metaRec.title[lang] || metaRec.title.ky)) || "";
 
         let tabContent = "";
         if (appState.activeTab === "models") tabContent = renderModelsTab(mod);
@@ -2671,9 +2878,12 @@
             <div class="module-nav-row">
               <button class="btn btn-sm" id="backDashboardBtn" type="button">${esc(u.backDash)}</button>
               <select class="field-select" id="moduleSwitcher" style="width:auto;min-width:210px;padding:6px 10px;">
-                ${availableMods.map((m) => `
-                  <option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${isKy ? `${m.number}-сабак: ${esc(m.title.ky || m.title.ar)}` : `الوحدة ${m.number}: ${esc(m.title.ar)}`}</option>
-                `).join("")}
+                ${availableMods.map((m) => {
+                  const optLabel = lang === "ky"
+                    ? `${m.number}-сабак: ${m.title.ky || m.title.ar}`
+                    : (lang === "ru" ? `Урок ${m.number}: ${m.title.ru || m.title.ar}` : `الوحدة ${m.number}: ${m.title.ar}`);
+                  return `<option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${esc(optLabel)}</option>`;
+                }).join("")}
               </select>
               ${pulledCount > 0 ? `
                 <button class="btn btn-sm btn-accent" id="openReviewBtn" type="button">${esc(u.reviewBtn(pulledCount))}</button>
@@ -2683,7 +2893,7 @@
             <div style="display:flex;align-items:center;gap:14px;">
               <div>
                 <h1 class="ar" style="margin:0;font-size:1.55rem;">${esc(mod.title.ar)}</h1>
-                <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.phase, mod.number, modKyTitle))}</div>
+                <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.phase, mod.number, isLtr ? modSubTitle : ""))}</div>
               </div>
               ${renderRing(prog.pct, 60, 5.5)}
             </div>
@@ -3106,15 +3316,15 @@
       }
 
       async function loadModulesForLang(lang) {
-        const targetLang = lang === "ar" ? "ar" : "ky";
+        const targetLang = lang === "ar" ? "ar" : (lang === "ru" ? "ru" : "ky");
         const cache = loadedModulesByLang[targetLang];
         if (cache.size === 0 && manifest) {
           const avail = (manifest.modules || []).filter((m) => m.available);
           await Promise.all(
             avail.map(async (meta) => {
-              const langPath = targetLang === "ky" ? `data/modules/ky/${meta.id}.json` : meta.path;
+              const langPath = targetLang === "ar" ? meta.path : `data/modules/${targetLang}/${meta.id}.json`;
               let res = await fetch(langPath, { cache: "no-cache" });
-              if (!res.ok && targetLang === "ky") {
+              if (!res.ok && targetLang !== "ar") {
                 res = await fetch(meta.path, { cache: "no-cache" });
               }
               if (!res.ok) throw new Error(`HTTP ${res.status} loading ${langPath}`);
@@ -3136,7 +3346,7 @@
         document.querySelectorAll("[data-set-lang]").forEach((btn) => {
           btn.onclick = async () => {
             const nextLang = btn.getAttribute("data-set-lang");
-            if (nextLang !== "ky" && nextLang !== "ar") return;
+            if (nextLang !== "ky" && nextLang !== "ru" && nextLang !== "ar") return;
             if (appState.lang === nextLang) return;
             appState.lang = nextLang;
             saveState();
