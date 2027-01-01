@@ -220,7 +220,6 @@
       line-height: 1.55;
     }
 
-    html[dir="ltr"] .tab-btn,
     html[dir="ltr"] .irab-formula {
       font-family: "Golos Text", "Scheherazade New", sans-serif;
     }
@@ -417,11 +416,6 @@
       width: 100%;
     }
 
-    .chapter-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
 
     .lang-menu {
       position: relative;
@@ -711,39 +705,9 @@
       transform: scaleX(-1);
     }
 
-    .row-btn {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 56px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: inherit;
-      background: none;
-      color: var(--text);
-      font-size: 1.05rem;
-      font-weight: 500;
-      line-height: 1.35;
-      text-align: start;
-      list-style: none;
-      cursor: pointer;
-    }
 
-    .row-btn::-webkit-details-marker {
-      display: none;
-    }
 
-    .row-btn > :nth-child(2) {
-      flex: 1;
-      min-width: 0;
-      margin: 0;
-      font: inherit;
-    }
 
-    .row-btn > .ico {
-      color: var(--accent);
-    }
 
     .ico-chevron {
       transition: transform 0.18s ease;
@@ -891,59 +855,13 @@
     }
 
     /* Phases & Module Cards */
-    .phase-block {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--bg-card);
-      box-shadow: var(--shadow);
-    }
 
     /* Module View */
-    .module-head {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
 
-    .module-nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
 
     /* Tabs */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 6px;
-    }
 
-    .tab-btn {
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-ar);
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
 
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      border: 1px solid var(--border);
-    }
 
     /* Matn & Rule */
     .matn-box {
@@ -966,14 +884,6 @@
       border-top: 1px dashed color-mix(in srgb, var(--border) 65%, transparent);
     }
 
-    .matn-num {
-      font-family: var(--font-en);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      min-width: 22px;
-      direction: ltr;
-    }
 
     .restatement-box {
       padding: 14px 16px;
@@ -1267,21 +1177,6 @@
         font-size: 1.38rem;
         padding: 4px 11px;
       }
-      .module-nav-row {
-        width: 100%;
-      }
-      .module-nav-row .field-select {
-        flex: 1 1 100%;
-        min-width: 0 !important;
-      }
-      .tabs-bar {
-        gap: 4px;
-        padding: 4px;
-      }
-      .tab-btn {
-        padding: 10px 4px;
-        font-size: 0.92rem;
-      }
     }
 
     .feedback-ok {
@@ -1305,16 +1200,7 @@
       gap: 8px;
     }
 
-    .spaced-review-card {
-      border: 1.5px solid var(--accent-gold);
-      background: color-mix(in srgb, var(--accent-gold) 8%, var(--bg-card));
-    }
 
-    .notes-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
 
     .muted {
       color: var(--text-muted);
@@ -1324,7 +1210,7 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" href="days.css?v=7" />
+  <link rel="stylesheet" href="days.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -1353,7 +1239,7 @@
     </div>
   </main>
 
-  <script src="days.js?v=7"></script>
+  <script src="days.js?v=8"></script>
   <script>
     (function () {
       const STORAGE_KEY = "ajurumiyah_academy_v1";
@@ -1362,10 +1248,7 @@
         theme: "light",
         lang: "ky",
         langChosen: false,
-        activeView: "dashboard",
         section: "path",
-        activeModuleId: "m01",
-        activeTab: "rule",
         modules: {}
       };
 
@@ -1377,11 +1260,14 @@
       let loadError = null;
       let selectedModelWord = {};
       let irabSelection = {};
-      let notesDrawerOpen = false;
-      let spacedReviewOpen = {};
 
       const UI = {
         ky: {
+          colors: "Түстөр",
+          restatementHeading: "Эреженин түшүндүрмөсү",
+          conditionsHeading: "Шарттар жана эрежелер",
+          governorHeading: "Амил (Башкаруучу сөз · الْعَامِلُ)",
+          recallHeading: "Оозеки кайталоо (الِاسْتِذْكَارُ)",
           dir: "ltr",
           textCls: "ky",
           pageTitle: "Ажуррумия Академиясы · أكاديمية الآجرومية",
@@ -1389,23 +1275,16 @@
           langShort: "КЫР",
           langMenuAria: "Тил жана тема",
           legendShort: "Иъраб түстөрү",
-          chaptersAria: "Баптар",
           greeting: "Ассалоому алейкум!",
           streak: (n) => n ? `Катары менен ${n} күн` : "Бүгүн баштаңыз",
-          colors: "Түстөр",
           close: "Жабуу",
-          lessonDone: "Бап бүттү!",
           siteHome: "Сайттын башкы бети",
-          chapterSteps: "Бул бапты түшүндүргөн кадамдар",
           audioLabel: "Матнды угуу",
-          backMatn: "← Бардык кадамдар",
           goHomeTitle: "Башкы бетке кайтуу",
           themeLight: "☀ Жарык",
           themeDark: "🌙 Караңгы",
           themeLightAria: "Жарык темага өтүү",
           themeDarkAria: "Караңгы темага өтүү",
-          hide: "Жашыруу",
-          show: "Көрсөтүү",
           legendCols: ["Арабча", "Транскрипция", "Кыргызча мааниси / Жөндөмө"],
           legendRows: [
             ["c-raf", "var(--raf)", "الرَّفْعُ", "Рафъ", "Атооч жөндөмө · фаил / мубтада / хабар"],
@@ -1417,27 +1296,10 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Кызматчы сөз"]
           ],
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
-          unitLabel: (n) => `${n}-бап`,
-          reviewHeaderBadge: (rng) => `↻ Мурдагыларды кайталоо · ${rng}`,
-          reviewHeading: "Бапка чейинки кайталоо",
-          reviewSub: (d, t) => `Мурдагы баптардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
-          hideReview: "Кайталоону жашыруу",
-          showReview: "Кайталоону ачуу",
-          fromUnit: (n) => `${n}-баптан`,
-          reviewed: "Кайталанды",
           showAnswer: "Жообун көрүү",
-          matnHeading: "Матндын тексти (نَصُّ الْمَتْنِ)",
-          matnBadge: "Толук харакаттуу арабча матн",
-          restatementHeading: "ЭРЕЖЕНИН ТҮШҮНДҮРМӨСҮ",
-          conditionsHeading: "Шарттар жана эрежелер",
-          governorHeading: "Амил (Башкаруучу сөз · الْعَامِلُ)",
-          recallHeading: "Оозеки кайталоо (الِاسْتِذْكَارُ)",
-          recallProgress: (d, t) => `${t} суроодон ${d} өздөштүрүлдү`,
-          qPrefix: (i) => `С${i}:`,
           mastered: "Өздөштүрдүм",
-          modelBadge: (i) => `Үлгү ${i} · Иъраб талдоосун көрүү үчүн сөздү басыңыз`,
+          modelHint: "Сөздү бассаңыз, анын талдоосу гана калат",
           showAllWords: "Бардык сөздөрдү көрүү",
-          showingAllWords: (n) => `Бардык сөздөр көрсөтүлүүдө (${n})`,
           uninflected: "Аягы туруктуу · Өзгөрбөс (مَبْنِيّ)",
           kvProof: "Далил:",
           kvRole: "Кызматы:",
@@ -1452,8 +1314,8 @@
           inProgressBadge: "Аткарылууда",
           selfGradeBadge: "Өзүн-өзү текшерүү",
           masteredBadge: "✓ Өздөштүрүлдү",
-          step1Badge: "1-кадам: Алды сызылган сөздү басыңыз",
-          step2Badge: "2-кадам: Иъраб талааларын тандаңыз",
+          step1Badge: "Адегенде алды сызылган сөздү басыңыз",
+          step2Badge: "Эми иъраб талааларын тандаңыз",
           chooseProof: "Далилди тандаңыз…",
           legacySavedPrefix: "Мурда сакталган жооп: ",
           legacyNotice: "Бул жооп мурунку тилде/версияда сакталган; жогорудан жаңы жоопту тандаңыз же «Кайра баштоо» баскычын басыңыз.",
@@ -1487,21 +1349,16 @@
           modelAnswerTitle: "Үлгү жооп",
           gradePass: "Өздөштүрдүм ✓",
           gradeRetry: "Кайра кайталоо ↺",
-          unsupportedDrill: "Колдоого алынбаган көнүгүү түрү: ",
-          notesBtn: "📝 Сабак белгилери",
-          moduleMetaLine: (num, sub) => `${num}-бап. ${sub}`,
-          notesTitle: (num) => `Бап боюнча белгилер (${num}-бап)`,
-          notesAutoSave: "Жетишкендигиңиз ушул браузерде сакталат",
-          notesPlaceholder: "Бул сабак боюнча өз белгилериңизди, суроолоруңузду же устаздын пайдаларын жазыңыз…",
-          tabsAria: "Сабактын бөлүмдөрү",
-          tabRule: "Эреже (القاعدة)",
-          tabModels: "Иъраб үлгүсү (النموذج)",
-          tabDrills: "Көнүгүүлөр (التدريبات)",
           loadErrTitle: "Сабак файлдарын (JSON) жүктөө мүмкүн болгон жок",
           retryLoad: "Кайра жүктөө",
           loadingManifest: "Программанын мазмуну жүктөлүүдө…"
         },
         ru: {
+          colors: "Цвета",
+          restatementHeading: "Пояснение правила",
+          conditionsHeading: "Условия и правила",
+          governorHeading: "Амиль (Управляющее слово · الْعَامِلُ)",
+          recallHeading: "Устное повторение (الِاسْتِذْكَارُ)",
           dir: "ltr",
           textCls: "ky",
           pageTitle: "Академия Аджуррумия · أكاديمية الآجرومية",
@@ -1509,7 +1366,6 @@
           langShort: "РУС",
           langMenuAria: "Язык и тема",
           legendShort: "Цвета иъраба",
-          chaptersAria: "Главы",
           greeting: "Ас-саляму алейкум!",
           streak: (n) => {
             if (!n) return "Начните серию сегодня";
@@ -1517,20 +1373,14 @@
             const w = d === 1 && h !== 11 ? "день" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? "дня" : "дней";
             return `${n} ${w} подряд`;
           },
-          colors: "Цвета",
           close: "Закрыть",
-          lessonDone: "Глава завершена!",
           siteHome: "Главная страница сайта",
-          chapterSteps: "Шаги по этой главе",
           audioLabel: "Слушать матн",
-          backMatn: "← Все шаги",
           goHomeTitle: "Вернуться на главную",
           themeLight: "☀ Светлая",
           themeDark: "🌙 Тёмная",
           themeLightAria: "Переключиться на светлую тему",
           themeDarkAria: "Переключиться на тёмную тему",
-          hide: "Скрыть",
-          show: "Показать",
           legendCols: ["Арабский", "Транскрипция", "Русское значение / Падеж"],
           legendRows: [
             ["c-raf", "var(--raf)", "الرَّفْعُ", "Рафъ", "Именительный падеж · фаиль / мубтада / хабар"],
@@ -1542,27 +1392,10 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Служебное слово / частица"]
           ],
           serverAlert: `<strong>Для <code class="en-inline">fetch()</code> нужен локальный сервер:</strong> открытие файла через <code class="en-inline">file://</code> блокирует загрузку уроков. Команда:`,
-          unitLabel: (n) => `Глава ${n}`,
-          reviewHeaderBadge: (rng) => `↻ Интервальное повторение · ${rng}`,
-          reviewHeading: "Повторение перед главой",
-          reviewSub: (d, t) => `Устное повторение прошлых глав (выполнено ${d} из ${t}).`,
-          hideReview: "Скрыть повторение",
-          showReview: "Открыть повторение",
-          fromUnit: (n) => `Из главы ${n}`,
-          reviewed: "Повторено",
           showAnswer: "Показать ответ",
-          matnHeading: "Текст матна (نَصُّ الْمَتْنِ)",
-          matnBadge: "Полностью огласованный арабский матн",
-          restatementHeading: "ПОЯСНЕНИЕ ПРАВИЛА",
-          conditionsHeading: "Условия и правила",
-          governorHeading: "Амиль (Управляющее слово · الْعَامِلُ)",
-          recallHeading: "Устное повторение (الِاسْتِذْكَارُ)",
-          recallProgress: (d, t) => `Освоено ${d} из ${t}`,
-          qPrefix: (i) => `В${i}:`,
           mastered: "Освоил",
-          modelBadge: (i) => `Модель ${i} · Нажмите на слово, чтобы увидеть разбор`,
+          modelHint: "Нажмите на слово, чтобы оставить только его разбор",
           showAllWords: "Показать все слова",
-          showingAllWords: (n) => `Показаны все слова (${n})`,
           uninflected: "Неизменяемое (مَبْنِيّ)",
           kvProof: "Признак:",
           kvRole: "Роль:",
@@ -1577,8 +1410,8 @@
           inProgressBadge: "В процессе",
           selfGradeBadge: "Самопроверка",
           masteredBadge: "✓ Освоено",
-          step1Badge: "Шаг 1: Нажмите на подчёркнутое слово",
-          step2Badge: "Шаг 2: Выберите параметры иъраба",
+          step1Badge: "Сначала нажмите на подчёркнутое слово",
+          step2Badge: "Теперь заполните поля иъраба",
           chooseProof: "Выберите признак…",
           legacySavedPrefix: "Ранее сохранённый ответ: ",
           legacyNotice: "Этот ответ сохранён в другой языковой версии; выберите новый ответ выше или нажмите «Сбросить».",
@@ -1612,21 +1445,16 @@
           modelAnswerTitle: "Эталонный ответ",
           gradePass: "Освоил ✓",
           gradeRetry: "Повторить ↺",
-          unsupportedDrill: "Неподдерживаемый тип упражнения: ",
-          notesBtn: "📝 Заметки к уроку",
-          moduleMetaLine: (num, sub) => `Глава ${num}. ${sub}`,
-          notesTitle: (num) => `Заметки к главе ${num}`,
-          notesAutoSave: "Сохраняется на этом устройстве",
-          notesPlaceholder: "Записывайте сюда свои заметки, вопросы и пояснения преподавателя…",
-          tabsAria: "Разделы урока",
-          tabRule: "Правило (القاعدة)",
-          tabModels: "Образец иъраба (النموذج)",
-          tabDrills: "Упражнения (التدريبات)",
           loadErrTitle: "Не удалось загрузить файлы уроков (JSON)",
           retryLoad: "Повторить загрузку",
           loadingManifest: "Загрузка программы курса…"
         },
         ar: {
+          colors: "الألوان",
+          restatementHeading: "خُلَاصَةُ الْقَاعِدَةِ",
+          conditionsHeading: "الشُّرُوطُ وَالضَّوَابِطُ",
+          governorHeading: "الْعَامِلُ",
+          recallHeading: "الِاسْتِذْكَارُ الشَّفَوِيُّ",
           dir: "rtl",
           textCls: "ar",
           pageTitle: "أكاديمية الآجرومية · دورة النحو",
@@ -1634,7 +1462,6 @@
           langShort: "عربي",
           langMenuAria: "اللغة والمظهر",
           legendShort: "ألوان الإعراب",
-          chaptersAria: "الأبواب",
           greeting: "السلام عليكم",
           streak: (n) => {
             if (!n) return "ابدأ سلسلتك اليوم";
@@ -1643,13 +1470,9 @@
             const h = n % 100;
             return h >= 3 && h <= 10 ? `${n} أيام متتالية` : `${n} يومًا متتاليًا`;
           },
-          colors: "الألوان",
           close: "إغلاق",
-          lessonDone: "اكتمل الباب!",
           siteHome: "الصفحة الرئيسية للموقع",
-          chapterSteps: "خطوات هذا الباب",
           audioLabel: "استمع إلى المتن",
-          backMatn: "→ كل الخطوات",
           goHomeTitle: "العودة إلى لوحة التقدم",
           themeLight: "☀ فاتح",
           themeDark: "🌙 داكن",
@@ -1662,8 +1485,6 @@
           resetConfirm: "هل تريد تصفير جميع بيانات التقدم والإجابات المحفوظة والملاحظات من المتصفح؟\nلا يمكن التراجع عن هذه الخطوة (يمكنك تصدير نسخة JSON أولًا).",
           invalidJson: "بنية ملف JSON غير صالحة.",
           importFailed: "فشل استيراد ملف JSON: ",
-          hide: "إخفاء",
-          show: "إظهار",
           legendCols: ["المصطلح", "الدلالة"],
           legendRows: [
             ["c-raf", "var(--raf)", "الرَّفْعُ", "فاعل / مبتدأ / خبر"],
@@ -1675,27 +1496,10 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", ""]
           ],
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
-          unitLabel: (n) => `الباب ${n}`,
-          reviewHeaderBadge: (rng) => `↻ مراجعة تراكمية · من: ${rng}`,
-          reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
-          reviewSub: (d, t) => `استذكار من الأبواب السابقة (تمت مراجعة ${d} من ${t}).`,
-          hideReview: "إخفاء المراجعة",
-          showReview: "فتح المراجعة",
-          fromUnit: (n) => `من الباب ${n}`,
-          reviewed: "تمت المراجعة",
           showAnswer: "إظهار الإجابة",
-          matnHeading: "نَصُّ الْمَتْنِ",
-          matnBadge: "المتن مشكولًا بالكامل",
-          restatementHeading: "خُلَاصَةُ الْقَاعِدَةِ",
-          conditionsHeading: "الشُّرُوطُ وَالضَّوَابِطُ",
-          governorHeading: "الْعَامِلُ",
-          recallHeading: "الِاسْتِذْكَارُ الشَّفَوِيُّ",
-          recallProgress: (d, t) => `تم إتقان ${d} من ${t}`,
-          qPrefix: (i) => `س${i}:`,
           mastered: "مُتْقَن",
-          modelBadge: (i) => `النموذج ${i} · اضغط على الكلمة لعرض إعرابها`,
+          modelHint: "اضغط على الكلمة ليظهر إعرابها وحدها",
           showAllWords: "عرض جميع الكلمات",
-          showingAllWords: (n) => `عرض جميع الكلمات (${n})`,
           uninflected: "مَبْنِيّ / غَيْرُ مُعْرَبٍ",
           kvProof: "الدليل:",
           kvRole: "الموقع:",
@@ -1710,8 +1514,8 @@
           inProgressBadge: "قيد الحل",
           selfGradeBadge: "تقييم ذاتي",
           masteredBadge: "✓ مُتْقَن",
-          step1Badge: "الخطوة ١: اضغط الكلمة المسطَّرة",
-          step2Badge: "الخطوة ٢: اختر الإعراب",
+          step1Badge: "اضغط أولًا على الكلمة المسطَّرة",
+          step2Badge: "املأ الآن حقول الإعراب",
           chooseProof: "اختر الدليل…",
           legacySavedPrefix: "إجابة محفوظة سابقة: ",
           legacyNotice: "توجد إجابة محفوظة من نسخة/لغة سابقة؛ يمكنك اختيار الإجابة الجديدة أعلاه أو الضغط على «إعادة ضبط».",
@@ -1745,16 +1549,6 @@
           modelAnswerTitle: "الإجابة النموذجية",
           gradePass: "أَتْقَنْتُهُ ✓",
           gradeRetry: "مراجعة مجدداً ↺",
-          unsupportedDrill: "نوع تدريب غير مدعوم: ",
-          notesBtn: "📝 ملاحظات الدرس",
-          moduleMetaLine: (num) => `الباب ${num}`,
-          notesTitle: (num) => `ملاحظات الباب ${num}`,
-          notesAutoSave: "تُحفظ تلقائيًا في المتصفح",
-          notesPlaceholder: "اكتب ملاحظاتك أو أسئلتك أو فوائد الشيخ لهذه الوحدة…",
-          tabsAria: "أقسام الوحدة",
-          tabRule: "القاعدة",
-          tabModels: "النموذج الإعرابي",
-          tabDrills: "التدريبات",
           loadErrTitle: "تعذّر تحميل ملفات الوحدات (JSON)",
           retryLoad: "إعادة التحميل",
           loadingManifest: "جارٍ تحميل فهرس المنهج…"
@@ -2027,39 +1821,6 @@
         return AR_LABELS[val] || LEGACY_ROLE_AR[val] || val;
       }
 
-      function formatReviewRange(pullFrom, short = false) {
-        if (!Array.isArray(pullFrom) || !pullFrom.length) return "";
-        const nums = pullFrom
-          .map((id) => {
-            const m = loadedModules.get(id);
-            if (m && typeof m.number === "number") return m.number;
-            const match = String(id).match(/\d+/);
-            return match ? parseInt(match[0], 10) : null;
-          })
-          .filter((n) => n !== null)
-          .sort((a, b) => a - b);
-        const lang = getLang();
-        const isLtr = lang !== "ar";
-        if (!nums.length) return pullFrom.join(isLtr ? ", " : "، ");
-        if (short) {
-          if (nums.length === 1) return `${nums[0]}`;
-          const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
-          return isContiguous ? `${nums[0]}–${nums[nums.length - 1]}` : nums.join(", ");
-        }
-        if (nums.length === 1) {
-          return lang === "ky" ? `${nums[0]}-бап` : (lang === "ru" ? `глава ${nums[0]}` : `الباب ${nums[0]}`);
-        }
-        const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
-        if (isContiguous) {
-          return lang === "ky"
-            ? `${nums[0]}–${nums[nums.length - 1]}-баптар`
-            : (lang === "ru" ? `главы ${nums[0]}–${nums[nums.length - 1]}` : `الأبواب ${nums[0]}–${nums[nums.length - 1]}`);
-        }
-        return lang === "ky"
-          ? `${nums.join(", ")}-баптар`
-          : (lang === "ru" ? `главы ${nums.join(", ")}` : `الأبواب ${nums.join("، ")}`);
-      }
-
       function isArText(str) {
         const s = String(str || "");
         const hasAr = /[\u0600-\u06FF]/.test(s);
@@ -2121,29 +1882,6 @@
         return sum;
       }
 
-      function renderRing(pct, size = 58, stroke = 5.5) {
-        const r = (size - stroke) / 2;
-        const circ = 2 * Math.PI * r;
-        const offset = circ - (Math.min(100, Math.max(0, pct)) / 100) * circ;
-        return `
-          <div class="ring-wrap" style="width:${size}px;height:${size}px">
-            <svg class="ring-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-              <circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}"></circle>
-              <circle
-                class="ring-fill"
-                cx="${size / 2}"
-                cy="${size / 2}"
-                r="${r}"
-                stroke-width="${stroke}"
-                stroke-dasharray="${circ.toFixed(2)}"
-                stroke-dashoffset="${offset.toFixed(2)}"
-              ></circle>
-            </svg>
-            <span class="ring-label">${pct}%</span>
-          </div>
-        `;
-      }
-
       function renderLegend() {
         const u = t();
         const isLtr = getLang() !== "ar";
@@ -2196,15 +1934,14 @@
 
       function showGreeting() {
         const u = t();
-        const on = Boolean(manifest) && !loadError && appState.langChosen && appState.activeView !== "module"
-          && currentSection() === "path" && !(appState.days && appState.days.open);
+        const on = Boolean(manifest) && !loadError && appState.langChosen && currentSection() === "path" && !(appState.days && appState.days.open);
         document.getElementById("greet").hidden = !on;
         document.body.classList.toggle("has-greet", on);
         document.getElementById("greetText").textContent = u.greeting;
         document.getElementById("greetStreak").textContent = u.streak(window.NahwDays.streak());
       }
 
-      // Новая отметка в уроке продлевает серию дней, полный урок показывает анимацию
+      // Новая отметка в уроке продлевает серию дней, анимацию показывает пройденный шаг
       let lastProgress = null;
       function trackProgress() {
         if (!manifest || loadedModules.size < manifest.modules.length) return;
@@ -2216,7 +1953,6 @@
             const today = window.NahwDays.today();
             const dates = Array.isArray(appState.activeDates) ? appState.activeDates : [];
             if (!dates.includes(today)) appState.activeDates = [...dates, today];
-            if (p.pct === 100 && was.pct < 100) celebrate(t().lessonDone);
           }
         }
         lastProgress = now;
@@ -2232,71 +1968,7 @@
         setTimeout(() => box.remove(), 2200);
       }
 
-      function getPulledReviewItems(mod) {
-        const pullIds = (mod.review && mod.review.pullFrom) || [];
-        const items = [];
-        for (const srcId of pullIds) {
-          const srcMod = loadedModules.get(srcId);
-          if (srcMod && Array.isArray(srcMod.recall)) {
-            srcMod.recall.forEach((qa, idx) => {
-              items.push({
-                key: `${srcId}:${idx}`,
-                srcId,
-                srcNumber: srcMod.number,
-                srcTitleAr: srcMod.title.ar,
-                q: qa.q,
-                a: qa.a
-              });
-            });
-          }
-        }
-        return items;
-      }
-
-      function renderSpacedReview(mod) {
-        const items = getPulledReviewItems(mod);
-        if (!items.length) return "";
-        const open = !!spacedReviewOpen[mod.id];
-        const ms = getModState(mod.id);
-        const doneCount = items.filter((it) => !!ms.reviewAck[it.key]).length;
-        const u = t();
-
-        return `
-          <section class="card spaced-review-card">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <div>
-                <span class="badge">${esc(u.reviewHeaderBadge(formatReviewRange(mod.review.pullFrom)))}</span>
-                <h2 class="${u.textCls}" style="margin:6px 0 2px;font-size:1.25rem;">${esc(u.reviewHeading)}</h2>
-                <p class="${u.textCls} muted" style="margin:0;font-size:0.84rem;">${esc(u.reviewSub(doneCount, items.length))}</p>
-              </div>
-              <button class="btn btn-sm" id="toggleReviewBtn" type="button" aria-expanded="${open}">${esc(open ? u.hideReview : u.showReview)}</button>
-            </div>
-            ${open ? `<div class="stack" style="margin-top:12px;gap:10px;">
-              ${items.map((it) => {
-                const checked = !!ms.reviewAck[it.key];
-                return `
-                  <div class="recall-item">
-                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
-                      <span class="badge">${esc(u.fromUnit(it.srcNumber))} · <span class="ar">${esc(it.srcTitleAr)}</span></span>
-                      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;">
-                        <input type="checkbox" data-review-ack="${esc(it.key)}" ${checked ? "checked" : ""} />
-                        <span>${esc(u.reviewed)}</span>
-                      </label>
-                    </div>
-                    <div class="${textDirClass(it.q)}" style="font-weight:600;">${esc(it.q)}</div>
-                    <details>
-                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">${esc(u.showAnswer)}</summary>
-                      <div class="${textDirClass(it.a)}" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(it.a)}</div>
-                    </details>
-                  </div>
-                `;
-              }).join("")}
-            </div>` : ""}
-          </section>
-        `;
-      }
-
-      // Запись чтения главы. Появляется, когда у урока в data/modules/manifest.json есть
+      // Запись чтения матна. Появляется, когда у части в data/modules/manifest.json есть
       // "audio": {"src": "audio/m01.mp3", "reciter": "имя чтеца"}
       function renderAudio(modId) {
         const meta = manifest.modules.find((m) => m.id === modId);
@@ -2310,202 +1982,123 @@
       }
 
       function renderMatnLines(mod, only) {
-        const lines = mod.tabs.rule.matn || [];
-        return `<div class="matn-box">${(only || lines.map((_, i) => i + 1)).map((n) => `
-          <div class="matn-line ar-matn">
-            <span class="matn-num">${n}.</span>
-            <span>${esc(lines[n - 1])}</span>
-          </div>`).join("")}</div>`;
+        return only.map((n) => `<p class="matn-line ar-matn">${esc(mod.tabs.rule.matn[n - 1])}</p>`).join("");
       }
 
-      function renderRuleTab(mod) {
-        const rule = mod.tabs.rule;
-        const ms = getModState(mod.id);
-        const recall = mod.recall || [];
-        const u = t();
-
+      function renderConditions(list) {
         return `
-          <div class="stack">
-            <section class="card stack">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3 class="${u.textCls}" style="margin:0;font-size:1.22rem;">${esc(u.matnHeading)}</h3>
-                <span class="badge">${esc(u.matnBadge)}</span>
-              </div>
-              ${renderMatnLines(mod)}
-              ${renderAudio(mod.id)}
+          <div class="conditions-grid">
+            ${list.map((c) => `
+              <div class="condition-card">
+                <div class="condition-name ${textDirClass(c.name)}">${esc(c.name)}</div>
+                <p class="condition-note ${textDirClass(c.note)}">${esc(c.note)}</p>
+              </div>`).join("")}
+          </div>`;
+      }
 
-              <div class="restatement-box">
-                <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);">${esc(u.restatementHeading)}</div>
-                <div class="${textDirClass(rule.restatement)}" style="margin-top:4px;font-size:0.96rem;">${esc(rule.restatement)}</div>
-              </div>
-            </section>
+      function renderContrast(contrast) {
+        return `
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${contrast.columns.map((col) => `<th class="${textDirClass(col)}">${esc(col)}</th>`).join("")}</tr></thead>
+              <tbody>${contrast.rows.map((row) => `<tr>${row.map((cell) => `<td class="${textDirClass(cell)}">${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>`;
+      }
 
-            <section class="card stack">
-              <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.conditionsHeading)}</h3>
-              <div class="conditions-grid">
-                ${(rule.conditions || []).map((c) => `
-                  <div class="condition-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <span class="${textDirClass(c.name)}" style="font-size:1.08rem;font-weight:700;color:var(--accent-gold);">${esc(c.name)}</span>
-                    </div>
-                    <p class="${textDirClass(c.note)}" style="margin:6px 0 0;font-size:0.9rem;color:var(--text-soft);">${esc(c.note)}</p>
-                  </div>
-                `).join("")}
-              </div>
-            </section>
+      function renderRecall(mod, idx) {
+        const qa = mod.recall[idx];
+        const u = t();
+        return `
+          <div class="recall-item">
+            <div class="${textDirClass(qa.q)}" style="font-weight:600;">${esc(qa.q)}</div>
+            <details data-k="r-${mod.id}-${idx}">
+              <summary>${esc(u.showAnswer)}</summary>
+              <div class="recall-answer ${textDirClass(qa.a)}">${esc(qa.a)}</div>
+            </details>
+            <label class="recall-check">
+              <input type="checkbox" data-recall="${mod.id}:${idx}" ${getModState(mod.id).recall[String(idx)] ? "checked" : ""} />
+              <span>${esc(u.mastered)}</span>
+            </label>
+          </div>`;
+      }
 
-            ${rule.governor ? `
-              <section class="card stack">
-                <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.governorHeading)}</h3>
-                <div class="${textDirClass(rule.governor)}" style="font-size:0.94rem;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">${esc(rule.governor)}</div>
-              </section>
-            ` : ""}
-
-            ${rule.contrast ? `
-              <section class="card stack">
-                <div>
-                  <h3 class="${textDirClass(rule.contrast.title)}" style="margin:0;font-size:1.1rem;">${esc(rule.contrast.title)}</h3>
-                </div>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        ${(rule.contrast.columns || []).map((col) => `<th class="${textDirClass(col)}">${esc(col)}</th>`).join("")}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${(rule.contrast.rows || []).map((row) => `
-                        <tr>
-                          ${row.map((cell) => {
-                            const cls = textDirClass(cell);
-                            return `<td class="${cls}" style="${cls === "ar" ? "font-size:1.06rem;font-weight:600;" : ""}">${esc(cell)}</td>`;
-                          }).join("")}
-                        </tr>
-                      `).join("")}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            ` : ""}
-
-            <section class="card stack">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.recallHeading)}</h3>
-                <span class="badge">${esc(u.recallProgress(recall.filter((_, idx) => !!ms.recall[String(idx)]).length, recall.length))}</span>
-              </div>
-              ${recall.map((qa, idx) => {
-                const mastered = !!ms.recall[String(idx)];
-                return `
-                  <div class="recall-item">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                      <span class="${textDirClass(qa.q)}" style="font-weight:600;">${esc(u.qPrefix(idx + 1))} ${esc(qa.q)}</span>
-                      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;">
-                        <input type="checkbox" data-recall-idx="${idx}" ${mastered ? "checked" : ""} />
-                        <span>${esc(u.mastered)}</span>
-                      </label>
-                    </div>
-                    <details>
-                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">${esc(u.showAnswer)}</summary>
-                      <div class="${textDirClass(qa.a)}" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(qa.a)}</div>
-                    </details>
-                  </div>
-                `;
-              }).join("")}
-            </section>
+      function renderModel(model) {
+        const u = t();
+        const selIdx = selectedModelWord[model.id];
+        const words = model.words || [];
+        const wordsToShow = typeof selIdx === "number" && words[selIdx]
+          ? [{ word: words[selIdx], idx: selIdx }]
+          : words.map((w, idx) => ({ word: w, idx }));
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="${u.textCls} muted" style="font-size:0.9rem;">${esc(u.modelHint)}</span>
+            ${typeof selIdx === "number" ? `<button class="btn btn-sm" data-model-show-all="${esc(model.id)}" type="button">${esc(u.showAllWords)}</button>` : ""}
           </div>
-        `;
-      }
 
-      function renderModelsTab(mod) {
-        const models = mod.tabs.models || [];
-        const u = t();
-        return `
-          <div class="stack">
-            ${models.map((model, mIdx) => {
-              const selIdx = selectedModelWord[model.id];
-              const words = model.words || [];
-              const wordsToShow = typeof selIdx === "number" && words[selIdx]
-                ? [{ word: words[selIdx], idx: selIdx }]
-                : words.map((w, idx) => ({ word: w, idx }));
-
+          <div class="sentence-strip">
+            ${words.map((w, idx) => {
+              const caseCls = getCaseClass(w.case);
+              const typeCls = getTypeClass(w.type);
+              const chipCls = caseCls || typeCls;
+              const isSel = selIdx === idx;
               return `
-                <section class="card stack">
-                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                    <span class="badge">${esc(u.modelBadge(mIdx + 1))}</span>
-                    ${typeof selIdx === "number"
-                      ? `<button class="btn btn-sm" data-model-show-all="${esc(model.id)}" type="button">${esc(u.showAllWords)}</button>`
-                      : `<span class="muted ${u.textCls}" style="font-size:0.8rem;">${esc(u.showingAllWords(words.length))}</span>`}
-                  </div>
-
-                  <div class="sentence-strip">
-                    ${words.map((w, idx) => {
-                      const caseCls = getCaseClass(w.case);
-                      const typeCls = getTypeClass(w.type);
-                      const chipCls = caseCls || typeCls;
-                      const isSel = selIdx === idx;
-                      return `
-                        <button
-                          type="button"
-                          class="word-chip ${chipCls} ${isSel ? "selected" : ""}"
-                          data-model-id="${esc(model.id)}"
-                          data-word-idx="${idx}"
-                        >${esc(w.text)}</button>
-                      `;
-                    }).join("")}
-                  </div>
-
-                  <div class="words-detail-grid">
-                    ${wordsToShow.map(({ word: w, idx }) => {
-                      const caseCls = getCaseClass(w.case);
-                      const typeCls = getTypeClass(w.type);
-                      const isSel = selIdx === idx;
-                      return `
-                        <div class="word-card ${isSel ? "highlight" : ""}">
-                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <span class="ar-matn" style="font-size:1.45rem;font-weight:700;">${esc(w.text)}</span>
-                            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                              <span class="badge ${typeCls}">${esc(arLabel(w.type))}</span>
-                              ${w.case ? `<span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>` : `<span class="badge">${esc(u.uninflected)}</span>`}
-                            </div>
-                          </div>
-                          ${w.case ? `
-                            <div class="irab-formula">
-                              ${w.role ? `<strong>${esc(w.role)}</strong><span class="sep">+</span>` : ""}
-                              <span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>
-                              <span class="sep">+</span>
-                              <span>${esc(arLabel(w.sign))}</span>
-                              ${w.reason ? `<span class="sep">${u.dir === "rtl" ? "←" : "→"}</span><span class="muted">${esc(w.reason)}</span>` : ""}
-                            </div>
-                          ` : ""}
-                          <div class="kv-grid ${u.textCls}">
-                            ${[
-                              [u.kvProof, w.proof],
-                              [u.kvRole, w.role],
-                              [u.kvCase, w.case && arLabel(w.case)],
-                              [u.kvSign, w.sign && arLabel(w.sign)],
-                              [u.kvReason, w.reason]
-                            ].filter(([, v]) => v).map(([k, v]) => `<span class="kv-label">${esc(k)}</span><span class="${textDirClass(v)}">${esc(v)}</span>`).join("")}
-                          </div>
-                        </div>
-                      `;
-                    }).join("")}
-                  </div>
-
-                  ${(model.notes && model.notes.length) ? `
-                    <div class="restatement-box">
-                      <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(u.notesHeading)}</div>
-                      <ul class="${u.textCls}" style="margin:0;padding-inline-start:18px;font-size:0.9rem;">
-                        ${model.notes.map((n) => `<li class="${textDirClass(n)}">${esc(n)}</li>`).join("")}
-                      </ul>
-                    </div>
-                  ` : ""}
-                </section>
+                <button
+                  type="button"
+                  class="word-chip ${chipCls} ${isSel ? "selected" : ""}"
+                  data-model-id="${esc(model.id)}"
+                  data-word-idx="${idx}"
+                >${esc(w.text)}</button>
               `;
             }).join("")}
           </div>
-        `;
-      }
 
+          <div class="words-detail-grid">
+            ${wordsToShow.map(({ word: w, idx }) => {
+              const caseCls = getCaseClass(w.case);
+              const typeCls = getTypeClass(w.type);
+              const isSel = selIdx === idx;
+              return `
+                <div class="word-card ${isSel ? "highlight" : ""}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="ar-matn" style="font-size:1.45rem;font-weight:700;">${esc(w.text)}</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <span class="badge ${typeCls}">${esc(arLabel(w.type))}</span>
+                      ${w.case ? `<span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>` : `<span class="badge">${esc(u.uninflected)}</span>`}
+                    </div>
+                  </div>
+                  ${w.case ? `
+                    <div class="irab-formula">
+                      ${w.role ? `<strong>${esc(w.role)}</strong><span class="sep">+</span>` : ""}
+                      <span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>
+                      <span class="sep">+</span>
+                      <span>${esc(arLabel(w.sign))}</span>
+                      ${w.reason ? `<span class="sep">${u.dir === "rtl" ? "←" : "→"}</span><span class="muted">${esc(w.reason)}</span>` : ""}
+                    </div>
+                  ` : ""}
+                  <div class="kv-grid ${u.textCls}">
+                    ${[
+                      [u.kvProof, w.proof],
+                      [u.kvRole, w.role],
+                      [u.kvCase, w.case && arLabel(w.case)],
+                      [u.kvSign, w.sign && arLabel(w.sign)],
+                      [u.kvReason, w.reason]
+                    ].filter(([, v]) => v).map(([k, v]) => `<span class="kv-label">${esc(k)}</span><span class="${textDirClass(v)}">${esc(v)}</span>`).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${(model.notes && model.notes.length) ? `
+            <div class="restatement-box">
+              <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(u.notesHeading)}</div>
+              <ul class="${u.textCls}" style="margin:0;padding-inline-start:18px;font-size:0.9rem;">
+                ${model.notes.map((n) => `<li class="${textDirClass(n)}">${esc(n)}</li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}`;
+      }
       function renderClassifyDrill(mod, drill, dState) {
         const selections = dState.selections || {};
         const proofs = dState.proofs || {};
@@ -2748,7 +2341,6 @@
               <span class="badge c-harf">${esc(u.explainBadge)}</span>
               ${dState.completed ? `<span class="badge c-raf">${esc(u.masteredBadge)}</span>` : `<span class="badge">${esc(u.selfGradeBadge)}</span>`}
             </div>
-            <div class="${textDirClass(drill.prompt)}" style="font-weight:600;">${esc(drill.prompt)}</div>
             <textarea
               class="field-textarea ${u.textCls}"
               placeholder="${esc(u.explainPlaceholder)}"
@@ -2773,126 +2365,26 @@
         `;
       }
 
-      function renderDrillsTab(mod) {
-        const ms = getModState(mod.id);
-        const drills = mod.tabs.drills || [];
-        const u = t();
-        return `
-          <div class="stack">
-            ${drills.map((d) => {
-              const dState = ms.drills[d.id] || {};
-              if (d.type === "classify") return renderClassifyDrill(mod, d, dState);
-              if (d.type === "irab") return renderIrabDrill(mod, d, dState);
-              if (d.type === "explain") return renderExplainDrill(mod, d, dState);
-              return `<div class="card ${u.textCls}">${esc(u.unsupportedDrill)}${esc(d.type)}</div>`;
-            }).join("")}
-          </div>
-        `;
+      function renderDrill(mod, d) {
+        const dState = getModState(mod.id).drills[d.id] || {};
+        if (d.type === "classify") return renderClassifyDrill(mod, d, dState);
+        if (d.type === "irab") return renderIrabDrill(mod, d, dState);
+        return renderExplainDrill(mod, d, dState);
       }
 
-      function renderModuleView(mod) {
-        const u = t();
-        const lang = getLang();
-        const isLtr = lang !== "ar";
-        const ms = getModState(mod.id);
-        const prog = calcModuleProgress(mod);
-        const steps = window.NahwDays.steps(mod.id);
-        const fromStep = steps.find((x) => x.n === appState.fromStep);
-        const availableMods = manifest.modules.filter((m) => m.available && loadedModules.has(m.id));
-        const metaRec = manifest.modules.find((m) => m.id === mod.id);
-        const modSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || (metaRec && metaRec.title && (metaRec.title[lang] || metaRec.title.ky)) || "";
-
-        let tabContent = "";
-        if (appState.activeTab === "models") tabContent = renderModelsTab(mod);
-        else if (appState.activeTab === "drills") tabContent = renderDrillsTab(mod);
-        else tabContent = renderRuleTab(mod);
-
-        return `
-          <div class="nd-day-top">
-            ${fromStep
-              ? `<button class="btn btn-sm" data-nd-day="${fromStep.n}" type="button">${esc(fromStep.back)}</button>`
-              : `<button class="btn btn-sm" id="backDashboardBtn" type="button">${esc(u.backMatn)}</button>`}
-            <span class="nd-actions">
-              <button class="btn btn-sm" id="openLegendBtn" type="button">${esc(u.colors)}</button>
-              <button class="btn btn-sm" data-nd-fav="signs" type="button">${esc(window.NahwDays.favaidName())}</button>
-            </span>
-          </div>
-          <section class="card module-head">
-            <div>
-              <h1 class="ar" style="margin:0;font-size:1.55rem;">${esc(mod.title.ar)}</h1>
-              <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.number, isLtr ? modSubTitle : ""))}</div>
-            </div>
-            ${renderRing(prog.pct, 60, 5.5)}
-          </section>
-
-          ${renderLegend()}
-
-          <nav class="tabs-bar" aria-label="${esc(u.tabsAria)}">
-            <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">${esc(u.tabRule)}</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">${esc(u.tabModels)}</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "drills" ? "active" : ""}" data-tab="drills">${esc(u.tabDrills)}</button>
-          </nav>
-
-          ${tabContent}
-
-          ${renderSpacedReview(mod)}
-
-          ${steps.length ? `
-            <section class="card stack">
-              <h2 class="${u.textCls}" style="margin:0;font-size:1.1rem;">${esc(u.chapterSteps)}</h2>
-              <div class="chapter-steps">
-                ${steps.map((x) => `<button class="btn" data-nd-day="${x.n}" type="button">${x.done ? "✓ " : ""}${esc(x.label)}</button>`).join("")}
-              </div>
-            </section>
-          ` : ""}
-
-          <div class="module-nav-row">
-            <select class="field-select" id="moduleSwitcher" style="flex:1;min-width:210px;" aria-label="${esc(u.chaptersAria)}">
-              ${availableMods.map((m) => `<option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${esc(`${u.unitLabel(m.number)}: ${m.title[lang] || m.title.ar}`)}</option>`).join("")}
-            </select>
-            <button class="btn" id="toggleNotesBtn" type="button" aria-expanded="${notesDrawerOpen}">${esc(u.notesBtn)}</button>
-          </div>
-
-          ${notesDrawerOpen ? `
-            <section class="card notes-panel">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <span class="${u.textCls}" style="font-weight:700;font-size:1.08rem;">${esc(u.notesTitle(mod.number))}</span>
-                <span class="muted ${u.textCls}" style="font-size:0.78rem;">${esc(u.notesAutoSave)}</span>
-              </div>
-              <textarea
-                class="field-textarea ${u.textCls}"
-                id="moduleNotesInput"
-                placeholder="${esc(u.notesPlaceholder)}"
-              >${esc(ms.notes)}</textarea>
-            </section>
-          ` : ""}
-        `;
-      }
-
-      // Адрес каждого экрана: #/step/5, #/matn/3/drills, #/manhaj. Старые #/matn и #/favaid ведут на главный экран. «Назад» в браузере ведёт на прошлый экран
-      const TABS = ["rule", "models", "drills"];
+      // Адрес каждого экрана: #/step/5, #/manhaj. Старые #/matn и #/favaid ведут на главный экран, #/matn/3 на первый шаг по этой части матна. «Назад» в браузере ведёт на прошлый экран
       const SECTION_URL = { path: "#/", manhaj: "#/manhaj", review: "#/review" };
 
       function routeOf() {
-        if (appState.activeView === "module") {
-          const tab = TABS.includes(appState.activeTab) && appState.activeTab !== "rule" ? `/${appState.activeTab}` : "";
-          return `#/matn/${Number(appState.activeModuleId.slice(1))}${tab}`;
-        }
         const open = window.NahwDays.openStep();
         return currentSection() === "path" && open ? `#/step/${open}` : SECTION_URL[currentSection()];
       }
 
       function applyRoute(hash) {
-        const [, name = "", arg, tab] = hash.split("/");
-        appState.activeView = "dashboard";
+        const [, name = "", arg = ""] = hash.split("/");
         appState.section = Object.keys(SECTION_URL).find((k) => SECTION_URL[k] === `#/${name}`) || "path";
-        window.NahwDays.setOpenStep(name === "step" ? Number(arg) : 0);
+        window.NahwDays.setOpenStep(name === "step" ? Number(arg) : name === "matn" ? window.NahwDays.firstStep(`m${arg.padStart(2, "0")}`) : 0);
         if (name === "favaid") window.NahwDays.showFavaid();
-        if (name === "matn" && /^([1-9]|1[0-2])$/.test(arg || "")) {
-          appState.activeView = "module";
-          appState.activeModuleId = `m${arg.padStart(2, "0")}`;
-          appState.activeTab = TABS.includes(tab) ? tab : "rule";
-        }
       }
 
       let lastY = 0;
@@ -2907,13 +2399,9 @@
           root.classList.add("is-entering");
         }
         shown = next;
-        const sub = window.NahwDays.openTitle();
-        const mod = appState.activeView === "module" && loadedModules.get(appState.activeModuleId);
-        document.title = [mod ? mod.title[getLang()] || mod.title.ar : sub, t().pageTitle].filter(Boolean).join(" · ");
+        document.title = [window.NahwDays.openTitle(), t().pageTitle].filter(Boolean).join(" · ");
         if (next === window.location.hash) { routed = true; return; }
-        // Вкладки одной главы не копятся в истории
-        const chapter = (h) => (h.match(/^#\/matn\/\d+/) || [h])[0];
-        if (!routed || chapter(next) === chapter(window.location.hash)) history.replaceState(null, "", next);
+        if (!routed) history.replaceState(null, "", next);
         else {
           history.replaceState({ y: lastY }, "");
           history.pushState(null, "", next);
@@ -2975,16 +2463,6 @@
           return;
         }
 
-        if (appState.activeView === "module") {
-          const mod = loadedModules.get(appState.activeModuleId);
-          if (mod) {
-            root.innerHTML = renderModuleView(mod);
-            bindEvents();
-            return;
-          }
-          appState.activeView = "dashboard";
-        }
-
         root.innerHTML = renderServerBanner() + window.NahwDays.render();
         bindEvents();
       }
@@ -2999,41 +2477,28 @@
         getLang,
         esc,
         overall: calcOverallProgress,
-        chapter: (modId) => manifest.modules.find((m) => m.id === modId),
-        matn: (modId, lines) => (loadedModules.has(modId) ? renderMatnLines(loadedModules.get(modId), lines) + renderAudio(modId) : ""),
+        mod: (id) => loadedModules.get(id),
+        text: (v) => `<p class="${textDirClass(v)}">${esc(v)}</p>`,
+        textCls: textDirClass,
+        labels: t,
+        matn: renderMatnLines,
+        audio: renderAudio,
+        conditions: renderConditions,
+        contrast: renderContrast,
+        model: renderModel,
+        drill: renderDrill,
+        drillDone: (modId, id) => Boolean((getModState(modId).drills[id] || {}).completed),
+        recall: renderRecall,
+        recallDone: (modId, idx) => Boolean(getModState(modId).recall[String(idx)]),
+        legend: renderLegend,
+        save: saveState,
         celebrate,
-        bindChapters: bindOpenModule,
         go(section) {
-          appState.activeView = "dashboard";
           appState.section = section;
           saveState();
           render();
         }
       });
-
-      function bindOpenModule(scope) {
-        scope.querySelectorAll("[data-open-module]").forEach((el) => {
-          const openMod = () => {
-            const id = el.getAttribute("data-open-module");
-            if (!loadedModules.has(id)) return;
-            appState.activeView = "module";
-            appState.section = "path";
-            appState.activeModuleId = id;
-            appState.activeTab = "rule";
-            appState.fromStep = Number(el.getAttribute("data-from-step")) || 0;
-            saveState();
-            render();
-            window.scrollTo(0, 0);
-          };
-          el.onclick = openMod;
-          el.onkeydown = (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openMod();
-            }
-          };
-        });
-      }
 
       function bindEvents() {
         document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
@@ -3053,83 +2518,17 @@
         const retryBtn = document.getElementById("retryLoadBtn");
         if (retryBtn) retryBtn.onclick = () => window.location.reload();
 
-        bindOpenModule(document.getElementById("appRoot"));
+        // Упражнение хранит ответы в своей части матна: id упражнения начинается с её номера (m03-d2)
+        const ms = (did) => getModState(did.slice(0, 3));
+        const findDrill = (did) => loadedModules.get(did.slice(0, 3)).tabs.drills.find((d) => d.id === did);
+        const rerender = () => window.NahwDays.keepOpen(render);
 
-        const backBtn = document.getElementById("backDashboardBtn");
-        if (backBtn) {
-          backBtn.onclick = () => {
-            appState.activeView = "dashboard";
-            window.NahwDays.setOpenStep(0);
+        document.querySelectorAll("[data-recall]").forEach((cb) => {
+          cb.onchange = () => {
+            const [modId, idx] = cb.getAttribute("data-recall").split(":");
+            getModState(modId).recall[idx] = cb.checked;
             saveState();
-            render();
-          };
-        }
-
-        const switcher = document.getElementById("moduleSwitcher");
-        if (switcher) {
-          switcher.onchange = (e) => {
-            const id = e.target.value;
-            if (loadedModules.has(id)) {
-              appState.activeModuleId = id;
-              appState.activeTab = "rule";
-              appState.fromStep = 0;
-              saveState();
-              render();
-              window.scrollTo(0, 0);
-            }
-          };
-        }
-
-        const toggleRev = document.getElementById("toggleReviewBtn");
-        if (toggleRev) {
-          toggleRev.onclick = () => {
-            spacedReviewOpen[appState.activeModuleId] = !spacedReviewOpen[appState.activeModuleId];
-            render();
-          };
-        }
-
-        const toggleNotes = document.getElementById("toggleNotesBtn");
-        if (toggleNotes) {
-          toggleNotes.onclick = () => {
-            notesDrawerOpen = !notesDrawerOpen;
-            render();
-          };
-        }
-
-        const notesInput = document.getElementById("moduleNotesInput");
-        if (notesInput) {
-          notesInput.oninput = (e) => {
-            const ms = getModState(appState.activeModuleId);
-            ms.notes = e.target.value;
-            saveState();
-          };
-        }
-
-        document.querySelectorAll("[data-tab]").forEach((btn) => {
-          btn.onclick = () => {
-            appState.activeTab = btn.getAttribute("data-tab");
-            saveState();
-            render();
-          };
-        });
-
-        document.querySelectorAll("[data-recall-idx]").forEach((cb) => {
-          cb.onchange = (e) => {
-            const idx = cb.getAttribute("data-recall-idx");
-            const ms = getModState(appState.activeModuleId);
-            ms.recall[idx] = e.target.checked;
-            saveState();
-            render();
-          };
-        });
-
-        document.querySelectorAll("[data-review-ack]").forEach((cb) => {
-          cb.onchange = (e) => {
-            const key = cb.getAttribute("data-review-ack");
-            const ms = getModState(appState.activeModuleId);
-            ms.reviewAck[key] = e.target.checked;
-            saveState();
-            render();
+            rerender();
           };
         });
 
@@ -3138,7 +2537,7 @@
             const mid = btn.getAttribute("data-model-id");
             const widx = Number(btn.getAttribute("data-word-idx"));
             selectedModelWord[mid] = selectedModelWord[mid] === widx ? null : widx;
-            render();
+            rerender();
           };
         });
 
@@ -3146,144 +2545,138 @@
           btn.onclick = () => {
             const mid = btn.getAttribute("data-model-show-all");
             selectedModelWord[mid] = null;
-            render();
+            rerender();
           };
         });
 
-        const mod = loadedModules.get(appState.activeModuleId);
-        if (mod) {
-          const ms = getModState(mod.id);
-          const findDrill = (id) => (mod.tabs.drills || []).find((d) => d.id === id);
+        document.querySelectorAll("[data-classify-pick]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-classify-pick");
+            const iidx = btn.getAttribute("data-item-idx");
+            const opt = btn.getAttribute("data-opt");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did].selections = ms(did).drills[did].selections || {};
+            ms(did).drills[did].selections[iidx] = opt;
+            saveState();
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-classify-pick]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-classify-pick");
-              const iidx = btn.getAttribute("data-item-idx");
-              const opt = btn.getAttribute("data-opt");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did].selections = ms.drills[did].selections || {};
-              ms.drills[did].selections[iidx] = opt;
-              saveState();
-              render();
-            };
-          });
+        document.querySelectorAll("[data-classify-proof]").forEach((sel) => {
+          sel.onchange = (e) => {
+            const did = sel.getAttribute("data-classify-proof");
+            const iidx = sel.getAttribute("data-item-idx");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did].proofs = ms(did).drills[did].proofs || {};
+            ms(did).drills[did].proofs[iidx] = e.target.value;
+            saveState();
+          };
+        });
 
-          document.querySelectorAll("[data-classify-proof]").forEach((sel) => {
-            sel.onchange = (e) => {
-              const did = sel.getAttribute("data-classify-proof");
-              const iidx = sel.getAttribute("data-item-idx");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did].proofs = ms.drills[did].proofs || {};
-              ms.drills[did].proofs[iidx] = e.target.value;
-              saveState();
-            };
-          });
+        document.querySelectorAll("[data-check-classify]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-check-classify");
+            const drill = findDrill(did);
+            if (!drill) return;
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            const selections = ms(did).drills[did].selections || {};
+            const proofs = ms(did).drills[did].proofs || {};
+            const hasProofOptions = Array.isArray(drill.proofOptions) && drill.proofOptions.length > 0;
+            const allOk = (drill.items || []).every((it, idx) =>
+              selections[idx] === it.answer && (!hasProofOptions || proofs[idx] === it.proof)
+            );
+            ms(did).drills[did].checked = true;
+            ms(did).drills[did].completed = allOk;
+            saveState();
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-check-classify]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-check-classify");
-              const drill = findDrill(did);
-              if (!drill) return;
-              ms.drills[did] = ms.drills[did] || {};
-              const selections = ms.drills[did].selections || {};
-              const proofs = ms.drills[did].proofs || {};
-              const hasProofOptions = Array.isArray(drill.proofOptions) && drill.proofOptions.length > 0;
-              const allOk = (drill.items || []).every((it, idx) =>
-                selections[idx] === it.answer && (!hasProofOptions || proofs[idx] === it.proof)
-              );
-              ms.drills[did].checked = true;
-              ms.drills[did].completed = allOk;
-              saveState();
-              render();
+        document.querySelectorAll("[data-irab-word]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-irab-word");
+            const tidx = Number(btn.getAttribute("data-tok-idx"));
+            const drill = findDrill(did);
+            if (!drill) return;
+            const tokens = (drill.sentence || "").trim().split(/\s+/).filter(Boolean);
+            const isTarget = tokens[tidx] === drill.target;
+            irabSelection[did] = {
+              pickedIdx: isTarget ? tidx : null,
+              wrongMsg: !isTarget
             };
-          });
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-irab-word]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-irab-word");
-              const tidx = Number(btn.getAttribute("data-tok-idx"));
-              const drill = findDrill(did);
-              if (!drill) return;
-              const tokens = (drill.sentence || "").trim().split(/\s+/).filter(Boolean);
-              const isTarget = tokens[tidx] === drill.target;
-              irabSelection[did] = {
-                pickedIdx: isTarget ? tidx : null,
-                wrongMsg: !isTarget
-              };
-              render();
-            };
-          });
+        document.querySelectorAll("[data-irab-field]").forEach((el) => {
+          const handler = (e) => {
+            const did = el.getAttribute("data-drill-id");
+            const field = el.getAttribute("data-irab-field");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did][field] = e.target.value;
+            saveState();
+          };
+          el.onchange = handler;
+          el.oninput = handler;
+        });
 
-          document.querySelectorAll("[data-irab-field]").forEach((el) => {
-            const handler = (e) => {
-              const did = el.getAttribute("data-drill-id");
-              const field = el.getAttribute("data-irab-field");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did][field] = e.target.value;
-              saveState();
-            };
-            el.onchange = handler;
-            el.oninput = handler;
-          });
+        document.querySelectorAll("[data-check-irab]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-check-irab");
+            const drill = findDrill(did);
+            if (!drill) return;
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            const ds = ms(did).drills[did];
+            const roleOpts = drill.options && Array.isArray(drill.options.role) ? drill.options.role : null;
+            const reasonOpts = drill.options && Array.isArray(drill.options.reason) ? drill.options.reason : null;
+            const roleOk = !roleOpts || ds.role === drill.answer.role;
+            const reasonOk = !reasonOpts || ds.reason === drill.answer.reason;
+            ds.checked = true;
+            ds.completed = ds.case === drill.answer.case && ds.sign === drill.answer.sign && roleOk && reasonOk;
+            saveState();
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-check-irab]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-check-irab");
-              const drill = findDrill(did);
-              if (!drill) return;
-              ms.drills[did] = ms.drills[did] || {};
-              const ds = ms.drills[did];
-              const roleOpts = drill.options && Array.isArray(drill.options.role) ? drill.options.role : null;
-              const reasonOpts = drill.options && Array.isArray(drill.options.reason) ? drill.options.reason : null;
-              const roleOk = !roleOpts || ds.role === drill.answer.role;
-              const reasonOk = !reasonOpts || ds.reason === drill.answer.reason;
-              ds.checked = true;
-              ds.completed = ds.case === drill.answer.case && ds.sign === drill.answer.sign && roleOk && reasonOk;
-              saveState();
-              render();
-            };
-          });
+        document.querySelectorAll("[data-explain-input]").forEach((el) => {
+          el.oninput = (e) => {
+            const did = el.getAttribute("data-explain-input");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did].response = e.target.value;
+            saveState();
+          };
+        });
 
-          document.querySelectorAll("[data-explain-input]").forEach((el) => {
-            el.oninput = (e) => {
-              const did = el.getAttribute("data-explain-input");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did].response = e.target.value;
-              saveState();
-            };
-          });
+        document.querySelectorAll("[data-reveal-explain]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-reveal-explain");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did].revealed = true;
+            saveState();
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-reveal-explain]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-reveal-explain");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did].revealed = true;
-              saveState();
-              render();
-            };
-          });
+        document.querySelectorAll("[data-grade-explain]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-grade-explain");
+            const grade = btn.getAttribute("data-grade");
+            ms(did).drills[did] = ms(did).drills[did] || {};
+            ms(did).drills[did].completed = grade === "pass";
+            saveState();
+            rerender();
+          };
+        });
 
-          document.querySelectorAll("[data-grade-explain]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-grade-explain");
-              const grade = btn.getAttribute("data-grade");
-              ms.drills[did] = ms.drills[did] || {};
-              ms.drills[did].completed = grade === "pass";
-              saveState();
-              render();
-            };
-          });
-
-          document.querySelectorAll("[data-reset-drill]").forEach((btn) => {
-            btn.onclick = () => {
-              const did = btn.getAttribute("data-reset-drill");
-              delete ms.drills[did];
-              delete irabSelection[did];
-              saveState();
-              render();
-            };
-          });
-        }
+        document.querySelectorAll("[data-reset-drill]").forEach((btn) => {
+          btn.onclick = () => {
+            const did = btn.getAttribute("data-reset-drill");
+            delete ms(did).drills[did];
+            delete irabSelection[did];
+            saveState();
+            rerender();
+          };
+        });
       }
 
       async function loadModulesForLang(lang) {
@@ -3331,7 +2724,6 @@
           window.scrollTo(0, (e.state && e.state.y) || 0);
         });
         document.getElementById("goHomeBtn").onclick = () => {
-          appState.activeView = "dashboard";
           appState.section = "path";
           if (appState.days) appState.days.open = 0;
           saveState();

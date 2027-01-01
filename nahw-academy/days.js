@@ -1,4 +1,4 @@
-/* Единый путь «30 шагов» с главами матна, «Фаваид» и «Манхадж» для академии Ажуррумии.
+/* Единый путь «30 шагов»: весь матн, образцы иъраба и упражнения внутри шагов, «Фаваид» и «Манхадж» для академии Ажуррумии.
    Данные: data/days/base.json (арабский, общий) + ru.json / ky.json / ar.json (пояснения).
    В base.json правильный ответ каждого вопроса стоит ПЕРВЫМ; порядок на экране перемешивает shuffled(). */
 (function () {
@@ -8,13 +8,45 @@
   const PASS = 80;
   /* Вопрос с ошибкой возвращается через 3 дня, после верного ответа ещё раз через 7 */
   const REPEAT_DAYS = [3, 7];
-  /* Какие строки матна (tabs.rule.matn главы) относятся к шагу. В шагах повторения матна нет */
-  const STEP_MATN = {
-    1: [1, 2], 2: [3], 3: [4, 5], 4: [1], 5: [2, 3, 4], 6: [3, 4, 10, 14], 8: [3, 8, 14], 9: [9, 13, 15],
-    10: [5, 11, 17, 18], 11: [1], 12: [1, 2, 3], 13: [4, 5], 15: [2, 3, 4], 16: [5, 6, 7, 8], 17: [1, 2, 3],
-    18: [4, 5], 19: [6, 7], 21: [1, 2, 3], 22: [4, 5, 6, 7], 23: [1, 2, 3, 4], 24: [1, 2, 3, 4, 5, 6],
-    25: [7, 8, 9, 10, 11, 12], 27: [1, 2, 3], 28: [1, 2, 3, 4], 29: [5, 6]
+  /* Что из data/modules/mXX.json входит в шаг. matn: номера строк матна с 1. Остальное с 0:
+     cond (условия), models (образцы), drills (упражнения), recall (вопросы устно).
+     sum, gov, table: 1, если в шаге стоят пояснение правила, амиль и таблица.
+     Каждая часть всех 12 файлов стоит хотя бы в одном шаге: проверяет scripts/check-nahw-steps.mjs */
+  const r = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const STEP_PARTS = {
+    1: [["m01", { matn: [1, 2], sum: 1, cond: r(0, 3), table: 1, models: [0], drills: [2], recall: [0] }]],
+    2: [["m01", { matn: [3], recall: [1] }]],
+    3: [["m01", { matn: [4, 5], models: [1], drills: [0] }]],
+    4: [["m02", { matn: [1], sum: 1, cond: [0, 1, 2], gov: 1, recall: [0, 1] }]],
+    5: [["m02", { matn: [2, 3, 4], table: 1, models: [0, 2], drills: [0, 1, 3, 5], recall: [2] }],
+      ["m03", { matn: [1, 2, 6, 7, 12, 16] }], ["m01", { drills: [1] }]],
+    6: [["m03", { matn: [3, 4, 10, 14], cond: [1], models: [2, 4], drills: [5, 6, 8] }]],
+    7: [["m01", { drills: [3] }]],
+    8: [["m03", { matn: [3, 8, 14], cond: [0], models: [1], drills: [0, 2, 3, 4] }]],
+    9: [["m03", { matn: [9, 13, 15], cond: [2, 3], models: [0] }], ["m10", { drills: [3] }]],
+    10: [["m03", { matn: [5, 11, 17, 18], models: [3], drills: [1] }]],
+    11: [["m02", { matn: [1], cond: [3], models: [1], drills: [2, 4], recall: [3] }]],
+    12: [["m04", { matn: [1, 2, 3], sum: 1, cond: [0, 1], drills: [7], recall: [0, 3] }]],
+    13: [["m04", { matn: [4, 5], cond: [2, 3], gov: 1, table: 1, models: r(0, 4), drills: [0, 2, 3, 4, 5, 6], recall: [1, 2] }]],
+    14: [["m03", { matn: [19, 20, 21], sum: 1, gov: 1, table: 1, drills: [7], recall: r(0, 3) }], ["m04", { drills: [1, 8] }]],
+    15: [["m05", { matn: [1, 2, 3, 4], sum: 1, cond: [0, 1], gov: 1, models: [0, 1], drills: [0, 2, 3, 7], recall: [0, 1, 3] }]],
+    16: [["m05", { matn: [5, 6, 7, 8], cond: [2, 3], table: 1, models: [2, 3, 4], drills: [1, 4, 5, 6, 8], recall: [2] }]],
+    17: [["m06", { matn: [1, 2, 3], sum: 1, cond: [0, 1], models: [0], drills: [7], recall: [0, 1] }]],
+    18: [["m06", { matn: [4, 5], cond: [2], models: [1, 4], drills: [1, 2, 8], recall: [2] }]],
+    19: [["m06", { matn: [6, 7], cond: [2, 3], gov: 1, table: 1, models: [2, 3], drills: [0, 3, 4, 5], recall: [3] }]],
+    20: [["m05", { matn: [1] }], ["m06", { drills: [6] }]],
+    21: [["m07", { matn: [1, 2, 3], sum: 1, cond: [0, 1], gov: 1, models: [0, 4], drills: [2, 3, 8], recall: [0, 1] }]],
+    22: [["m07", { matn: [4, 5, 6, 7], cond: [2, 3], table: 1, models: [1, 2, 3], drills: [0, 1, 4, 5, 6, 7], recall: [2, 3] }]],
+    23: [["m08", { matn: r(1, 4), sum: 1, cond: r(0, 3), gov: 1, table: 1, models: r(0, 4), drills: [0, 1, 2, 3, 4, 6, 8], recall: r(0, 3) }]],
+    24: [["m09", { matn: r(1, 6), sum: 1, cond: [0], gov: 1, models: [0, 1, 2, 5], drills: [0, 2, 3, 8], recall: [0] }]],
+    25: [["m09", { matn: r(7, 12), cond: [1, 2], table: 1, models: [3, 4], drills: [1, 4, 5, 6, 7], recall: [1, 2, 3] }]],
+    26: [["m07", { matn: [1] }], ["m08", { drills: [5, 7] }]],
+    27: [["m10", { matn: [1, 2, 3], sum: 1, cond: r(0, 3), gov: 1, table: 1, models: r(0, 4), drills: [0, 1, 2, 4, 5, 6, 7, 8], recall: r(0, 3) }]],
+    28: [["m11", { matn: [1, 2, 3, 4], sum: 1, cond: [0, 1, 2], gov: 1, models: [0, 1], drills: [1, 2, 3, 6], recall: [0, 1] }]],
+    29: [["m11", { matn: [5, 6], cond: [3], table: 1, models: [2, 3, 4], drills: [0, 4, 5, 7, 8], recall: [2, 3] }]],
+    30: [["m12", { matn: [1, 2], sum: 1, cond: [0, 1, 2], gov: 1, table: 1, models: r(0, 9), drills: r(0, 8), recall: r(0, 3) }]]
   };
+  const stepsWith = (modId, kind) => r(1, TOTAL).filter((n) => STEP_PARTS[n].some(([id, x]) => id === modId && (!kind || x[kind])));
 
   const UI = {
     ru: {
@@ -23,7 +55,6 @@
       allDoneSub: "Повторяйте ступени через неделю и через месяц.",
       stepOf: (n) => `Шаг ${n} из ${TOTAL}, 45–60 минут`,
       stagesTitle: "Ступени", stageCount: (a, b) => `${a} из ${b}`,
-      chapter: (n) => `Глава ${n} целиком`,
       stats: { steps: "Шаги", drills: "Упражнения", recall: "Повторение" },
       close: "Закрыть",
       manhajSub: "Что учить после «Аджуррумии», как построить учебный день и когда идти дальше.",
@@ -46,10 +77,9 @@
       weak: `Меньше ${PASS}%. Вернитесь к урокам, где были ошибки, и пройдите повторение ещё раз.`,
       again: "Пройти ещё раз",
       task: "Задание", goal: "Цель",
-      matnTitle: "Матн",
-      matn: (n) => `Вся глава ${n}: разбор и упражнения →`,
+      matnTitle: "Матн", textsTitle: "Тексты для разбора",
+      models: "Образцы иъраба", drills: "Упражнения", notes: "Мои заметки", notesHint: "Вопросы, которые наберутся по ходу шага, и слова учителя",
       left: (n) => `Ответьте на вопросы: осталось ${n}`,
-      backTo: (n) => `← Шаг ${n}`,
       missTitle: "Повтор ошибок",
       missCount: (n) => `Вопросов к повторению: ${n}`,
       missSub: "Вопросы, в которых вы ошиблись. Верный ответ дважды, и вопрос уходит.",
@@ -67,7 +97,6 @@
       allDoneSub: "Баскычтарды бир жумадан жана бир айдан кийин кайталаңыз.",
       stepOf: (n) => `${TOTAL} кадамдын ${n}-кадамы, 45–60 мүнөт`,
       stagesTitle: "Баскычтар", stageCount: (a, b) => `${a}/${b}`,
-      chapter: (n) => `${n}-бап толугу менен`,
       stats: { steps: "Кадамдар", drills: "Көнүгүүлөр", recall: "Кайталоо" },
       close: "Жабуу",
       manhajSub: "«Ажуррумиядан» кийин эмнени окуу керек, окуу күнүн кантип түзүү керек жана качан алга жылуу керек.",
@@ -90,10 +119,9 @@
       weak: `${PASS}%дан аз. Ката кетирген сабактарга кайтып, кайталоону дагы бир жолу өтүңүз.`,
       again: "Дагы бир жолу өтүү",
       task: "Тапшырма", goal: "Максат",
-      matnTitle: "Матн",
-      matn: (n) => `${n}-бап толугу менен: талдоо жана көнүгүүлөр →`,
+      matnTitle: "Матн", textsTitle: "Талдоо үчүн тексттер",
+      models: "Иърабдын үлгүлөрү", drills: "Көнүгүүлөр", notes: "Менин жазууларым", notesHint: "Кадамда туулган суроолор жана мугалимдин сөздөрү",
       left: (n) => `Суроолорго жооп бериңиз: ${n} калды`,
-      backTo: (n) => `← ${n}-кадам`,
       missTitle: "Каталарды кайталоо",
       missCount: (n) => `Кайталай турган суроолор: ${n}`,
       missSub: "Сиз жаңылган суроолор. Эки жолу туура жооп берсеңиз, суроо кетет.",
@@ -111,7 +139,6 @@
       allDoneSub: "راجع المراحل بعد أسبوع ثم بعد شهر.",
       stepOf: (n) => `الخطوة ${n} من ${TOTAL}، من 45 إلى 60 دقيقة`,
       stagesTitle: "المراحل", stageCount: (a, b) => `${a} من ${b}`,
-      chapter: (n) => `الباب ${n} كاملًا`,
       stats: { steps: "الخطوات", drills: "التدريبات", recall: "المراجعة" },
       close: "إغلاق",
       manhajSub: "ماذا تدرس بعد الآجرومية، وكيف ترتب يومك الدراسي، ومتى تنتقل.",
@@ -134,10 +161,9 @@
       weak: `أقل من ${PASS}%. ارجع إلى الدروس التي أخطأت فيها ثم أعد المراجعة.`,
       again: "أعد الأسئلة",
       task: "الواجب", goal: "الهدف",
-      matnTitle: "المتن",
-      matn: (n) => `الباب ${n} كاملًا: إعراب وتدريبات ←`,
+      matnTitle: "المتن", textsTitle: "نصوص للإعراب",
+      models: "نماذج الإعراب", drills: "التدريبات", notes: "ملاحظاتي", notesHint: "أسئلتك في هذه الخطوة وكلام المعلّم",
       left: (n) => `أجب عن الأسئلة: بقي ${n}`,
-      backTo: (n) => `→ الخطوة ${n}`,
       missTitle: "مراجعة الأخطاء",
       missCount: (n) => `أسئلة للمراجعة: ${n}`,
       missSub: "أسئلة أخطأت فيها. إذا أجبت صوابًا مرتين خرج السؤال من المراجعة.",
@@ -233,6 +259,17 @@
       .map((k) => ({ d: Number(k.split(":")[0]), i: Number(k.split(":")[1]) }))
       .filter((q) => base.days[q.d - 1] && base.days[q.d - 1].quiz[q.i])
       .sort((a, b) => a.d - b.d || a.i - b.i);
+  }
+  /* Заметки по шагам. Старые заметки к главам переходят в первый шаг по этой части матна */
+  function notes() {
+    if (!st().notes) {
+      st().notes = {};
+      Object.entries(ctx.state().modules || {}).forEach(([id, m]) => {
+        const n = stepsWith(id, "matn")[0];
+        if (m.notes && n) st().notes[n] = [st().notes[n], m.notes].filter(Boolean).join("\n\n");
+      });
+    }
+    return st().notes;
   }
   /* Ошибки, сделанные до появления повтора */
   function collectOldMisses() {
@@ -366,29 +403,12 @@
       </div>`;
   }
 
-  /* Шаги ступени стоят под главами матна, к которым относятся */
   function renderStageSteps() {
     const s = base.stages.find((x) => x.id === openStage);
     const stText = { done: u().stDone, now: u().stNow, next: "" };
-    let mod = null;
-    let i = 0;
-    const rows = stageDays(s).map((d) => {
-      let head = "";
-      if (d.mod !== mod && (!d.review || d.n === TOTAL)) {
-        mod = d.mod;
-        head = `
-          <li class="ch" style="--i:${i++}">
-            <button type="button" data-open-module="${esc(d.mod)}">
-              <span class="ch-t">
-                <span class="ch-n">${esc(u().chapter(Number(d.mod.slice(1))))}</span>
-                <span class="ar ch-ar">${esc(ctx.chapter(d.mod).title.ar)}</span>
-              </span>
-              ${GO}
-            </button>
-          </li>`;
-      }
-      return `${head}
-        <li class="step is-${status(d.n)}${d.review ? " is-review" : ""}" style="--i:${i++}">
+    const rows = stageDays(s).map((d, i) => {
+      return `
+        <li class="step is-${status(d.n)}${d.review ? " is-review" : ""}" style="--i:${i}">
           <button type="button" data-nd-day="${d.n}" ${status(d.n) === "now" ? 'aria-current="step"' : ""}>
             <span class="nd-node" aria-hidden="true">${isDone(d.n) ? "✓" : d.n}</span>
             <span class="step-t">
@@ -446,7 +466,19 @@
     return html;
   }
 
-  function renderExample(e) {
+  /* Раскрывающаяся строка. key нужен, чтобы после перерисовки она осталась открытой */
+  function more(key, title, body, kind, done) {
+    return `
+      <details class="nd-more" data-k="${esc(key)}">
+        <summary>
+          <span class="nd-more-t"><span class="${ctx.textCls(title)}">${esc(title)}</span>${kind ? `<span class="muted nd-small">${esc(kind)}</span>` : ""}</span>
+          ${done ? '<span class="nd-tick" aria-hidden="true">✓</span>' : ""}${CHEVRON}
+        </summary>
+        <div class="nd-more-b">${body}</div>
+      </details>`;
+  }
+
+  function renderExample(e, i) {
     const tr = e.tr && e.tr[lang()];
     return `
       <div class="nd-ex">
@@ -454,7 +486,7 @@
         ${e.ref ? `<span class="muted nd-small">${esc(u().quran)}, <bdi dir="ltr">${esc(e.ref)}</bdi></span>` : ""}
         ${tr ? `<p class="nd-ex-tr">${mix(tr)}</p>` : ""}
         ${e.irab ? `
-          <details class="nd-irab">
+          <details class="nd-irab" data-k="e-${i}">
             <summary>${esc(u().showIrab)}</summary>
             ${e.irab.map((l) => `<p class="ar">${esc(l)}</p>`).join("")}
           </details>` : ""}
@@ -486,14 +518,34 @@
     const right = qs.filter((_, i) => ans[i] === 0).length;
     const full = answered === qs.length;
     const good = right / qs.length >= PASS / 100;
-    const modNo = Number(day.mod.slice(1));
-    const matn = STEP_MATN[n] ? ctx.matn(day.mod, STEP_MATN[n]) : "";
-    const chapterBtn = `<button type="button" class="btn nd-chapter" data-open-module="${esc(day.mod)}" data-from-step="${n}">${esc(u().matn(modNo))}</button>`;
+    const parts = STEP_PARTS[n];
+    const of = (kind) => parts.flatMap(([id, x]) => [].concat(x[kind] || []).map((i) => [ctx.mod(id), i]));
+    const L = ctx.labels();
+    const drills = of("drills").map(([m, i]) => [m, m.tabs.drills[i]]);
+    /* В день повторения устно спрашиваются все вопросы ступени */
+    const stage = base.stages.find((x) => n >= x.from && n <= x.to);
+    const recall = day.review
+      ? r(stage.from, n).flatMap((k) => STEP_PARTS[k].flatMap(([id, x]) => (x.recall || []).map((i) => [ctx.mod(id), i])))
+      : of("recall");
+    const matn = parts.map(([id, x]) => (x.matn ? ctx.matn(ctx.mod(id), x.matn) + (stepsWith(id, "matn")[0] === n ? ctx.audio(id) : "") : "")).join("");
+    const conds = of("cond").map(([m, i]) => m.tabs.rule.conditions[i]);
+    const deeper = [
+      ...of("sum").map(([m]) => more(`s-${m.id}`, L.restatementHeading, ctx.text(m.tabs.rule.restatement))),
+      conds.length ? more("c", L.conditionsHeading, ctx.conditions(conds)) : "",
+      ...of("gov").map(([m]) => more(`g-${m.id}`, L.governorHeading, ctx.text(m.tabs.rule.governor))),
+      ...of("table").map(([m]) => more(`t-${m.id}`, m.tabs.rule.contrast.title, ctx.contrast(m.tabs.rule.contrast)))
+    ].join("");
+    const models = of("models").map(([m, i]) => m.tabs.models[i])
+      .map((x) => more(`m-${x.id}`, x.sentence, ctx.model(x))).join("");
     return `
       <div class="nd-day-top">
         <button type="button" class="btn btn-sm" data-nd-day="0">${esc(u().back)}</button>
-        <button type="button" class="btn btn-sm" data-nd-fav="signs">${esc(u().nav.tools)}</button>
+        <span class="nd-actions">
+          <button type="button" class="btn btn-sm" id="openLegendBtn">${esc(L.colors)}</button>
+          <button type="button" class="btn btn-sm" data-nd-fav="signs">${esc(u().nav.tools)}</button>
+        </span>
       </div>
+      ${ctx.legend()}
       <section class="card nd-day-head">
         ${renderPlate(day.ar)}
         <p class="nd-step-n">${esc(u().stepOf(n))}</p>
@@ -507,9 +559,8 @@
         </section>` : ""}
       ${matn ? `
         <section class="card">
-          <h2>${esc(u().matnTitle)}</h2>
-          ${matn}
-          ${chapterBtn}
+          <h2>${esc(n === TOTAL ? u().textsTitle : u().matnTitle)}</h2>
+          <div class="matn-box">${matn}</div>
         </section>` : ""}
       <section class="card">
         <h2>${esc(day.review ? u().check : u().rule)}</h2>
@@ -519,12 +570,18 @@
             <thead><tr>${day.table.h[lang()].map((h) => `<th>${mix(h)}</th>`).join("")}</tr></thead>
             <tbody>${day.table.r.map((r) => `<tr>${r.map((c) => `<td><span class="ar">${esc(c)}</span></td>`).join("")}</tr>`).join("")}</tbody>
           </table></div>` : ""}
+        ${deeper ? `<div class="nd-mores">${deeper}</div>` : ""}
       </section>
       ${day.ex && day.ex.length ? `
         <section class="card">
           <h2>${esc(u().ex)}</h2>
           ${day.ex.some((e) => e.irab) ? `<p class="muted nd-small">${esc(u().tryFirst)}</p>` : ""}
-          ${day.ex.map(renderExample).join("")}
+          ${day.ex.map((e, i) => renderExample(e, i)).join("")}
+        </section>` : ""}
+      ${models ? `
+        <section class="card">
+          <h2>${esc(u().models)}</h2>
+          <div class="nd-mores">${models}</div>
         </section>` : ""}
       <div class="nd-two">
         <section class="card nd-hack"><h2>${esc(u().hack)}</h2><p>${mix(d.hack)}</p></section>
@@ -540,6 +597,16 @@
             <button type="button" class="btn btn-sm" data-nd-reset="${n}">${esc(u().again)}</button>
           </div>` : ""}
       </section>
+      ${drills.length ? `
+        <section class="card">
+          <h2>${esc(u().drills)} <span class="nd-count">${esc(u().stageCount(drills.filter(([m, x]) => ctx.drillDone(m.id, x.id)).length, drills.length))}</span></h2>
+          <div class="nd-mores">${drills.map(([m, x]) => more(`d-${x.id}`, x.sentence || x.prompt, ctx.drill(m, x), L[`${x.type}Badge`], ctx.drillDone(m.id, x.id))).join("")}</div>
+        </section>` : ""}
+      ${recall.length ? `
+        <section class="card">
+          <h2>${esc(L.recallHeading.replace(/ \(.*\)/, ""))} <span class="nd-count">${esc(u().stageCount(recall.filter(([m, i]) => ctx.recallDone(m.id, i)).length, recall.length))}</span></h2>
+          ${recall.map(([m, i]) => ctx.recall(m, i)).join("")}
+        </section>` : ""}
       <section class="card">
         <h2>${esc(u().task)}</h2>
         <p>${mix(d.task)}</p>
@@ -549,8 +616,8 @@
             : full
               ? `<button type="button" class="btn btn-primary" data-nd-done="${n}">${esc(u().done)}</button>`
               : `<button type="button" class="btn btn-primary" data-nd-jump="${qs.findIndex((_, i) => ans[i] === undefined)}">${esc(u().left(qs.length - answered))}</button>`}
-          ${matn ? "" : chapterBtn}
         </div>
+        <div class="nd-mores">${more("notes", u().notes, `<textarea class="field-textarea" data-nd-notes="${n}" aria-label="${esc(u().notes)}" placeholder="${esc(u().notesHint)}">${esc(notes()[n] || "")}</textarea>`)}</div>
       </section>
       <div class="nd-day-top">
         ${n > 1 ? `<button type="button" class="btn" data-nd-day="${n - 1}">${esc(u().prev)}</button>` : "<span></span>"}
@@ -747,7 +814,6 @@
         box.classList.add("is-switching");
         box.querySelectorAll(".ar").forEach((el) => { el.lang = "ar"; el.dir = "rtl"; });
         bindDays(box);
-        ctx.bindChapters(box);
       };
     });
   }
@@ -802,6 +868,9 @@
         if (q) q.focus({ preventScroll: true });
       };
     });
+    root.querySelectorAll("[data-nd-notes]").forEach((el) => {
+      el.oninput = () => { notes()[el.getAttribute("data-nd-notes")] = el.value; ctx.save(); };
+    });
     root.querySelectorAll("[data-nd-reset]").forEach((b) => {
       b.onclick = () => {
         delete st().quiz[b.getAttribute("data-nd-reset")];
@@ -831,24 +900,30 @@
     });
   }
 
-  /* Перерисовка не должна закрывать раскрытый иъраб и сдвигать страницу */
+  /* Перерисовка не должна закрывать раскрытое, сдвигать страницу и терять фокус клавиатуры */
   function keepOpen(fn) {
-    const open = [...document.querySelectorAll("#appRoot .nd-irab")].map((d) => d.open);
+    const all = () => [...document.querySelectorAll("#appRoot details[data-k]")];
+    const open = new Set(all().filter((d) => d.open).map((d) => d.dataset.k));
     const y = window.scrollY;
+    const at = document.activeElement;
+    const sel = [...at.attributes].filter((a) => a.name.startsWith("data-") && a.name !== "data-k")
+      .map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join("");
     fn();
-    document.querySelectorAll("#appRoot .nd-irab").forEach((d, i) => { d.open = Boolean(open[i]); });
+    all().forEach((d) => { d.open = open.has(d.dataset.k); });
     window.scrollTo(0, y);
+    const back = sel && document.activeElement === document.body && document.querySelector(`#appRoot ${sel}`);
+    if (back) back.focus({ preventScroll: true });
   }
 
   window.NahwDays = {
+    parts: STEP_PARTS,
     init(c) { ctx = c; },
-    load, render, bind, streak,
+    load, render, bind, streak, keepOpen,
     showFavaid() { scrollToFav = true; },
-    favaidName: () => u().nav.tools,
     today: () => dateKey(new Date()),
-    /* Шаги главы матна: общий прогресс пути и главы */
-    steps: (mod) => (base ? base.days.filter((d) => d.mod === mod) : [])
-      .map((d) => ({ n: d.n, done: isDone(d.n), label: u().day(d.n), back: u().backTo(d.n) })),
+    /* Шаги, которые считаются вместе с упражнениями этой части */
+    steps: (mod) => (base ? base.days.filter((d) => d.mod === mod) : []).map((d) => ({ n: d.n, done: isDone(d.n) })),
+    firstStep: (modId) => stepsWith(modId, "matn")[0] || 0,
     openStep: () => (st().open >= 1 && st().open <= TOTAL ? Number(st().open) : 0),
     setOpenStep(n) { st().open = Number.isInteger(n) && n >= 1 && n <= TOTAL ? n : 0; missList = null; },
     openTitle() {

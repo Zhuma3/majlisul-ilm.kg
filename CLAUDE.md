@@ -27,6 +27,7 @@
 - Уроки «аль-Любаб» 1–75 и 118–271 лежат в `lubab_lessons_1_74.js` и `lubab_lessons_118_271.js`. После правки запусти `node scripts/check-lubab-lessons.mjs`: он сверяет каждую цитату со страницей `lubab_book_data.js`.
 - Русский перевод книги «аль-Любаб» лежит по томам в `lubab_book_ru_N.js`, ключ = номер страницы Shamela. Правила оформления в начале файла. Изменил том — увеличь его `?v=` в `LUBAB_RU_VOLUMES` в `lubab_academic_core.js`.
 - `lesson/**/*.html` и `sitemap.xml` собирает `npm run build:lessons`, руками не правь. Запускай после правки названий или тем уроков; для «Альфии» сначала `npm run build:alfiyyah`.
+- Академия Аджуррумии: что из `nahw-academy/data/modules` стоит в каком из 30 шагов, задаёт `STEP_PARTS` в `nahw-academy/days.js`. Отдельных глав нет. После правки запусти `node scripts/check-nahw-steps.mjs`: он проверяет, что ничего не потерялось.
 - `www/` создаёт `npm run build:www`, руками не правь. Новые служебные файлы в корне добавляй в `EXCLUDED_TOP_LEVEL` в `scripts/build-www.mjs`.
 - Ключи API не помещай в код для браузера: внешние запросы с ключом идут через `functions/api/`.
 - После правки страницы открой её в браузере и проверь.

@@ -79,7 +79,7 @@ html[dir="rtl"] button:hover > .nd-go { translate: -4px 0; }
 .step { position: relative; }
 .step + .step::before { content: ""; position: absolute; inset-inline-start: 26px; top: -10px; height: 20px; width: 2px; background: var(--border-strong); }
 .step.is-done + .step::before { background: var(--accent-2); }
-.step-t, .ch-t { flex: 1; min-width: 0; display: grid; }
+.step-t { flex: 1; min-width: 0; display: grid; }
 .step-name { font-weight: 500; line-height: 1.35; }
 .step-ar { color: var(--text-soft); font-size: 1.16rem; line-height: 1.6; text-align: left; }
 .step-st { flex: none; max-width: 84px; color: var(--gold-ink); font-size: 0.84rem; font-weight: 600; line-height: 1.25; text-align: end; }
@@ -91,11 +91,7 @@ html[dir="rtl"] button:hover > .nd-go { translate: -4px 0; }
 .is-review .nd-node { border-radius: 9px; }
 .is-done > .nd-node, .is-done .nd-node { background: #0f7564; border-color: #0f7564; color: #fff; }
 .is-now > .nd-node, .is-now .nd-node { border: 2px solid var(--gold); color: var(--text); }
-.ch:not(:first-child) { margin-top: 8px; }
-.ch button { border-radius: 12px; }
-.ch-n { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
-.ch-ar { font-size: 1.3rem; font-weight: 600; line-height: 1.6; text-align: left; }
-.nd-rtl :is(.ch-ar, .step-ar) { text-align: right; }
+.nd-rtl .step-ar { text-align: right; }
 .stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0 6px; font-size: 0.9rem; }
 .stats > div { display: flex; gap: 6px; }
 .stats dt { color: var(--text-muted); }
@@ -181,6 +177,30 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-irab summary { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
 .nd-irab .ar { padding: 6px 12px; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 1.28rem; }
 .nd-irab .ar + .ar { margin-top: 4px; }
+/* Раскрывающиеся строки: подробности, образцы иъраба, упражнения */
+.nd-count { margin-inline-start: 6px; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+.nd-more { border-top: 1px solid var(--border); }
+.nd-more > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; list-style: none; cursor: pointer; }
+.nd-more > summary::-webkit-details-marker { display: none; }
+.nd-more > summary .ico { flex: none; color: var(--accent); transition: rotate 0.2s ease; }
+.nd-more > summary:hover .nd-more-t > :first-child { color: var(--accent); }
+.nd-more-t { flex: 1; min-width: 0; display: grid; font-weight: 600; }
+.nd-more-t .ar { font-size: 1.45rem; font-weight: 500; line-height: 1.8; }
+html:not([dir="rtl"]) .nd-more-t .ar { text-align: left; }
+.nd-more-t .muted { font-weight: 400; }
+.nd-more:not([open]) .nd-more-t > :first-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.nd-tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--raf-bg); color: var(--raf-ink); font-weight: 700; }
+.nd-more-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 0 18px; }
+.nd-more-b > p { max-width: 72ch; }
+.nd-more .drill-card { padding: 0; border: 0; background: none; box-shadow: none; }
+.nd-more .drill-card > :first-child > .badge:first-child { display: none; }
+.recall-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 0.9rem; cursor: pointer; }
+.recall-check input { width: 20px; height: 20px; accent-color: #0f5c49; }
+.recall-item summary { padding: 6px 0; color: var(--accent); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.recall-answer { padding-top: 6px; border-top: 1px dashed var(--border); }
+.condition-name { color: var(--accent-gold); font-size: 1.04rem; font-weight: 700; }
+.nd .condition-note { margin-top: 6px; color: var(--text-soft); font-size: 0.94rem; }
+.matn-line { margin: 0; }
 .nd-two { display: grid; gap: 16px; }
 @media (min-width: 760px) { .nd-two { grid-template-columns: 1fr 1fr; } }
 .nd-hack h2 { color: var(--accent); }
@@ -200,7 +220,6 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-score.is-wrong { border-color: var(--nasb-border); background: var(--nasb-bg); }
 .nd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .nd-done-msg { color: var(--raf-ink); font-weight: 700; }
-.nd-chapter { justify-self: start; align-self: flex-start; text-align: start; }
 
 /* Манхадж */
 .nd-levels { list-style: none; margin: 0; padding: 0; }
