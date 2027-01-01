@@ -20,6 +20,7 @@
 /* Карта пути */
 .nd-hero-top { display: flex; align-items: center; gap: 16px; }
 .nd-hero-text { min-width: 0; display: grid; gap: 4px; }
+.stat-pill { padding: 6px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); font-size: 0.8rem; }
 .nd-hero-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .nd-map { display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .nd-map-stage { display: flex; gap: 4px; min-width: max-content; }
