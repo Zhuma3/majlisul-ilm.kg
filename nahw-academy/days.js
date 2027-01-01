@@ -18,7 +18,6 @@
       cont: (n) => `Продолжить: шаг ${n}`,
       finished: "Открыть манхадж: что дальше",
       pass: (a) => `Пройдено: ${a} из ${TOTAL}`,
-      streak: (n) => `Дней подряд: ${n}`,
       mapAria: "Карта 30 шагов",
       stage: (n) => `Этап ${n}`,
       range: (a, b) => `шаги ${a}–${b}`,
@@ -56,7 +55,6 @@
       cont: (n) => `Улантуу: ${n}-кадам`,
       finished: "Манхажды ачуу: андан ары эмне",
       pass: (a) => `Өтүлдү: ${TOTAL} кадамдан ${a}`,
-      streak: (n) => `Катары менен: ${n} күн`,
       mapAria: "30 кадамдын картасы",
       stage: (n) => `${n}-баскыч`,
       range: (a, b) => `${a}–${b}-кадамдар`,
@@ -94,7 +92,6 @@
       cont: (n) => `أكمل: الخطوة ${n}`,
       finished: "افتح المنهج: ماذا بعد",
       pass: (a) => `تم: ${a} من ${TOTAL}`,
-      streak: (n) => `أيام متتابعة: ${n}`,
       mapAria: "خريطة الخطوات الثلاثين",
       stage: (n) => `المرحلة ${n}`,
       range: (a, b) => `الخطوات ${a}–${b}`,
@@ -187,7 +184,7 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
   function streak() {
-    const dates = new Set(Object.values(st().done));
+    const dates = new Set([...Object.values(st().done), ...(ctx.state().activeDates || [])]);
     const d = new Date();
     d.setHours(12, 0, 0, 0);
     if (!dates.has(dateKey(d))) d.setDate(d.getDate() - 1);
@@ -274,7 +271,6 @@
     const now = currentDay();
     const done = doneCount();
     const pct = Math.round((done / TOTAL) * 100);
-    const str = streak();
     const status = (n) => (isDone(n) ? "done" : n === now ? "now" : "next");
     const stText = { done: u().stDone, now: u().stNow, next: u().stNext };
     return `
@@ -299,7 +295,6 @@
             ${esc(now ? (done ? u().cont(now) : u().start) : u().finished)}
           </button>
           <span class="stat-pill">${esc(u().pass(done))}</span>
-          ${str > 1 ? `<span class="stat-pill">${esc(u().streak(str))}</span>` : ""}
         </div>
       </section>
       <button type="button" class="nd-manhaj-btn" data-nd-section="manhaj">
@@ -594,7 +589,10 @@
       b.onclick = () => {
         const n = b.getAttribute("data-nd-done");
         if (st().done[n]) delete st().done[n];
-        else st().done[n] = dateKey(new Date());
+        else {
+          st().done[n] = dateKey(new Date());
+          ctx.celebrate(u().doneMsg);
+        }
         keepOpen(() => ctx.go("path"));
       };
     });
@@ -611,6 +609,7 @@
 
   window.NahwDays = {
     init(c) { ctx = c; },
-    load, render, renderNav, bind
+    load, render, renderNav, bind, streak,
+    today: () => dateKey(new Date())
   };
 })();
