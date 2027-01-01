@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ky" dir="ltr" data-theme="dark">
+<html lang="ky" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ажуррумия Академиясы · أكاديمية الآجرومية</title>
-  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 12 сабак, иъраб үлгүлөрү жана көнүгүүлөр." />
+  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 30 кадамдык курс, 12 матн сабагы, окуу манхажы, иъраб үлгүлөрү жана көнүгүүлөр." />
   <link rel="canonical" href="https://majlisul-ilm.pages.dev/nahw-academy/" />
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ажуррумия Академиясы · Нахв курсу" />
-  <meta property="og:description" content="«Ажуррумия» матны боюнча 12 сабак: эреже, иъраб үлгүлөрү жана көнүгүүлөр. Кыргызча жана арабча." />
+  <meta property="og:description" content="«Ажуррумия» матны боюнча 30 кадамдык курс жана манхаж: эреже, иъраб үлгүлөрү, көнүгүүлөр. Кыргызча, орусча жана арабча." />
   <meta property="og:url" content="https://majlisul-ilm.pages.dev/nahw-academy/" />
   <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/icons/icon-512.png" />
   <meta property="og:locale" content="ky_KG" />
@@ -109,23 +109,23 @@
     }
 
     html[data-theme="light"] {
-      --bg: #f6f4ef;
+      --bg: #faf5ec;
       --bg-elev: #ffffff;
       --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --bg-subtle: #efece4;
-      --border: #dfd9cc;
-      --border-strong: #c7bfae;
-      --text: #172030;
-      --text-muted: #526075;
-      --text-soft: #334155;
-      --accent: #0284c7;
-      --accent-2: #059669;
+      --bg-card-hover: #f6faf8;
+      --bg-subtle: #f3ede2;
+      --border: #e9e1d3;
+      --border-strong: #cfc5b2;
+      --text: #22313a;
+      --text-muted: #5c6a70;
+      --text-soft: #3b4a52;
+      --accent: #0f766e;
+      --accent-2: #0f8573;
       --accent-gold: #b45309;
       --danger: #e11d48;
       --success: #059669;
-      --ring-track: #e2dfd5;
-      --shadow: 0 10px 26px rgba(23, 32, 48, 0.08);
+      --ring-track: #dcefe9;
+      --shadow: 0 8px 22px rgba(92, 74, 40, 0.09);
     }
 
     * {
@@ -208,24 +208,10 @@
       font-family: "Plus Jakarta Sans", "Noto Naskh Arabic", sans-serif;
     }
 
-    html[dir="ltr"] .brand-en {
-      text-align: left;
-    }
-
     html[dir="ltr"] .kv-grid {
       direction: ltr;
       text-align: left;
       line-height: 1.7;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      gap: 2px;
     }
 
     .lang-switch-btn {
@@ -261,82 +247,144 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 16px 64px;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
     }
 
     /* Top Bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23e0b65c' stroke-opacity='.24'%3E%3Cpath d='M36 12 43 19H53V29L60 36 53 43V53H43L36 60 29 53H19V43L12 36 19 29V19H29ZM36 0V12M36 60V72M0 36H12M60 36H72M53 19 72 0M19 19 0 0M19 53 0 72M53 53 72 72'/%3E%3C/svg%3E") center top,
+        linear-gradient(160deg, #0b3d32, #0f5c49 60%, #0a4437);
+      border-bottom: 1px solid #c79a3f;
+    }
+
+    .greet {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px 20px 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .greet[hidden] {
+      display: none;
+    }
+
+    .greet p {
+      margin: 0;
+    }
+
+    .greet-text {
+      font-size: clamp(0.94rem, 4.2vw, 1.15rem);
+      font-weight: 600;
+    }
+
+    .greet-streak {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px 4px 7px;
+      border: 1px solid rgba(224, 182, 92, 0.6);
+      border-radius: 999px;
+      background: #0a3a30;
+      color: #f3d48c;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    html[lang="ar"] .greet {
+      font-family: var(--font-ar);
+    }
+
+    .has-greet .container {
+      position: relative;
+      z-index: 1;
+      margin-top: -48px;
     }
 
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      background: none;
-      border: none;
+      grid-column: 2;
+      min-height: 44px;
       padding: 0;
+      border: none;
+      background: none;
+      color: #f3d48c;
+      font-size: clamp(1.06rem, 4.9vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    html[lang="ar"] .brand {
+      font-family: var(--font-ar);
+    }
+
+    .lang-menu {
+      position: relative;
+      justify-self: end;
+    }
+
+    .lang-menu > summary {
+      display: grid;
+      place-items: center;
+      min-width: 50px;
+      min-height: 44px;
+      padding: 0 8px;
+      border: 1px solid rgba(224, 182, 92, 0.6);
+      border-radius: 14px;
+      background: #0a3a30;
+      color: #f3d48c;
+      font-size: 0.84rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .lang-menu > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lang-menu-list {
+      position: absolute;
+      inset-block-start: calc(100% + 6px);
+      inset-inline-end: 0;
+      z-index: 60;
+      display: grid;
+      gap: 2px;
+      min-width: 168px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-elev);
+      box-shadow: var(--shadow);
+    }
+
+    .lang-menu-list .lang-switch-btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
       text-align: start;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #256f59, #1b4d3e);
-      border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
-      color: #f4e6c3;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-matn);
-      font-size: 1.35rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .brand-ar {
-      font-family: var(--font-ar);
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .brand-en {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      direction: ltr;
-      unicode-bidi: isolate;
-      text-align: right;
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .lang-menu-theme {
+      border-top: 1px solid var(--border);
+      border-radius: 0;
     }
 
     /* Buttons & Badges */
@@ -467,19 +515,31 @@
     }
 
     /* Legend */
-    .legend-card {
-      background: var(--bg-elev);
+    .legend-dialog {
+      width: min(560px, calc(100vw - 24px));
+      max-height: 86vh;
+      padding: 16px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text);
     }
 
-    .legend-header {
+    .legend-dialog::backdrop {
+      background: rgba(6, 28, 23, 0.6);
+    }
+
+    .legend-dialog-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .legend-dialog-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
     }
 
     .legend-grid {
@@ -547,39 +607,419 @@
       direction: ltr;
     }
 
-    /* Dashboard Hero */
-    .hero {
+    /* Главный экран матна */
+    .home {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: center;
-      background: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--accent-2) 12%, var(--bg-card)),
-        color-mix(in srgb, var(--accent) 8%, var(--bg-card))
-      );
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
-    @media (min-width: 720px) {
-      .hero {
-        grid-template-columns: auto 1fr auto;
+    .home > * {
+      min-width: 0;
+    }
+
+    .today {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--bg-card);
+      box-shadow: 0 14px 34px rgba(8, 48, 39, 0.16);
+    }
+
+    .today-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .today h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .today p {
+      margin: 0;
+    }
+
+    .today .ring-label {
+      font-size: 1rem;
+    }
+
+    .today .ring-fill {
+      animation: ring-in 0.9s ease-out;
+    }
+
+    @keyframes ring-in {
+      from { stroke-dashoffset: 220; }
+    }
+
+    .today .today-ar {
+      margin: 10px 0 2px;
+      font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.65;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .today .today-sub {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent-2);
+      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--accent-2) 28%, transparent);
+    }
+
+    .hero-cta:hover {
+      background: color-mix(in srgb, var(--accent-2) 88%, #000);
+    }
+
+    .bar {
+      display: block;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--ring-track);
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent-2);
+    }
+
+    .home-title {
+      margin: 10px 4px 0;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .ico {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    html[dir="rtl"] .ico-dir {
+      transform: scaleX(-1);
+    }
+
+    .row-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: inherit;
+      background: none;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: start;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .row-btn::-webkit-details-marker {
+      display: none;
+    }
+
+    .row-btn > :nth-child(2) {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font: inherit;
+    }
+
+    .row-btn > .ico {
+      color: var(--accent);
+    }
+
+    .ico-chevron {
+      transition: transform 0.18s ease;
+    }
+
+    [aria-expanded="true"] > .ico-chevron,
+    details[open] > summary > .ico-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Лента ступеней */
+    .stages {
+      display: flex;
+      gap: 12px;
+      margin-inline: -12px;
+      padding: 6px 12px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stages::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stage {
+      flex: 1 0 148px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text);
+      text-align: start;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 6px;
+      border-radius: 14px;
+      background: var(--ring-track);
+      color: var(--accent);
+      font-family: var(--font-matn);
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .stage-n {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .stage-t {
+      flex: 1;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .stage-pct {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .stage.is-current {
+      border-color: #c79a3f;
+      background: #0f5c49;
+      color: #fff;
+    }
+
+    .stage.is-current .stage-icon {
+      background: #e0b65c;
+      color: #0b3d32;
+    }
+
+    .stage.is-current :is(.stage-n, .stage-pct) {
+      color: #dcebe5;
+    }
+
+    .stage.is-current .bar {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .stage.is-current .bar > span {
+      background: #e0b65c;
+    }
+
+    .stage[aria-expanded="true"] {
+      outline: 2px solid #c79a3f;
+      outline-offset: 2px;
+    }
+
+    .lessons {
+      scroll-margin-bottom: 104px;
+      margin-bottom: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-card);
+    }
+
+    .lesson {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 16px;
+      border: 0;
+      background: none;
+      color: var(--text);
+      line-height: 1.4;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .lesson + .lesson {
+      border-top: 1px solid var(--border);
+    }
+
+    .lesson:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .lesson:focus-visible {
+      outline-offset: -3px;
+    }
+
+    .lesson-n {
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .lesson-t {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.95rem;
+    }
+
+    .lesson-p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0;
+      padding: 0 4px;
+      font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+    }
+
+    .stats > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 5px;
+    }
+
+    .stats dt {
+      color: var(--text-muted);
+    }
+
+    .stats dd {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    /* Карточки слегка приподнимаются */
+    .stage,
+    .hero-cta,
+    .nd-manhaj-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    :is(.stage, .hero-cta, .nd-manhaj-btn):active {
+      transform: translateY(-3px);
+    }
+
+    @media (hover: hover) {
+      :is(.stage, .hero-cta, .nd-manhaj-btn):hover {
+        transform: translateY(-3px);
       }
     }
 
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+    /* Урок завершён */
+    .celebrate {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      animation: cel-fade 2.2s ease both;
     }
 
-    .stat-pill {
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      direction: rtl;
+    .celebrate > div {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 26px 34px;
+      border: 1px solid #c79a3f;
+      border-radius: 24px;
+      background: #0f5c49;
+      color: #fff;
+      font-size: 1.15rem;
+      box-shadow: 0 18px 50px rgba(6, 28, 23, 0.4);
+      animation: cel-pop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    }
+
+    .celebrate svg {
+      width: 104px;
+      fill: none;
+      stroke: #e0b65c;
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .celebrate path {
+      stroke-dasharray: 340;
+      animation: cel-draw 0.9s 0.1s ease-out both;
+    }
+
+    .celebrate .c-tick {
+      stroke: #fff;
+      stroke-width: 7;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes cel-draw { from { stroke-dashoffset: 340; } }
+    @keyframes cel-pop { from { transform: scale(0.8); } }
+    @keyframes cel-fade { 0%, 100% { opacity: 0; } 10%, 82% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .today .ring-fill,
+      .celebrate > div,
+      .celebrate path {
+        animation: none;
+      }
+      :is(.stage, .hero-cta, .nd-manhaj-btn):is(:hover, :active) {
+        transform: none;
+      }
+    }
+
+    html[lang="ar"] .home {
+      font-family: var(--font-ar);
     }
 
     /* Accessible keyboard focus */
@@ -620,6 +1060,30 @@
       border-bottom: none;
     }
 
+    /* На телефоне: термин слева, транскрипция и значение рядом друг под другом */
+    @media (max-width: 600px) {
+      html[dir="ltr"] .legend-table thead {
+        display: none;
+      }
+      html[dir="ltr"] .legend-table tr {
+        display: grid;
+        grid-template-columns: 136px 1fr;
+        align-items: center;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      html[dir="ltr"] .legend-table tr:last-child {
+        border-bottom: 0;
+      }
+      html[dir="ltr"] .legend-table td {
+        padding: 0;
+        border: 0;
+      }
+      html[dir="ltr"] .legend-table td:first-child {
+        grid-row: 1 / 3;
+      }
+    }
+
     .legend-chip {
       display: inline-flex;
       align-items: center;
@@ -640,103 +1104,23 @@
 
     /* Phases & Module Cards */
     .phase-block {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .phase-block > summary {
-      list-style: none;
-    }
-
-    .phase-block > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .phase-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 4px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-      border-radius: 6px;
-    }
-
-    .phase-header:hover {
-      background: color-mix(in srgb, var(--bg-card) 55%, transparent);
-    }
-
-    .phase-chevron {
-      display: inline-block;
-      margin-inline-end: 6px;
-      color: var(--accent);
-      font-size: 0.95rem;
-      transition: transform 0.18s ease;
-    }
-
-    .phase-block:not([open]) .phase-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .phase-block[open] > .phase-grid {
-      margin-top: 12px;
-    }
-
-    .phase-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .phase-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .module-card {
-      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
     }
 
-    .module-card.active {
-      cursor: pointer;
-    }
-
-    .module-card.active:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--bg-card-hover);
-    }
-
-    .module-card.locked {
-      opacity: 0.52;
-      filter: grayscale(0.45);
-      cursor: not-allowed;
-      background: var(--bg-subtle);
-    }
-
-    .module-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .module-card-top > div {
-      min-width: 0;
-      flex: 1;
+    .phase-num {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
     .session-dots {
@@ -1177,11 +1561,8 @@
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        position: static;
-      }
       .container {
-        padding: 12px 12px 56px;
+        padding-inline: 12px;
       }
       .card {
         padding: 14px;
@@ -1196,10 +1577,6 @@
       .module-nav-row .field-select {
         flex: 1 1 100%;
         min-width: 0 !important;
-      }
-      .topbar-actions {
-        width: 100%;
-        justify-content: flex-start;
       }
       .tabs-bar {
         gap: 6px;
@@ -1246,26 +1623,25 @@
       display: none !important;
     }
   </style>
+  <link rel="stylesheet" href="days.css?v=5" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button class="brand" id="goHomeBtn" type="button" title="Башкы бетке кайтуу">
-        <span class="brand-mark">آ</span>
-        <span class="brand-title">
-          <span class="brand-ar" id="brandPrimary">أكاديمية الآجرومية</span>
-          <span class="brand-en" id="brandSub">Ажуррумия Академиясы · Нахв курсу</span>
-        </span>
-      </button>
-
-      <div class="topbar-actions">
-        <div class="lang-switch" role="group" aria-label="Тилди тандоо">
-          <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" type="button" aria-pressed="true" aria-label="Кыргыз тилине өтүү">Кыргызча</button>
-          <button class="lang-switch-btn" id="langRuBtn" data-set-lang="ru" type="button" aria-pressed="false" aria-label="Переключиться на русский язык">Русский</button>
-          <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button" aria-pressed="false" aria-label="التبديل إلى اللغة العربية">العربية</button>
+      <button class="brand" id="goHomeBtn" type="button" title="Башкы бетке кайтуу">Ажуррумия Академиясы</button>
+      <details class="lang-menu" id="langMenu">
+        <summary id="langMenuBtn" aria-label="Тил жана тема">КЫР</summary>
+        <div class="lang-menu-list">
+          <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" lang="ky" type="button" aria-pressed="true">Кыргызча</button>
+          <button class="lang-switch-btn" id="langRuBtn" data-set-lang="ru" lang="ru" type="button" aria-pressed="false">Русский</button>
+          <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" lang="ar" type="button" aria-pressed="false">العربية</button>
+          <button class="lang-switch-btn lang-menu-theme" id="themeToggleBtn" type="button">🌙 Караңгы</button>
         </div>
-        <button class="btn btn-sm" id="themeToggleBtn" type="button" aria-label="Жарык темага өтүү">☀ Жарык</button>
-      </div>
+      </details>
+    </div>
+    <div class="greet" id="greet" hidden>
+      <p class="greet-text" id="greetText"></p>
+      <p class="greet-streak"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.500-5 .2 1.800 1 2.800 2 3 .5-3-.5-6 1.500-9Z"/></svg><span id="greetStreak"></span></p>
     </div>
   </header>
 
@@ -1275,15 +1651,16 @@
     </div>
   </main>
 
+  <script src="days.js?v=5"></script>
   <script>
     (function () {
       const STORAGE_KEY = "ajurumiyah_academy_v1";
 
       const DEFAULT_STATE = {
-        theme: "dark",
+        theme: "light",
         lang: "ky",
-        showLegend: true,
         activeView: "dashboard",
+        section: "path",
         activeModuleId: "m01",
         activeTab: "rule",
         modules: {}
@@ -1300,21 +1677,38 @@
       let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
       let spacedReviewOpen = {};
+      let openPhase = null;
 
       const UI = {
         ky: {
           dir: "ltr",
           textCls: "ky",
           pageTitle: "Ажуррумия Академиясы · أكاديمية الآجرومية",
-          brandPrimary: "أكاديمية الآجرومية",
-          brandSub: "Ажуррумия Академиясы · Нахв курсу",
+          brand: "Ажуррумия Академиясы",
+          langShort: "КЫР",
+          langMenuAria: "Тил жана тема",
+          legendShort: "Иъраб түстөрү",
+          phasesTitle: "Баскычтар",
+          greeting: "Ассалоому алейкум!",
+          streak: (n) => n ? `Катары менен ${n} күн` : "Бүгүн баштаңыз",
+          todayLesson: "Бүгүнкү сабак",
+          minutes: (n) => `${n} мүн`,
+          phaseShort: (n) => `${n}-баскыч`,
+          colors: "Түстөр",
+          close: "Жабуу",
+          lessonDone: "Сабак бүттү!",
+          statSessions: "Бөлүмдөр",
+          statDrills: "Көнүгүүлөр",
+          statRecall: "Кайталоо",
+          startWord: "Баштоо",
+          continueWord: "Улантуу",
+          againWord: "Кайталоо",
+          allDone: "Бардык сабактар бүттү",
           goHomeTitle: "Башкы бетке кайтуу",
           themeLight: "☀ Жарык",
           themeDark: "🌙 Караңгы",
           themeLightAria: "Жарык темага өтүү",
           themeDarkAria: "Караңгы темага өтүү",
-          legendTitle: "Иъраб жана сөз түркүмдөрүнүн түс белгилери",
-          legendToggleAria: "Түс белгилеринин таблицасын көрсөтүү же жашыруу",
           hide: "Жашыруу",
           show: "Көрсөтүү",
           legendCols: ["Арабча", "Транскрипция", "Кыргызча мааниси / Жөндөмө"],
@@ -1328,26 +1722,12 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Кызматчы сөз"]
           ],
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
-          heroTitle: "Ажуррумия матны — Окуу программасы",
-          modulesReady: (a, b) => `Бардыгы ${b} сабак`,
-          heroSubtitle: (cur) => `4 баскычтуу окуу программасы · Жалпы жетишкендик: <strong>${cur}%</strong>`,
-          deviceHint: "Жетишкендигиңиз ушул түзмөктө (браузерде) сакталат",
-          statSessions: "📚 Бөлүмдөр:",
-          statDrills: "✍️ Көнүгүүлөр:",
-          statRecall: "🗣 Кайталоо:",
-          startBtn: "Баштоо →",
-          continueBtn: (n) => `Улантуу (${n}-сабак) →`,
           openModuleBtn: (n) => `${n}-сабакты ачуу →`,
-          phaseLabel: (n, t) => `${n}-баскыч: ${t}`,
           unitLabel: (n) => `${n}-сабак`,
-          lockedBadge: (n) => `${n}-сабак · 🔒 Жабык`,
           notAvail: "Азырынча жеткиликсиз",
-          sessionsShort: "3 × 45 мүн",
-          reviewShort: (rng) => `Кайталоо: ${rng}`,
           sessionsDoneTitle: "Аяктаган бөлүмдөр",
           sessionsCount: (d, t) => `${d}/${t} бөлүм`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} көнүгүү · ${rd}/${rt} кайталоо`,
-          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `Бөлүмдөр: ${sd}/${st} · Көнүгүүлөр: ${dd}/${dt} · Кайталоо: ${rd}/${rt}`,
           reviewHeaderBadge: (rng) => `↻ Мурдагыларды кайталоо · ${rng}`,
           reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
           reviewSub: (d, t) => `Мурдагы сабактардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
@@ -1447,15 +1827,36 @@
           dir: "ltr",
           textCls: "ky",
           pageTitle: "Академия Аджуррумия · أكاديمية الآجرومية",
-          brandPrimary: "أكاديمية الآجرومية",
-          brandSub: "Академия Аджуррумия · Курс нахву",
+          brand: "Академия Аджуррумия",
+          langShort: "РУС",
+          langMenuAria: "Язык и тема",
+          legendShort: "Цвета иъраба",
+          phasesTitle: "Ступени",
+          greeting: "Ас-саляму алейкум!",
+          streak: (n) => {
+            if (!n) return "Начните серию сегодня";
+            const d = n % 10, h = n % 100;
+            const w = d === 1 && h !== 11 ? "день" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? "дня" : "дней";
+            return `${n} ${w} подряд`;
+          },
+          todayLesson: "Сегодняшний урок",
+          minutes: (n) => `${n} мин`,
+          phaseShort: (n) => `Ступень ${n}`,
+          colors: "Цвета",
+          close: "Закрыть",
+          lessonDone: "Урок завершён!",
+          statSessions: "Разделы",
+          statDrills: "Упражнения",
+          statRecall: "Повторения",
+          startWord: "Начать",
+          continueWord: "Продолжить",
+          againWord: "Повторить",
+          allDone: "Все уроки пройдены",
           goHomeTitle: "Вернуться на главную",
           themeLight: "☀ Светлая",
           themeDark: "🌙 Тёмная",
           themeLightAria: "Переключиться на светлую тему",
           themeDarkAria: "Переключиться на тёмную тему",
-          legendTitle: "Цветовые обозначения иъраба и частей речи",
-          legendToggleAria: "Показать или скрыть таблицу цветовых обозначений",
           hide: "Скрыть",
           show: "Показать",
           legendCols: ["Арабский", "Транскрипция", "Русское значение / Падеж"],
@@ -1469,26 +1870,12 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Служебное слово / частица"]
           ],
           serverAlert: `<strong>Для <code class="en-inline">fetch()</code> нужен локальный сервер:</strong> открытие файла через <code class="en-inline">file://</code> блокирует загрузку уроков. Команда:`,
-          heroTitle: "Матн «Аль-Аджуррумия» — Программа курса",
-          modulesReady: (a, b) => `Всего ${b} уроков`,
-          heroSubtitle: (cur) => `Программа в 4 этапа · Общий прогресс: <strong>${cur}%</strong>`,
-          deviceHint: "Прогресс сохраняется на этом устройстве (в браузере)",
-          statSessions: "📚 Сессии:",
-          statDrills: "✍️ Упражнения:",
-          statRecall: "🗣 Повторение:",
-          startBtn: "Начать →",
-          continueBtn: (n) => `Продолжить (урок ${n}) →`,
           openModuleBtn: (n) => `Открыть урок ${n} →`,
-          phaseLabel: (n, t) => `Этап ${n}: ${t}`,
           unitLabel: (n) => `Урок ${n}`,
-          lockedBadge: (n) => `Урок ${n} · 🔒 Закрыт`,
           notAvail: "Пока недоступно",
-          sessionsShort: "3 × 45 мин",
-          reviewShort: (rng) => `Повтор: ${rng}`,
           sessionsDoneTitle: "Завершённые сессии",
           sessionsCount: (d, t) => `${d}/${t} сессий`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} упражнений · ${rd}/${rt} повторение`,
-          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `Сессии: ${sd}/${st} · Упражнения: ${dd}/${dt} · Повторение: ${rd}/${rt}`,
           reviewHeaderBadge: (rng) => `↻ Интервальное повторение · ${rng}`,
           reviewHeading: "ПОВТОРЕНИЕ ПЕРЕД УРОКОМ",
           reviewSub: (d, t) => `Устное повторение прошлых уроков (выполнено ${d} из ${t}).`,
@@ -1565,7 +1952,7 @@
           backDash: "← На главную",
           reviewBtn: (n) => `↻ Интервальное повторение (${n})`,
           notesBtn: "📝 Заметки к уроку",
-          moduleMetaLine: (ph, num, sub) => `Этап ${ph} · Урок ${num} · ${sub}`,
+          moduleMetaLine: (ph, num, sub) => `Ступень ${ph} · Урок ${num} · ${sub}`,
           notesTitle: (num) => `Заметки к уроку (урок ${num})`,
           notesAutoSave: "Сохраняется на этом устройстве",
           notesPlaceholder: "Записывайте сюда свои заметки, вопросы и пояснения преподавателя…",
@@ -1588,8 +1975,32 @@
           dir: "rtl",
           textCls: "ar",
           pageTitle: "أكاديمية الآجرومية · دورة النحو",
-          brandPrimary: "أكاديمية الآجرومية",
-          brandSub: "دَوْرَةُ النَّحْوِ · مَتْنُ الْآجُرُّومِيَّةِ",
+          brand: "أكاديمية الآجرومية",
+          langShort: "عربي",
+          langMenuAria: "اللغة والمظهر",
+          legendShort: "ألوان الإعراب",
+          phasesTitle: "المراحل",
+          greeting: "السلام عليكم",
+          streak: (n) => {
+            if (!n) return "ابدأ سلسلتك اليوم";
+            if (n === 1) return "يوم واحد";
+            if (n === 2) return "يومان متتاليان";
+            const h = n % 100;
+            return h >= 3 && h <= 10 ? `${n} أيام متتالية` : `${n} يومًا متتاليًا`;
+          },
+          todayLesson: "درس اليوم",
+          minutes: (n) => `${n} دقيقة`,
+          phaseShort: (n) => `المرحلة ${n}`,
+          colors: "الألوان",
+          close: "إغلاق",
+          lessonDone: "اكتملت الوحدة!",
+          statSessions: "الجلسات",
+          statDrills: "التمارين",
+          statRecall: "المراجعات",
+          startWord: "ابدأ",
+          continueWord: "تابع",
+          againWord: "راجع",
+          allDone: "أتممت جميع الوحدات",
           goHomeTitle: "العودة إلى لوحة التقدم",
           themeLight: "☀ فاتح",
           themeDark: "🌙 داكن",
@@ -1602,8 +2013,6 @@
           resetConfirm: "هل تريد تصفير جميع بيانات التقدم والإجابات المحفوظة والملاحظات من المتصفح؟\nلا يمكن التراجع عن هذه الخطوة (يمكنك تصدير نسخة JSON أولًا).",
           invalidJson: "بنية ملف JSON غير صالحة.",
           importFailed: "فشل استيراد ملف JSON: ",
-          legendTitle: "دليل ألوان الإعراب والأقسام",
-          legendToggleAria: "إظهار أو إخفاء جدول دليل الألوان",
           hide: "إخفاء",
           show: "إظهار",
           legendCols: ["المصطلح", "الدلالة"],
@@ -1617,26 +2026,12 @@
             ["c-harf", "var(--harf)", "حَرْفٌ", ""]
           ],
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
-          heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
-          modulesReady: (a, b) => `إجمالي ${b} وحدة`,
-          heroSubtitle: (cur) => `منهج منظم في ٤ مراحل · التقدم الإجمالي: <strong>${cur}%</strong>`,
-          deviceHint: "يُحفظ تقدمك تلقائيًا على هذا الجهاز",
-          statSessions: "📚 الجلسات:",
-          statDrills: "✍️ التدريبات المتقنة:",
-          statRecall: "🗣 الاستذكار المتقن:",
-          startBtn: "ابدأ الدراسة ←",
-          continueBtn: (n) => `متابعة (الوحدة ${n}) ←`,
           openModuleBtn: (n) => `فتح الوحدة ${n} ←`,
-          phaseLabel: (n, t) => `المرحلة ${n}: ${t}`,
           unitLabel: (n) => `الوحدة ${n}`,
-          lockedBadge: (n) => `الوحدة ${n} · 🔒 مقفلة`,
           notAvail: "غير متاحة بعد",
-          sessionsShort: "٣ × ٤٥ د",
-          reviewShort: (rng) => `مراجعة: ${rng}`,
           sessionsDoneTitle: "الجلسات المكتملة",
           sessionsCount: (d, t) => `${d}/${t} جلسات`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} تدريبات · ${rd}/${rt} استذكار`,
-          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `الجلسات: ${sd}/${st} · التدريبات: ${dd}/${dt} · الاستذكار: ${rd}/${rt}`,
           reviewHeaderBadge: (rng) => `↻ مراجعة تراكمية · من: ${rng}`,
           reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
           reviewSub: (d, t) => `استذكار من الوحدات السابقة (تمت مراجعة ${d} من ${t}).`,
@@ -1758,6 +2153,7 @@
       }
 
       function saveState() {
+        trackProgress();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         } catch (err) {
@@ -1802,12 +2198,16 @@
         document.documentElement.setAttribute("dir", u.dir);
         document.title = u.pageTitle;
 
-        const bp = document.getElementById("brandPrimary");
-        const bs = document.getElementById("brandSub");
         const gh = document.getElementById("goHomeBtn");
-        if (bp) bp.textContent = u.brandPrimary;
-        if (bs) bs.textContent = u.brandSub;
-        if (gh) gh.title = u.goHomeTitle;
+        if (gh) {
+          gh.textContent = u.brand;
+          gh.title = u.goHomeTitle;
+        }
+        const menuBtn = document.getElementById("langMenuBtn");
+        if (menuBtn) {
+          menuBtn.textContent = u.langShort;
+          menuBtn.setAttribute("aria-label", `${u.langShort}: ${u.langMenuAria}`);
+        }
 
         const kyBtn = document.getElementById("langKyBtn");
         const ruBtn = document.getElementById("langRuBtn");
@@ -2137,20 +2537,37 @@
         `;
       }
 
+      const ARROW = '<svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+      // Ступени: книга, затем дамма, фатха и касра по падежам ступени
+      const PHASE_ICONS = {
+        1: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14"/></svg>',
+        2: "ـُ",
+        3: "ـَ",
+        4: "ـِ"
+      };
+
+      function renderBar(pct) {
+        return `<span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span>`;
+      }
+
+      // Начатый урок, иначе первый незавершённый по порядку
+      function nextModule() {
+        const mods = manifest.modules.filter((m) => loadedModules.has(m.id));
+        const prog = (m) => calcModuleProgress(loadedModules.get(m.id));
+        const open = mods.filter((m) => prog(m).pct < 100);
+        return open.find((m) => m.id === appState.activeModuleId && prog(m).done > 0) || open[0] || null;
+      }
+
       function renderLegend() {
-        const open = appState.showLegend !== false;
         const u = t();
         const isLtr = getLang() !== "ar";
         return `
-          <section class="legend-card">
-            <div class="legend-header">
-              <div>
-                <span class="${u.textCls}" style="font-weight:700;font-size:1rem;">${esc(u.legendTitle)}</span>
-              </div>
-              <button type="button" class="btn btn-sm" id="toggleLegendBtn" aria-expanded="${open}" aria-label="${esc(u.legendToggleAria)}">${esc(open ? u.hide : u.show)}</button>
+          <dialog class="legend-dialog" id="legendDialog" aria-labelledby="legendDialogTitle">
+            <div class="legend-dialog-head">
+              <h2 id="legendDialogTitle">${esc(u.legendShort)}</h2>
+              <button type="button" class="btn btn-sm" id="closeLegendBtn">${esc(u.close)}</button>
             </div>
-            ${open ? `
-              <div class="table-wrap" style="margin-top:10px;">
+              <div class="table-wrap">
                 <table class="legend-table">
                   <thead>
                     <tr>
@@ -2173,8 +2590,7 @@
                   </tbody>
                 </table>
               </div>
-            ` : ""}
-          </section>
+          </dialog>
         `;
       }
 
@@ -2198,114 +2614,113 @@
         const isLtr = lang !== "ar";
         const overall = calcOverallProgress();
         const hasStarted = overall.totalSessionsDone > 0 || overall.totalDrillsDone > 0 || overall.totalRecallDone > 0;
-        const activeMeta = manifest.modules.find((m) => m.id === appState.activeModuleId && loadedModules.has(m.id))
-          || manifest.modules.find((m) => loadedModules.has(m.id));
-        const ctaMeta = hasStarted
-          ? activeMeta
-          : (manifest.modules.find((m) => m.id === "m01" && loadedModules.has(m.id)) || activeMeta);
-        const ctaLabel = hasStarted
-          ? u.continueBtn(ctaMeta ? ctaMeta.number : 1)
-          : u.startBtn;
-
-        const phasesHtml = manifest.phases.map((phase) => {
-          const cards = manifest.modules
-            .filter((m) => m.phase === phase.phase)
-            .map((meta) => {
-              const mod = loadedModules.get(meta.id);
-              const isAvailable = meta.available && Boolean(mod);
-              const subTitle = (meta.title && (meta.title[lang] || meta.title.ky)) || "";
-              if (!isAvailable) {
-                return `
-                  <article class="module-card locked" aria-disabled="true">
-                    <div class="module-card-top">
-                      <div>
-                        <span class="badge">${esc(u.lockedBadge(meta.number))}</span>
-                        <h3 class="ar" style="margin:8px 0 2px;font-size:1.18rem;">${esc(meta.title.ar)}</h3>
-                        ${isLtr && subTitle ? `<p class="ky muted" style="margin:0;font-size:0.82rem;">${esc(subTitle)}</p>` : ""}
-                      </div>
-                      ${renderRing(0, 52, 5)}
-                    </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;" class="muted">
-                      <span class="${u.textCls}">${esc(u.notAvail)}</span>
-                      <span class="${u.textCls}">${esc(u.sessionsShort)}</span>
-                    </div>
-                  </article>
-                `;
-              }
-
-              const prog = calcModuleProgress(mod);
-              const ms = getModState(mod.id);
-              const sLen = (mod.sessions || []).length;
-              const dLen = (mod.tabs.drills || []).length;
-              const rLen = (mod.recall || []).length;
-              const dots = (mod.sessions || []).map((s) =>
-                `<span class="session-dot ${ms.sessions[s.id] ? "done" : ""}" title="${esc(s.label)}"></span>`
-              ).join("");
-              const pullFrom = (mod.review && mod.review.pullFrom) || [];
-              const cardSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || subTitle;
-
-              return `
-                <article class="module-card active" data-open-module="${esc(mod.id)}" tabindex="0" role="button">
-                  <div class="module-card-top">
-                    <div>
-                      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                        <span class="badge c-ism">${esc(u.unitLabel(mod.number))}</span>
-                        ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom, true)))}</span>` : ""}
-                      </div>
-                      <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
-                      ${isLtr && cardSubTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardSubTitle)}</p>` : ""}
-                    </div>
-                    ${renderRing(prog.pct, 56, 5)}
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;" title="${esc(u.cardCompactTitle(prog.sessionsDone, sLen, prog.drillsDone, dLen, prog.recallDone, rLen))}">
-                    <div class="session-dots">${dots}</div>
-                    <span class="muted ${u.textCls}" style="font-size:0.78rem;direction:ltr;unicode-bidi:isolate;">${prog.sessionsDone}/${sLen} · ${prog.drillsDone}/${dLen} · ${prog.recallDone}/${rLen}</span>
-                  </div>
-                </article>
-              `;
-            })
-            .join("");
-
-          const phaseMain = isLtr ? (phase.title[lang] || phase.title.ky || phase.title.ar) : phase.title.ar;
-          return `
-            <details class="phase-block" open>
-              <summary class="phase-header">
-                <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;"><span class="phase-chevron" aria-hidden="true">▾</span>${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
-                ${isLtr ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
-              </summary>
-              <div class="phase-grid">${cards}</div>
-            </details>
-          `;
-        }).join("");
+        const nextMeta = nextModule();
+        const meta = nextMeta || manifest.modules.find((m) => loadedModules.has(m.id));
+        if (!meta) return renderServerBanner();
+        const mod = loadedModules.get(meta.id);
+        const sessions = getModState(mod.id).sessions;
+        const session = (mod.sessions || []).find((x) => !sessions[x.id]);
+        const ctaWord = !nextMeta ? u.againWord : hasStarted ? u.continueWord : u.startWord;
+        const stats = [
+          [u.statSessions, overall.totalSessionsDone, overall.totalSessionsTotal],
+          [u.statDrills, overall.totalDrillsDone, overall.totalDrillsTotal],
+          [u.statRecall, overall.totalRecallDone, overall.totalRecallTotal]
+        ];
 
         return `
           ${renderServerBanner()}
-          <section class="card hero">
-            ${renderRing(overall.curriculumPct, 86, 7)}
-            <div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <h1 class="${u.textCls}" style="margin:0;font-size:1.6rem;">${esc(u.heroTitle)}</h1>
-                <span class="badge">${esc(u.modulesReady(overall.loadedCount, overall.totalSlots))}</span>
+          <div class="home">
+            <section class="today">
+              <div class="today-top">
+                <div>
+                  <h1>${esc(nextMeta ? u.todayLesson : u.allDone)}</h1>
+                  <p class="muted">${esc([u.unitLabel(meta.number), nextMeta && session ? u.minutes(session.minutes) : ""].filter(Boolean).join(" · "))}</p>
+                </div>
+                ${renderRing(calcModuleProgress(mod).pct, 76, 7)}
               </div>
-              <p class="${u.textCls} muted" style="margin:4px 0 0;font-size:0.9rem;">
-                ${u.heroSubtitle(overall.curriculumPct)}
-              </p>
-              <div class="hero-stats">
-                <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone} / ${overall.totalSessionsTotal}</strong></span>
-                <span class="stat-pill">${u.statDrills} <strong>${overall.totalDrillsDone} / ${overall.totalDrillsTotal}</strong></span>
-                <span class="stat-pill">${u.statRecall} <strong>${overall.totalRecallDone} / ${overall.totalRecallTotal}</strong></span>
-              </div>
-              <p class="device-hint ${u.textCls}">${esc(u.deviceHint)}</p>
+              <p class="today-ar ar">${esc(meta.title.ar)}</p>
+              ${isLtr ? `<p class="today-sub">${esc(meta.title[lang] || meta.title.ky)}</p>` : ""}
+              <button class="hero-cta" data-open-module="${esc(meta.id)}" type="button">${esc(ctaWord)}${ARROW}</button>
+            </section>
+
+            <h2 class="home-title">${esc(u.phasesTitle)}</h2>
+            <div class="stages">
+              ${manifest.phases.map((phase) => {
+                const mods = manifest.modules.filter((m) => m.phase === phase.phase);
+                const pct = Math.round(mods.reduce((sum, m) => sum + calcModuleProgress(loadedModules.get(m.id)).pct, 0) / mods.length);
+                const title = String(phase.title[lang] || phase.title.ky).replace(/\s*\([^()]*\)$/, "");
+                return `
+                  <button type="button" class="stage${meta.phase === phase.phase ? " is-current" : ""}" data-stage="${esc(phase.phase)}" aria-expanded="${openPhase === phase.phase}" aria-controls="stageLessons">
+                    <span class="stage-icon" aria-hidden="true">${PHASE_ICONS[phase.phase] || esc(phase.phase)}</span>
+                    <span class="stage-n">${esc(u.phaseShort(phase.phase))}</span>
+                    <span class="stage-t">${esc(title)}</span>
+                    ${renderBar(pct)}
+                    <span class="stage-pct">${pct}%</span>
+                  </button>`;
+              }).join("")}
             </div>
-            ${ctaMeta ? `
-              <button class="btn btn-primary" data-open-module="${esc(ctaMeta.id)}" type="button">
-                ${esc(ctaLabel)}
-              </button>
-            ` : ""}
-          </section>
-          ${renderLegend()}
-          ${phasesHtml}
+            <div id="stageLessons">${renderStageLessons()}</div>
+
+            <dl class="stats">
+              ${stats.map(([label, done, total]) => `<div><dt>${esc(label)}</dt><dd><bdi dir="ltr">${done}/${total}</bdi></dd></div>`).join("")}
+            </dl>
+          </div>
         `;
+      }
+
+      // Уроки ступени, которую нажали в ленте
+      function renderStageLessons() {
+        if (openPhase === null) return "";
+        const u = t();
+        const lang = getLang();
+        return `<div class="lessons">${manifest.modules.filter((m) => m.phase === openPhase).map((m) => {
+          const ready = loadedModules.has(m.id);
+          const pct = ready ? calcModuleProgress(loadedModules.get(m.id)).pct : 0;
+          return `
+            <button type="button" class="lesson" data-open-module="${esc(m.id)}" ${ready ? "" : "disabled"}>
+              <span class="lesson-n">${String(m.number).padStart(2, "0")}</span>
+              <span class="lesson-t">${esc(m.title[lang] || m.title.ky)}</span>
+              <span class="lesson-p">${ready ? `${pct}%` : esc(u.notAvail)}</span>
+            </button>`;
+        }).join("")}</div>`;
+      }
+
+      function showGreeting() {
+        const u = t();
+        const on = Boolean(manifest) && !loadError && appState.activeView !== "module"
+          && (currentSection() === "matn" || (currentSection() === "path" && !(appState.days && appState.days.open)));
+        document.getElementById("greet").hidden = !on;
+        document.body.classList.toggle("has-greet", on);
+        document.getElementById("greetText").textContent = u.greeting;
+        document.getElementById("greetStreak").textContent = u.streak(window.NahwDays.streak());
+      }
+
+      // Новая отметка в уроке продлевает серию дней, полный урок показывает анимацию
+      let lastProgress = null;
+      function trackProgress() {
+        if (!manifest || loadedModules.size < manifest.modules.length) return;
+        const now = new Map([...loadedModules].map(([id, mod]) => [id, calcModuleProgress(mod)]));
+        if (lastProgress) {
+          for (const [id, p] of now) {
+            const was = lastProgress.get(id);
+            if (!was || p.done <= was.done) continue;
+            const today = window.NahwDays.today();
+            const dates = Array.isArray(appState.activeDates) ? appState.activeDates : [];
+            if (!dates.includes(today)) appState.activeDates = [...dates, today];
+            if (p.pct === 100 && was.pct < 100) celebrate(t().lessonDone);
+          }
+        }
+        lastProgress = now;
+      }
+
+      function celebrate(text) {
+        document.querySelectorAll(".celebrate").forEach((el) => el.remove());
+        const box = document.createElement("div");
+        box.className = "celebrate";
+        box.setAttribute("role", "status");
+        box.innerHTML = `<div><svg viewBox="0 0 100 100" aria-hidden="true"><path class="c-star" d="M50 6 62.400 20 81 19 80 37.600 94 50 80 62.400 81 81 62.400 80 50 94 37.600 80 19 81 20 62.400 6 50 20 37.600 19 19 37.600 20Z"/><path class="c-tick" d="m33 51 12 12 23-25"/></svg><strong>${esc(text)}</strong></div>`;
+        document.body.append(box);
+        setTimeout(() => box.remove(), 2200);
       }
 
       function getPulledReviewItems(mod) {
@@ -2888,6 +3303,7 @@
               ${pulledCount > 0 ? `
                 <button class="btn btn-sm btn-accent" id="openReviewBtn" type="button">${esc(u.reviewBtn(pulledCount))}</button>
               ` : ""}
+              <button class="btn btn-sm" id="openLegendBtn" type="button">${esc(u.colors)}</button>
               <button class="btn btn-sm" id="toggleNotesBtn" type="button">${esc(u.notesBtn)}</button>
             </div>
             <div style="display:flex;align-items:center;gap:14px;">
@@ -2898,6 +3314,8 @@
               ${renderRing(prog.pct, 60, 5.5)}
             </div>
           </section>
+
+          ${renderLegend()}
 
           ${notesDrawerOpen ? `
             <section class="card notes-panel">
@@ -2943,8 +3361,6 @@
             </div>
           </section>
 
-          ${renderLegend()}
-
           <nav class="tabs-bar" aria-label="${esc(u.tabsAria)}">
             <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">${esc(u.tabRule)}</button>
             <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">${esc(u.tabModels)}</button>
@@ -2956,6 +3372,7 @@
       }
 
       function render() {
+        showGreeting();
         applyChrome();
         const u = t();
         const root = document.getElementById("appRoot");
@@ -2982,40 +3399,45 @@
         if (appState.activeView === "module") {
           const mod = loadedModules.get(appState.activeModuleId);
           if (mod) {
-            root.innerHTML = renderModuleView(mod);
+            root.innerHTML = window.NahwDays.renderNav() + renderModuleView(mod);
             bindEvents();
             return;
           }
           appState.activeView = "dashboard";
         }
 
-        root.innerHTML = renderDashboard();
+        root.innerHTML = window.NahwDays.renderNav()
+          + (currentSection() === "matn" ? renderDashboard() : window.NahwDays.render());
         bindEvents();
       }
 
-      function bindEvents() {
-        document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
-          el.lang = "ar";
-          el.dir = "rtl";
-        });
+      function currentSection() {
+        if (appState.activeView === "module") return "matn";
+        return ["path", "manhaj", "matn", "tools"].includes(appState.section) ? appState.section : "path";
+      }
 
-        const toggleLegend = document.getElementById("toggleLegendBtn");
-        if (toggleLegend) {
-          toggleLegend.onclick = () => {
-            appState.showLegend = appState.showLegend === false;
-            saveState();
-            render();
-          };
+      window.NahwDays.init({
+        state: () => appState,
+        section: currentSection,
+        getLang,
+        esc,
+        ring: renderRing,
+        celebrate,
+        go(section) {
+          appState.activeView = "dashboard";
+          appState.section = section;
+          saveState();
+          render();
         }
+      });
 
-        const retryBtn = document.getElementById("retryLoadBtn");
-        if (retryBtn) retryBtn.onclick = () => window.location.reload();
-
-        document.querySelectorAll("[data-open-module]").forEach((el) => {
+      function bindOpenModule(scope) {
+        scope.querySelectorAll("[data-open-module]").forEach((el) => {
           const openMod = () => {
             const id = el.getAttribute("data-open-module");
             if (!loadedModules.has(id)) return;
             appState.activeView = "module";
+            appState.section = "matn";
             appState.activeModuleId = id;
             appState.activeTab = "rule";
             saveState();
@@ -3030,6 +3452,47 @@
             }
           };
         });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
+          el.lang = "ar";
+          el.dir = "rtl";
+        });
+        window.NahwDays.bind();
+
+        const legendBtn = document.getElementById("openLegendBtn");
+        if (legendBtn) {
+          const dialog = document.getElementById("legendDialog");
+          legendBtn.onclick = () => dialog.showModal();
+          document.getElementById("closeLegendBtn").onclick = () => dialog.close();
+          dialog.onclick = (e) => { if (e.target === dialog) dialog.close(); };
+        }
+
+        const ribbon = document.querySelector(".stages");
+        if (ribbon) {
+          const cur = ribbon.querySelector(".is-current");
+          if (cur) ribbon.scrollLeft += cur.getBoundingClientRect().left - ribbon.getBoundingClientRect().left - (ribbon.clientWidth - cur.offsetWidth) / 2;
+          ribbon.querySelectorAll("[data-stage]").forEach((btn) => {
+            btn.onclick = () => {
+              const n = Number(btn.dataset.stage);
+              openPhase = openPhase === n ? null : n;
+              ribbon.querySelectorAll("[data-stage]").forEach((b) => b.setAttribute("aria-expanded", String(Number(b.dataset.stage) === openPhase)));
+              const box = document.getElementById("stageLessons");
+              box.innerHTML = renderStageLessons();
+              bindOpenModule(box);
+              if (box.firstElementChild) {
+                const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                box.firstElementChild.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+              }
+            };
+          });
+        }
+
+        const retryBtn = document.getElementById("retryLoadBtn");
+        if (retryBtn) retryBtn.onclick = () => window.location.reload();
+
+        bindOpenModule(document.getElementById("appRoot"));
 
         const backBtn = document.getElementById("backDashboardBtn");
         if (backBtn) {
@@ -3339,6 +3802,8 @@
       function setupGlobalControls() {
         document.getElementById("goHomeBtn").onclick = () => {
           appState.activeView = "dashboard";
+          appState.section = "path";
+          if (appState.days) appState.days.open = 0;
           saveState();
           render();
         };
@@ -3351,7 +3816,7 @@
             appState.lang = nextLang;
             saveState();
             try {
-              await loadModulesForLang(nextLang);
+              await Promise.all([loadModulesForLang(nextLang), window.NahwDays.load(nextLang)]);
             } catch (err) {
               loadError = err && err.message ? err.message : String(err);
             }
@@ -3364,6 +3829,15 @@
           saveState();
           applyChrome();
         };
+
+        const menu = document.getElementById("langMenu");
+        menu.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { menu.open = false; }));
+        document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+        menu.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape" || !menu.open) return;
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        });
       }
 
       async function init() {
@@ -3373,10 +3847,11 @@
           const mRes = await fetch("data/modules/manifest.json", { cache: "no-cache" });
           if (!mRes.ok) throw new Error(`HTTP ${mRes.status} loading data/modules/manifest.json`);
           manifest = await mRes.json();
-          await loadModulesForLang(getLang());
+          await Promise.all([loadModulesForLang(getLang()), window.NahwDays.load(getLang())]);
         } catch (err) {
           loadError = err && err.message ? err.message : String(err);
         }
+        trackProgress();
         render();
       }
 
