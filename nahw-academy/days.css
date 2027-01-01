@@ -75,7 +75,7 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-two { display: grid; gap: 16px; }
 @media (min-width: 760px) { .nd-two { grid-template-columns: 1fr 1fr; } }
 .nd-hack h2 { color: var(--accent); }
-.nd-err h2 { color: var(--jazm); }
+.nd-err h2 { color: var(--jazm-ink); }
 .nd-q { display: grid; gap: 8px; }
 .nd-q + .nd-q { padding-top: 14px; border-top: 1px solid var(--border); }
 .nd-q-text { font-weight: 600; }
@@ -85,14 +85,18 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-opt:disabled { cursor: default; opacity: 0.6; }
 .nd-opt.is-right { opacity: 1; border-color: var(--raf); background: var(--raf-bg); }
 .nd-opt.is-wrong { opacity: 1; border-color: var(--jazm); background: var(--jazm-bg); }
-.nd-why strong { color: var(--raf); }
-.nd-why.is-wrong strong { color: var(--jazm); }
+.nd-why strong { color: var(--raf-ink); }
+.nd-why.is-wrong strong { color: var(--jazm-ink); }
 .nd-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; border: 1px solid var(--raf-border); border-radius: var(--radius-md); background: var(--raf-bg); }
 .nd-score.is-wrong { border-color: var(--nasb-border); background: var(--nasb-bg); }
 .nd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.nd-done-msg { color: var(--raf); font-weight: 700; }
+.nd-done-msg { color: var(--raf-ink); font-weight: 700; }
+.nd-chapter { justify-self: start; align-self: flex-start; text-align: start; }
 
 /* Манхадж и фаваид */
+.nd-fold-body { display: grid; gap: 12px; min-width: 0; padding: 4px 16px 18px; }
+.nd-fold h2 { flex: 1; }
+.nd-fold summary > .ico { flex: none; }
 .nd-levels { list-style: none; margin: 0; padding: 0; }
 .nd-levels li { position: relative; display: flex; gap: 14px; padding-bottom: 22px; }
 .nd-levels li:last-child { padding-bottom: 0; }

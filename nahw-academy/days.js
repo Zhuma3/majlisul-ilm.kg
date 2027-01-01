@@ -6,6 +6,15 @@
 
   const TOTAL = 30;
   const PASS = 80;
+  /* Вопрос с ошибкой возвращается через 3 дня, после верного ответа ещё раз через 7 */
+  const REPEAT_DAYS = [3, 7];
+  /* Какие строки матна (tabs.rule.matn главы) относятся к шагу. В шагах повторения матна нет */
+  const STEP_MATN = {
+    1: [1, 2], 2: [3], 3: [4, 5], 4: [1], 5: [2, 3, 4], 6: [3, 4, 10, 14], 8: [3, 8, 14], 9: [9, 13, 15],
+    10: [5, 11, 17, 18], 11: [1], 12: [1, 2, 3], 13: [4, 5], 15: [2, 3, 4], 16: [5, 6, 7, 8], 17: [1, 2, 3],
+    18: [4, 5], 19: [6, 7], 21: [1, 2, 3], 22: [4, 5, 6, 7], 23: [1, 2, 3, 4], 24: [1, 2, 3, 4, 5, 6],
+    25: [7, 8, 9, 10, 11, 12], 27: [1, 2, 3], 28: [1, 2, 3, 4], 29: [5, 6]
+  };
 
   const UI = {
     ru: {
@@ -38,7 +47,15 @@
       weak: `Меньше ${PASS}%. Вернитесь к урокам, где были ошибки, и пройдите повторение ещё раз.`,
       again: "Пройти ещё раз",
       task: "Задание", goal: "Цель",
-      matn: (n) => `Матн к этой теме: урок ${n} →`,
+      matnTitle: "Матн",
+      matn: (n) => `Вся глава ${n}: разбор и упражнения →`,
+      left: (n) => `Ответьте на вопросы: осталось ${n}`,
+      backTo: (n) => `← Шаг ${n}`,
+      missTitle: "Повтор ошибок",
+      missCount: (n) => `Вопросов к повторению: ${n}`,
+      missSub: "Вопросы, в которых вы ошиблись. Верный ответ дважды, и вопрос уходит.",
+      missNone: "Сейчас повторять нечего. Вопрос с ошибкой вернётся через 3 дня.",
+      missBack: "Этот вопрос вернётся на повторение через 3 дня.",
       done: "Отметить шаг пройденным", undo: "Снять отметку",
       doneMsg: "Шаг пройден.",
       prev: "← Предыдущий", next: "Следующий шаг →",
@@ -75,7 +92,15 @@
       weak: `${PASS}%дан аз. Ката кетирген сабактарга кайтып, кайталоону дагы бир жолу өтүңүз.`,
       again: "Дагы бир жолу өтүү",
       task: "Тапшырма", goal: "Максат",
-      matn: (n) => `Бул теманын матны: ${n}-сабак →`,
+      matnTitle: "Матн",
+      matn: (n) => `${n}-бап толугу менен: талдоо жана көнүгүүлөр →`,
+      left: (n) => `Суроолорго жооп бериңиз: ${n} калды`,
+      backTo: (n) => `← ${n}-кадам`,
+      missTitle: "Каталарды кайталоо",
+      missCount: (n) => `Кайталай турган суроолор: ${n}`,
+      missSub: "Сиз жаңылган суроолор. Эки жолу туура жооп берсеңиз, суроо кетет.",
+      missNone: "Азыр кайталай турган суроо жок. Ката кеткен суроо 3 күндөн кийин кайтат.",
+      missBack: "Бул суроо 3 күндөн кийин кайталоого кайтат.",
       done: "Кадамды өтүлдү деп белгилөө", undo: "Белгини алып салуу",
       doneMsg: "Кадам өтүлдү.",
       prev: "← Мурунку", next: "Кийинки кадам →",
@@ -112,7 +137,15 @@
       weak: `أقل من ${PASS}%. ارجع إلى الدروس التي أخطأت فيها ثم أعد المراجعة.`,
       again: "أعد الأسئلة",
       task: "الواجب", goal: "الهدف",
-      matn: (n) => `متن هذا الباب: الوحدة ${n} ←`,
+      matnTitle: "المتن",
+      matn: (n) => `الباب ${n} كاملًا: إعراب وتدريبات ←`,
+      left: (n) => `أجب عن الأسئلة: بقي ${n}`,
+      backTo: (n) => `→ الخطوة ${n}`,
+      missTitle: "مراجعة الأخطاء",
+      missCount: (n) => `أسئلة للمراجعة: ${n}`,
+      missSub: "أسئلة أخطأت فيها. إذا أجبت صوابًا مرتين خرج السؤال من المراجعة.",
+      missNone: "لا شيء للمراجعة الآن. السؤال الذي أخطأت فيه يعود بعد 3 أيام.",
+      missBack: "سيعود هذا السؤال للمراجعة بعد 3 أيام.",
       done: "علّم الخطوة بأنها تمت", undo: "أزل العلامة",
       doneMsg: "تمت هذه الخطوة.",
       prev: "→ السابق", next: "الخطوة التالية ←",
@@ -153,6 +186,8 @@
   let base = null;
   const texts = {};
   const warmAnswers = {};
+  let missList = null;
+  let missAnswers = {};
   let failed = false;
 
   const lang = () => ctx.getLang();
@@ -182,6 +217,31 @@
   }
   function dateKey(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  /* Ошибки: {"шаг:вопрос": {s: сколько раз отвечено верно, due: дата}} */
+  const miss = () => st().miss || (st().miss = {});
+  function inDays(k) {
+    const d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + k);
+    return dateKey(d);
+  }
+  const addMiss = (q) => { miss()[`${q.d}:${q.i}`] = { s: 0, due: inDays(REPEAT_DAYS[0]) }; };
+  function dueMisses() {
+    const today = inDays(0);
+    return Object.keys(miss()).filter((k) => miss()[k].due <= today)
+      .map((k) => ({ d: Number(k.split(":")[0]), i: Number(k.split(":")[1]) }))
+      .filter((q) => base.days[q.d - 1] && base.days[q.d - 1].quiz[q.i])
+      .sort((a, b) => a.d - b.d || a.i - b.i);
+  }
+  /* Ошибки, сделанные до появления повтора */
+  function collectOldMisses() {
+    if (st().miss) return;
+    Object.entries(st().quiz).forEach(([n, ans]) => {
+      const qs = base.days[n - 1] ? questionsFor(Number(n)) : [];
+      qs.forEach((q, i) => { if (ans[i] > 0) miss()[`${q.d}:${q.i}`] = { s: 0, due: inDays(0) }; });
+    });
+    miss();
   }
   function streak() {
     const dates = new Set([...Object.values(st().done), ...(ctx.state().activeDates || [])]);
@@ -244,6 +304,7 @@
           <p class="nd-why ${picked === 0 ? "is-right" : "is-wrong"}" role="status">
             <strong>${picked === 0 ? esc(u().right) : `${esc(u().wrong)} <bdi class="nd-ar" lang="ar" dir="rtl">${esc(opts[0])}</bdi>.`}</strong>
             ${mix(why)}
+            ${picked !== 0 && (miss()[`${q.d}:${q.i}`] || {}).due === inDays(REPEAT_DAYS[0]) ? `<span class="muted">${esc(u().missBack)}</span>` : ""}
           </p>` : ""}
       </div>`;
   }
@@ -254,8 +315,10 @@
     tools: '<path d="m3 8 4 4 5-7 5 7 4-4-2 10H5zM5 21h14"/>'
   };
 
+  const CHEVRON = '<svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
   function renderNav() {
-    const cur = ctx.section() === "manhaj" ? "path" : ctx.section();
+    const cur = ["manhaj", "review"].includes(ctx.section()) ? "path" : ctx.section();
     return `
       <nav class="nd-nav" aria-label="${esc(u().navAria)}">
         ${["path", "matn", "tools"].map((k) => `
@@ -297,6 +360,14 @@
           <span class="stat-pill">${esc(u().pass(done))}</span>
         </div>
       </section>
+      ${dueMisses().length ? `
+        <button type="button" class="nd-manhaj-btn" data-nd-section="review">
+          <span>
+            <strong>${esc(u().missTitle)}</strong>
+            <span class="muted">${esc(u().missCount(dueMisses().length))}</span>
+          </span>
+          <span class="nd-manhaj-go" aria-hidden="true">${lang() === "ar" ? "‹" : "›"}</span>
+        </button>` : ""}
       <button type="button" class="nd-manhaj-btn" data-nd-section="manhaj">
         <span>
           <strong>${esc(u().nav.manhaj)}</strong>
@@ -313,7 +384,7 @@
             <summary class="row-btn">
               <span class="phase-num" aria-hidden="true">${esc(s.id)}</span>
               <h2><span>${esc(u().stage(s.id))}. ${esc(s[lang()])}</span><small class="muted">${esc(u().range(s.from, s.to))} · ${k}/${list.length}</small></h2>
-              <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              ${CHEVRON}
             </summary>
             <ol class="nd-trail">
               ${list.map((d) => `
@@ -348,6 +419,21 @@
       </div>`;
   }
 
+  function renderReview() {
+    if (!missList) { missList = dueMisses(); missAnswers = {}; }
+    const qs = missList;
+    const right = qs.filter((_, i) => missAnswers[i] === 0).length;
+    const full = qs.length > 0 && Object.keys(missAnswers).length === qs.length;
+    return `
+      <div class="nd-day-top"><button type="button" class="btn btn-sm" data-nd-section="path">${esc(u().back)}</button></div>
+      <section class="card">
+        <h1>${esc(u().missTitle)}</h1>
+        <p class="muted">${esc(qs.length ? u().missSub : u().missNone)}</p>
+        ${qs.map((q, i) => renderQuestion(q, i, "r", missAnswers[i], true)).join("")}
+        ${full ? `<div class="nd-score ${right === qs.length ? "is-right" : "is-wrong"}" role="status"><strong>${esc(u().score(right, qs.length))}</strong></div>` : ""}
+      </section>`;
+  }
+
   function renderDay(n) {
     const day = base.days[n - 1];
     const d = tx().days[n];
@@ -359,6 +445,8 @@
     const full = answered === qs.length;
     const good = right / qs.length >= PASS / 100;
     const modNo = Number(day.mod.slice(1));
+    const matn = STEP_MATN[n] ? ctx.matn(day.mod, STEP_MATN[n]) : "";
+    const chapterBtn = `<button type="button" class="btn nd-chapter" data-open-module="${esc(day.mod)}" data-from-step="${n}">${esc(u().matn(modNo))}</button>`;
     return `
       <div class="nd-day-top">
         <button type="button" class="btn btn-sm" data-nd-day="0">${esc(u().back)}</button>
@@ -374,6 +462,12 @@
         <section class="card">
           <h2>${esc(u().warm)}</h2>
           ${warm.map((q, i) => renderQuestion(q, i, "w", (warmAnswers[n] || {})[i], true)).join("")}
+        </section>` : ""}
+      ${matn ? `
+        <section class="card">
+          <h2>${esc(u().matnTitle)}</h2>
+          ${matn}
+          ${chapterBtn}
         </section>` : ""}
       <section class="card">
         <h2>${esc(day.review ? u().check : u().rule)}</h2>
@@ -410,8 +504,10 @@
         <div class="nd-actions">
           ${isDone(n)
             ? `<span class="nd-done-msg" role="status">✓ ${esc(u().doneMsg)}</span><button type="button" class="btn btn-sm" data-nd-done="${n}">${esc(u().undo)}</button>`
-            : `<button type="button" class="btn btn-primary" data-nd-done="${n}">${esc(u().done)}</button>`}
-          <button type="button" class="btn" data-open-module="${esc(day.mod)}">${esc(u().matn(modNo))}</button>
+            : full
+              ? `<button type="button" class="btn btn-primary" data-nd-done="${n}">${esc(u().done)}</button>`
+              : `<button type="button" class="btn btn-primary" data-nd-jump="${qs.findIndex((_, i) => ans[i] === undefined)}">${esc(u().left(qs.length - answered))}</button>`}
+          ${matn ? "" : chapterBtn}
         </div>
       </section>
       <div class="nd-day-top">
@@ -469,46 +565,53 @@
     const ar = lang() === "ar";
     return `
       <section class="card"><h1>${esc(u().nav.tools)}</h1><p>${mix(u().toolsSub)} ${mix(k.intro)}</p></section>
-      <section class="card">
-        <h2>${esc(k.hackTitle)}</h2>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.hackTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <dl class="nd-dl">${k.hacks.map(([a, b]) => `<dt>${mix(a)}</dt><dd>${mix(b)}</dd>`).join("")}</dl>
-      </section>
-      <section class="card">
-        <h2>${esc(k.algoTitle)}</h2>
+      </div></details>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.algoTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <ol class="nd-algo">${k.algo.map(([a, b]) => `<li><strong>${mix(a)}</strong> ${mix(b)}</li>`).join("")}</ol>
-      </section>
-      <section class="card">
-        <h2>${esc(k.askTitle)}</h2>
+      </div></details>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.askTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <div class="table-wrap"><table class="legend-table nd-table">
           <thead><tr>${k.askHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
           <tbody>${k.asks.map((q, i) => `<tr><td>${mix(q)}</td><td><span class="ar">${esc(ASKS[i][0])}</span></td><td><span class="ar nd-chip ${ASKS[i][1][0] ? `c-${ASKS[i][1][0]}` : ""}">${esc(ASKS[i][1][1])}</span></td></tr>`).join("")}</tbody>
         </table></div>
-      </section>
-      <section class="card">
-        <h2>${esc(k.signTitle)}</h2>
+      </div></details>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.signTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <div class="table-wrap"><table class="legend-table nd-table">
           <thead><tr>${k.signHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
           <tbody>${SIGNS.map(([c, name, rows]) => rows.map((r, i) => `<tr>${i === 0 ? `<td rowspan="${rows.length}"><span class="ar nd-chip c-${c}">${esc(name)}</span></td>` : ""}<td><span class="ar">${esc(r[0])}</span></td><td><span class="ar">${esc(r[1])}</span></td></tr>`).join("")).join("")}</tbody>
         </table></div>
-      </section>
-      <section class="card">
-        <h2>${esc(k.formTitle)}</h2>
+      </div></details>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.formTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <p class="muted">${esc(k.formIntro)}</p>
         <dl class="nd-dl">${k.forms.map(([a, b]) => `<dt>${esc(a)}</dt><dd><span class="ar nd-form">${esc(b)}</span></dd>`).join("")}</dl>
-      </section>
-      <section class="card">
-        <h2>${esc(k.errTitle)}</h2>
+      </div></details>
+      <details class="phase-block nd-fold">
+        <summary class="row-btn"><h2>${esc(k.errTitle)}</h2>${CHEVRON}</summary>
+        <div class="nd-fold-body">
         <ul class="nd-errs">${base.days.filter((d) => !d.review).map((d) => `
           <li><p>${mix(tx().days[d.n].err)}</p><button type="button" class="nd-link" data-nd-day="${d.n}">${esc(u().day(d.n))}: ${esc(dayTitle(d.n))}</button></li>`).join("")}</ul>
-      </section>
+      </div></details>
       ${!ar && k.gloss.length ? `
-        <section class="card">
-          <h2>${esc(k.glossTitle)}</h2>
+        <details class="phase-block nd-fold">
+          <summary class="row-btn"><h2>${esc(k.glossTitle)}</h2>${CHEVRON}</summary>
+          <div class="nd-fold-body">
           <div class="table-wrap"><table class="legend-table nd-table">
             <thead><tr>${k.glossHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
             <tbody>${k.gloss.map((g) => `<tr><td><span class="ar">${esc(g[0])}</span></td><td>${esc(g[1])}</td><td>${mix(g[2])}</td></tr>`).join("")}</tbody>
           </table></div>
-        </section>` : ""}`;
+        </div></details>` : ""}`;
   }
 
   async function getJson(name) {
@@ -522,6 +625,7 @@
       const [b, x] = await Promise.all([base || getJson("base"), texts[l] || getJson(l)]);
       base = b;
       texts[l] = x;
+      collectOldMisses();
       failed = false;
     } catch (err) {
       console.error(err);
@@ -534,6 +638,7 @@
     let html;
     if (!base || !tx()) html = `<div class="card">${esc(failed ? u().loadErr : "…")}</div>`;
     else if (s === "manhaj") html = renderManhaj();
+    else if (s === "review") html = renderReview();
     else if (s === "tools") html = renderTools();
     else {
       const open = Number(st().open);
@@ -552,6 +657,7 @@
       b.onclick = () => {
         const k = b.getAttribute("data-nd-section");
         if (k === "path") st().open = 0;
+        if (k === "review") missList = null;
         ctx.go(k);
         toTop();
       };
@@ -569,10 +675,23 @@
       b.onclick = () => {
         const [group, idx, opt] = b.getAttribute("data-nd-answer").split(":");
         const n = Number(st().open);
-        const store = group === "w" ? (warmAnswers[n] = warmAnswers[n] || {}) : (st().quiz[n] = st().quiz[n] || {});
+        const review = group === "r";
+        const q0 = (review ? missList : group === "w" ? warmFor(n) : questionsFor(n))[idx];
+        const store = review ? missAnswers : group === "w" ? (warmAnswers[n] = warmAnswers[n] || {}) : (st().quiz[n] = st().quiz[n] || {});
         if (store[idx] !== undefined) return;
         store[idx] = Number(opt);
-        keepOpen(() => ctx.go("path"));
+        if (store[idx] !== 0) addMiss(q0);
+        else if (review) {
+          const key = `${q0.d}:${q0.i}`;
+          const s = ((miss()[key] || {}).s || 0) + 1;
+          if (s < REPEAT_DAYS.length) miss()[key] = { s, due: inDays(REPEAT_DAYS[s]) };
+          else delete miss()[key];
+        }
+        if (review) {
+          const dates = ctx.state().activeDates || [];
+          if (!dates.includes(inDays(0))) ctx.state().activeDates = [...dates, inDays(0)];
+        }
+        keepOpen(() => ctx.go(review ? "review" : "path"));
         const q = document.getElementById(`nd-${group}-${idx}`);
         if (q) q.focus({ preventScroll: true });
       };
@@ -583,6 +702,13 @@
         keepOpen(() => ctx.go("path"));
         const q = document.getElementById("nd-q-0");
         if (q) { q.scrollIntoView({ block: "center" }); q.focus({ preventScroll: true }); }
+      };
+    });
+    root.querySelectorAll("[data-nd-jump]").forEach((b) => {
+      b.onclick = () => {
+        const q = document.getElementById(`nd-q-${b.getAttribute("data-nd-jump")}`);
+        q.scrollIntoView({ block: "center" });
+        q.focus({ preventScroll: true });
       };
     });
     root.querySelectorAll("[data-nd-done]").forEach((b) => {
@@ -610,6 +736,21 @@
   window.NahwDays = {
     init(c) { ctx = c; },
     load, render, renderNav, bind, streak,
-    today: () => dateKey(new Date())
+    today: () => dateKey(new Date()),
+    /* Шаги главы матна: общий прогресс для «30 шагов» и «Матна» */
+    steps: (mod) => (base ? base.days.filter((d) => d.mod === mod) : [])
+      .map((d) => ({ n: d.n, done: isDone(d.n), label: u().day(d.n), back: u().backTo(d.n) })),
+    current() {
+      const n = base && tx() ? currentDay() : null;
+      return n ? { n, mod: base.days[n - 1].mod, label: u().day(n), ar: base.days[n - 1].ar, title: dayTitle(n) } : null;
+    },
+    openStep: () => (st().open >= 1 && st().open <= TOTAL ? Number(st().open) : 0),
+    setOpenStep(n) { st().open = Number.isInteger(n) && n >= 1 && n <= TOTAL ? n : 0; missList = null; },
+    openTitle() {
+      if (!base || !tx()) return "";
+      const k = ctx.section();
+      if (k === "path") return this.openStep() ? `${u().day(this.openStep())}: ${dayTitle(this.openStep())}` : "";
+      return k === "review" ? u().missTitle : u().nav[k];
+    }
   };
 })();

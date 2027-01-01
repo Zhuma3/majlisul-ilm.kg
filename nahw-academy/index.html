@@ -54,6 +54,15 @@
       --harf-bg: rgba(167, 139, 250, 0.14);
       --harf-border: rgba(167, 139, 250, 0.45);
 
+      /* Цвет букв: в тёмной теме как у рамки, в светлой темнее */
+      --raf-ink: var(--raf);
+      --nasb-ink: var(--nasb);
+      --khafd-ink: var(--khafd);
+      --jazm-ink: var(--jazm);
+      --ism-ink: var(--ism);
+      --fil-ink: var(--fil);
+      --harf-ink: var(--harf);
+
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -126,6 +135,14 @@
       --success: #059669;
       --ring-track: #dcefe9;
       --shadow: 0 8px 22px rgba(92, 74, 40, 0.09);
+
+      --raf-ink: #036b4e;
+      --nasb-ink: #854d0e;
+      --khafd-ink: #0369a1;
+      --jazm-ink: #be123c;
+      --ism-ink: #0b5f59;
+      --fil-ink: #a83407;
+      --harf-ink: #6d28d9;
     }
 
     * {
@@ -332,6 +349,78 @@
 
     html[lang="ar"] .brand {
       font-family: var(--font-ar);
+    }
+
+    .site-home {
+      display: grid;
+      grid-column: 1;
+      grid-row: 1;
+      place-items: center;
+      justify-self: start;
+      width: 50px;
+      min-height: 44px;
+      border: 1px solid rgba(224, 182, 92, 0.6);
+      border-radius: 14px;
+      background: #0a3a30;
+      color: #f3d48c;
+    }
+
+    .site-home:focus-visible,
+    .welcome button:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Выбор языка при первом входе */
+    .welcome {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+      margin: 8px auto 0;
+      padding: 24px 20px;
+    }
+
+    .welcome p {
+      margin: 0 0 4px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .welcome button {
+      min-height: 60px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text);
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .welcome button:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .welcome button[lang="ar"] {
+      font-family: var(--font-ar);
+      font-size: 1.3rem;
+    }
+
+    .matn-audio {
+      display: grid;
+      gap: 4px;
+    }
+
+    .matn-audio audio {
+      width: 100%;
+    }
+
+    .chapter-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .lang-menu {
@@ -568,13 +657,13 @@
       flex-shrink: 0;
     }
 
-    .c-raf { color: var(--raf); border-color: var(--raf-border); background: var(--raf-bg); }
-    .c-nasb { color: var(--nasb); border-color: var(--nasb-border); background: var(--nasb-bg); }
-    .c-khafd { color: var(--khafd); border-color: var(--khafd-border); background: var(--khafd-bg); }
-    .c-jazm { color: var(--jazm); border-color: var(--jazm-border); background: var(--jazm-bg); }
-    .c-ism { color: var(--ism); border-color: var(--ism-border); background: var(--ism-bg); }
-    .c-fil { color: var(--fil); border-color: var(--fil-border); background: var(--fil-bg); }
-    .c-harf { color: var(--harf); border-color: var(--harf-border); background: var(--harf-bg); }
+    .c-raf, .word-chip.c-raf { color: var(--raf-ink); border-color: var(--raf-border); background: var(--raf-bg); }
+    .c-nasb, .word-chip.c-nasb { color: var(--nasb-ink); border-color: var(--nasb-border); background: var(--nasb-bg); }
+    .c-khafd, .word-chip.c-khafd { color: var(--khafd-ink); border-color: var(--khafd-border); background: var(--khafd-bg); }
+    .c-jazm, .word-chip.c-jazm { color: var(--jazm-ink); border-color: var(--jazm-border); background: var(--jazm-bg); }
+    .c-ism, .word-chip.c-ism { color: var(--ism-ink); border-color: var(--ism-border); background: var(--ism-bg); }
+    .c-fil, .word-chip.c-fil { color: var(--fil-ink); border-color: var(--fil-border); background: var(--fil-bg); }
+    .c-harf, .word-chip.c-harf { color: var(--harf-ink); border-color: var(--harf-border); background: var(--harf-bg); }
 
     /* Progress Ring */
     .ring-wrap {
@@ -1123,29 +1212,10 @@
       font-weight: 600;
     }
 
-    .session-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .session-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-strong);
-      background: transparent;
-    }
-
-    .session-dot.done {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-    }
-
     /* Module View */
     .module-head {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -1156,66 +1226,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-    }
-
-    .sessions-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .sessions-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .session-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .session-item.done {
-      border-color: var(--raf-border);
-      background: var(--raf-bg);
-    }
-
-    .session-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--accent-2);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .timer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      margin-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.84rem;
-    }
-
-    .timer-readout {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1rem;
-      font-weight: 700;
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-      color: var(--accent);
     }
 
     /* Tabs */
@@ -1623,11 +1633,12 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" href="days.css?v=5" />
+  <link rel="stylesheet" href="days.css?v=6" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
+      <a class="site-home" id="siteHome" href="/" target="_top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9.500V21h5v-6h4v6h5V9.500"/></svg></a>
       <button class="brand" id="goHomeBtn" type="button" title="Башкы бетке кайтуу">Ажуррумия Академиясы</button>
       <details class="lang-menu" id="langMenu">
         <summary id="langMenuBtn" aria-label="Тил жана тема">КЫР</summary>
@@ -1651,7 +1662,7 @@
     </div>
   </main>
 
-  <script src="days.js?v=5"></script>
+  <script src="days.js?v=6"></script>
   <script>
     (function () {
       const STORAGE_KEY = "ajurumiyah_academy_v1";
@@ -1659,6 +1670,7 @@
       const DEFAULT_STATE = {
         theme: "light",
         lang: "ky",
+        langChosen: false,
         activeView: "dashboard",
         section: "path",
         activeModuleId: "m01",
@@ -1674,7 +1686,6 @@
       let loadError = null;
       let selectedModelWord = {};
       let irabSelection = {};
-      let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
       let spacedReviewOpen = {};
       let openPhase = null;
@@ -1692,12 +1703,15 @@
           greeting: "Ассалоому алейкум!",
           streak: (n) => n ? `Катары менен ${n} күн` : "Бүгүн баштаңыз",
           todayLesson: "Бүгүнкү сабак",
-          minutes: (n) => `${n} мүн`,
           phaseShort: (n) => `${n}-баскыч`,
           colors: "Түстөр",
           close: "Жабуу",
           lessonDone: "Сабак бүттү!",
-          statSessions: "Бөлүмдөр",
+          statSteps: "Кадамдар",
+          siteHome: "Сайттын башкы бети",
+          chapterSteps: "Бул бапты түшүндүргөн кадамдар",
+          audioLabel: "Матнды угуу",
+          backMatn: "← Матнга",
           statDrills: "Көнүгүүлөр",
           statRecall: "Кайталоо",
           startWord: "Баштоо",
@@ -1725,8 +1739,6 @@
           openModuleBtn: (n) => `${n}-сабакты ачуу →`,
           unitLabel: (n) => `${n}-сабак`,
           notAvail: "Азырынча жеткиликсиз",
-          sessionsDoneTitle: "Аяктаган бөлүмдөр",
-          sessionsCount: (d, t) => `${d}/${t} бөлүм`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} көнүгүү · ${rd}/${rt} кайталоо`,
           reviewHeaderBadge: (rng) => `↻ Мурдагыларды кайталоо · ${rng}`,
           reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
@@ -1741,9 +1753,6 @@
           restatementHeading: "ЭРЕЖЕНИН ТҮШҮНДҮРМӨСҮ",
           conditionsHeading: "Шарттар жана эрежелер",
           governorHeading: "Амил (Башкаруучу сөз · الْعَامِلُ)",
-          governorPresent: "Сөзгө таасир этүүчү амил",
-          governorNone: "Амил жок (сөз түркүмдөрүн бөлүү)",
-          governorEmptyText: "Бул бөлүмдө амил жок — амилдерди өтүүдөн мурун каламды жана сөз түркүмдөрүн таанып алууга арналган.",
           recallHeading: "Оозеки кайталоо (الِاسْتِذْكَارُ)",
           recallProgress: (d, t) => `${t} суроодон ${d} өздөштүрүлдү`,
           qPrefix: (i) => `С${i}:`,
@@ -1801,20 +1810,11 @@
           gradePass: "Өздөштүрдүм ✓",
           gradeRetry: "Кайра кайталоо ↺",
           unsupportedDrill: "Колдоого алынбаган көнүгүү түрү: ",
-          backDash: "← Башкы бетке",
-          reviewBtn: (n) => `↻ Аралык менен кайталоо (${n})`,
           notesBtn: "📝 Сабак белгилери",
           moduleMetaLine: (ph, num, ky) => `${ph}-баскыч · ${num}-сабак · ${ky}`,
           notesTitle: (num) => `Сабак белгилери (${num}-сабак)`,
           notesAutoSave: "Жетишкендигиңиз ушул браузерде сакталат",
           notesPlaceholder: "Бул сабак боюнча өз белгилериңизди, суроолоруңузду же устаздын пайдаларын жазыңыз…",
-          sessionsPlanTitle: "Сабак планы (3 × 45 мүнөт)",
-          sessionsPlanBadge: (d, t) => `${d} / ${t} бөлүм аяктады`,
-          sessionRowTitle: (i, m) => `${i}-бөлүм · ${m} мүнөт`,
-          timerLabel: "Сабак убактысы (45 мүнөт):",
-          timerPause: "⏸ Тыныгуу",
-          timerStart: "▶ 45 мүнөттү баштоо",
-          timerReset: "↺ Кайра баштоо",
           tabsAria: "Сабактын бөлүмдөрү",
           tabRule: "Эреже (القاعدة)",
           tabModels: "Иъраб үлгүсү (النموذج)",
@@ -1840,12 +1840,15 @@
             return `${n} ${w} подряд`;
           },
           todayLesson: "Сегодняшний урок",
-          minutes: (n) => `${n} мин`,
           phaseShort: (n) => `Ступень ${n}`,
           colors: "Цвета",
           close: "Закрыть",
           lessonDone: "Урок завершён!",
-          statSessions: "Разделы",
+          statSteps: "Шаги",
+          siteHome: "Главная страница сайта",
+          chapterSteps: "Шаги по этой главе",
+          audioLabel: "Слушать матн",
+          backMatn: "← К матну",
           statDrills: "Упражнения",
           statRecall: "Повторения",
           startWord: "Начать",
@@ -1873,8 +1876,6 @@
           openModuleBtn: (n) => `Открыть урок ${n} →`,
           unitLabel: (n) => `Урок ${n}`,
           notAvail: "Пока недоступно",
-          sessionsDoneTitle: "Завершённые сессии",
-          sessionsCount: (d, t) => `${d}/${t} сессий`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} упражнений · ${rd}/${rt} повторение`,
           reviewHeaderBadge: (rng) => `↻ Интервальное повторение · ${rng}`,
           reviewHeading: "ПОВТОРЕНИЕ ПЕРЕД УРОКОМ",
@@ -1889,9 +1890,6 @@
           restatementHeading: "ПОЯСНЕНИЕ ПРАВИЛА",
           conditionsHeading: "Условия и правила",
           governorHeading: "Амиль (Управляющее слово · الْعَامِلُ)",
-          governorPresent: "Действующий амиль",
-          governorNone: "Амиль отсутствует (классификация слов)",
-          governorEmptyText: "В этом уроке амиль не рассматривается — сначала разбираются речь (калам) и части речи.",
           recallHeading: "Устное повторение (الِاسْتِذْكَارُ)",
           recallProgress: (d, t) => `Освоено ${d} из ${t}`,
           qPrefix: (i) => `В${i}:`,
@@ -1949,20 +1947,11 @@
           gradePass: "Освоил ✓",
           gradeRetry: "Повторить ↺",
           unsupportedDrill: "Неподдерживаемый тип упражнения: ",
-          backDash: "← На главную",
-          reviewBtn: (n) => `↻ Интервальное повторение (${n})`,
           notesBtn: "📝 Заметки к уроку",
           moduleMetaLine: (ph, num, sub) => `Ступень ${ph} · Урок ${num} · ${sub}`,
           notesTitle: (num) => `Заметки к уроку (урок ${num})`,
           notesAutoSave: "Сохраняется на этом устройстве",
           notesPlaceholder: "Записывайте сюда свои заметки, вопросы и пояснения преподавателя…",
-          sessionsPlanTitle: "План урока (3 × 45 минут)",
-          sessionsPlanBadge: (d, t) => `Завершено ${d} / ${t} сессий`,
-          sessionRowTitle: (i, m) => `Сессия ${i} · ${m} минут`,
-          timerLabel: "Таймер занятия (45 минут):",
-          timerPause: "⏸ Пауза",
-          timerStart: "▶ Начать 45 минут",
-          timerReset: "↺ Сбросить",
           tabsAria: "Разделы урока",
           tabRule: "Правило (القاعدة)",
           tabModels: "Образец иъраба (النموذج)",
@@ -1989,12 +1978,15 @@
             return h >= 3 && h <= 10 ? `${n} أيام متتالية` : `${n} يومًا متتاليًا`;
           },
           todayLesson: "درس اليوم",
-          minutes: (n) => `${n} دقيقة`,
           phaseShort: (n) => `المرحلة ${n}`,
           colors: "الألوان",
           close: "إغلاق",
           lessonDone: "اكتملت الوحدة!",
-          statSessions: "الجلسات",
+          statSteps: "الخطوات",
+          siteHome: "الصفحة الرئيسية للموقع",
+          chapterSteps: "خطوات هذا الباب",
+          audioLabel: "استمع إلى المتن",
+          backMatn: "→ إلى المتن",
           statDrills: "التمارين",
           statRecall: "المراجعات",
           startWord: "ابدأ",
@@ -2029,8 +2021,6 @@
           openModuleBtn: (n) => `فتح الوحدة ${n} ←`,
           unitLabel: (n) => `الوحدة ${n}`,
           notAvail: "غير متاحة بعد",
-          sessionsDoneTitle: "الجلسات المكتملة",
-          sessionsCount: (d, t) => `${d}/${t} جلسات`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} تدريبات · ${rd}/${rt} استذكار`,
           reviewHeaderBadge: (rng) => `↻ مراجعة تراكمية · من: ${rng}`,
           reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
@@ -2045,9 +2035,6 @@
           restatementHeading: "خُلَاصَةُ الْقَاعِدَةِ",
           conditionsHeading: "الشُّرُوطُ وَالضَّوَابِطُ",
           governorHeading: "الْعَامِلُ",
-          governorPresent: "عامل ظاهر أو معنوي",
-          governorNone: "لا عامل (تقسيم الكلمة)",
-          governorEmptyText: "لا يوجد عامل هنا — هذه الوحدة تؤسس لتقسيم الكلام والكلمة قبل دراسة العوامل.",
           recallHeading: "الِاسْتِذْكَارُ الشَّفَوِيُّ",
           recallProgress: (d, t) => `تم إتقان ${d} من ${t}`,
           qPrefix: (i) => `س${i}:`,
@@ -2105,20 +2092,11 @@
           gradePass: "أَتْقَنْتُهُ ✓",
           gradeRetry: "مراجعة مجدداً ↺",
           unsupportedDrill: "نوع تدريب غير مدعوم: ",
-          backDash: "→ لوحة التقدم",
-          reviewBtn: (n) => `↻ مراجعة تراكمية (${n})`,
           notesBtn: "📝 ملاحظات الدرس",
           moduleMetaLine: (ph, num, ky) => `المرحلة ${ph} · الوحدة ${num}`,
           notesTitle: (num) => `مُلَاحَظَاتُ الدَّرْسِ (الوحدة ${num})`,
           notesAutoSave: "تُحفظ تلقائيًا في المتصفح",
           notesPlaceholder: "اكتب ملاحظاتك أو أسئلتك أو فوائد الشيخ لهذه الوحدة…",
-          sessionsPlanTitle: "خُطَّةُ الْجَلَسَاتِ (٣ × ٤٥ دقيقة)",
-          sessionsPlanBadge: (d, t) => `${d} / ${t} جلسات مكتملة`,
-          sessionRowTitle: (i, m) => `الجلسة ${i} · ${m} دقيقة`,
-          timerLabel: "مؤقت التركيز (٤٥ دقيقة):",
-          timerPause: "⏸ إيقاف مؤقت",
-          timerStart: "▶ ابدأ ٤٥ دقيقة",
-          timerReset: "↺ إعادة ضبط",
           tabsAria: "أقسام الوحدة",
           tabRule: "القاعدة",
           tabModels: "النموذج الإعرابي",
@@ -2145,6 +2123,7 @@
           return {
             ...structuredClone(DEFAULT_STATE),
             ...parsed,
+            langChosen: Boolean(parsed) && parsed.langChosen !== false,
             modules: parsed && typeof parsed.modules === "object" ? parsed.modules : {}
           };
         } catch {
@@ -2203,6 +2182,9 @@
           gh.textContent = u.brand;
           gh.title = u.goHomeTitle;
         }
+        const home = document.getElementById("siteHome");
+        home.title = u.siteHome;
+        home.setAttribute("aria-label", u.siteHome);
         const menuBtn = document.getElementById("langMenuBtn");
         if (menuBtn) {
           menuBtn.textContent = u.langShort;
@@ -2456,29 +2438,29 @@
       }
 
       function calcModuleProgress(modData) {
-        if (!modData) return { done: 0, total: 0, pct: 0, sessionsDone: 0, drillsDone: 0, recallDone: 0 };
+        if (!modData) return { done: 0, total: 0, pct: 0, stepsDone: 0, drillsDone: 0, recallDone: 0 };
         const ms = getModState(modData.id);
-        const sessions = modData.sessions || [];
+        const steps = window.NahwDays.steps(modData.id);
         const drills = (modData.tabs && modData.tabs.drills) || [];
         const recall = modData.recall || [];
 
-        const sessionsDone = sessions.filter((s) => !!ms.sessions[s.id]).length;
+        const stepsDone = steps.filter((x) => x.done).length;
         const drillsDone = drills.filter((d) => !!(ms.drills[d.id] && ms.drills[d.id].completed)).length;
         const recallDone = recall.filter((_, idx) => !!ms.recall[String(idx)]).length;
 
-        const done = sessionsDone + drillsDone + recallDone;
-        const total = sessions.length + drills.length + recall.length;
+        const done = stepsDone + drillsDone + recallDone;
+        const total = steps.length + drills.length + recall.length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        return { done, total, pct, sessionsDone, drillsDone, recallDone };
+        return { done, total, pct, stepsDone, drillsDone, recallDone };
       }
 
       function calcOverallProgress() {
         const totalSlots = manifest ? manifest.modules.length : 12;
         let sumPct = 0;
-        let totalSessionsDone = 0;
+        let totalStepsDone = 0;
         let totalDrillsDone = 0;
         let totalRecallDone = 0;
-        let totalSessionsTotal = 0;
+        let totalStepsTotal = 0;
         let totalDrillsTotal = 0;
         let totalRecallTotal = 0;
 
@@ -2488,10 +2470,10 @@
             if (mod) {
               const p = calcModuleProgress(mod);
               sumPct += p.pct;
-              totalSessionsDone += p.sessionsDone;
+              totalStepsDone += p.stepsDone;
               totalDrillsDone += p.drillsDone;
               totalRecallDone += p.recallDone;
-              totalSessionsTotal += (mod.sessions || []).length;
+              totalStepsTotal += window.NahwDays.steps(mod.id).length;
               totalDrillsTotal += ((mod.tabs && mod.tabs.drills) || []).length;
               totalRecallTotal += (mod.recall || []).length;
             }
@@ -2505,10 +2487,10 @@
           activePct,
           loadedCount,
           totalSlots,
-          totalSessionsDone,
+          totalStepsDone,
           totalDrillsDone,
           totalRecallDone,
-          totalSessionsTotal,
+          totalStepsTotal,
           totalDrillsTotal,
           totalRecallTotal
         };
@@ -2548,14 +2530,6 @@
 
       function renderBar(pct) {
         return `<span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span>`;
-      }
-
-      // Начатый урок, иначе первый незавершённый по порядку
-      function nextModule() {
-        const mods = manifest.modules.filter((m) => loadedModules.has(m.id));
-        const prog = (m) => calcModuleProgress(loadedModules.get(m.id));
-        const open = mods.filter((m) => prog(m).pct < 100);
-        return open.find((m) => m.id === appState.activeModuleId && prog(m).done > 0) || open[0] || null;
       }
 
       function renderLegend() {
@@ -2613,16 +2587,14 @@
         const lang = getLang();
         const isLtr = lang !== "ar";
         const overall = calcOverallProgress();
-        const hasStarted = overall.totalSessionsDone > 0 || overall.totalDrillsDone > 0 || overall.totalRecallDone > 0;
-        const nextMeta = nextModule();
-        const meta = nextMeta || manifest.modules.find((m) => loadedModules.has(m.id));
+        const hasStarted = overall.totalStepsDone > 0 || overall.totalDrillsDone > 0 || overall.totalRecallDone > 0;
+        const step = window.NahwDays.current();
+        const meta = manifest.modules.find((m) => loadedModules.has(m.id) && (!step || m.id === step.mod));
         if (!meta) return renderServerBanner();
         const mod = loadedModules.get(meta.id);
-        const sessions = getModState(mod.id).sessions;
-        const session = (mod.sessions || []).find((x) => !sessions[x.id]);
-        const ctaWord = !nextMeta ? u.againWord : hasStarted ? u.continueWord : u.startWord;
+        const ctaWord = !step ? u.againWord : hasStarted ? u.continueWord : u.startWord;
         const stats = [
-          [u.statSessions, overall.totalSessionsDone, overall.totalSessionsTotal],
+          [u.statSteps, overall.totalStepsDone, overall.totalStepsTotal],
           [u.statDrills, overall.totalDrillsDone, overall.totalDrillsTotal],
           [u.statRecall, overall.totalRecallDone, overall.totalRecallTotal]
         ];
@@ -2633,14 +2605,14 @@
             <section class="today">
               <div class="today-top">
                 <div>
-                  <h1>${esc(nextMeta ? u.todayLesson : u.allDone)}</h1>
-                  <p class="muted">${esc([u.unitLabel(meta.number), nextMeta && session ? u.minutes(session.minutes) : ""].filter(Boolean).join(" · "))}</p>
+                  <h1>${esc(step ? u.todayLesson : u.allDone)}</h1>
+                  <p class="muted">${esc([step ? step.label : "", u.unitLabel(meta.number)].filter(Boolean).join(" · "))}</p>
                 </div>
                 ${renderRing(calcModuleProgress(mod).pct, 76, 7)}
               </div>
-              <p class="today-ar ar">${esc(meta.title.ar)}</p>
-              ${isLtr ? `<p class="today-sub">${esc(meta.title[lang] || meta.title.ky)}</p>` : ""}
-              <button class="hero-cta" data-open-module="${esc(meta.id)}" type="button">${esc(ctaWord)}${ARROW}</button>
+              <p class="today-ar ar">${esc(step ? step.ar : meta.title.ar)}</p>
+              ${isLtr ? `<p class="today-sub">${esc(step ? step.title : meta.title[lang] || meta.title.ky)}</p>` : ""}
+              <button class="hero-cta" ${step ? `data-nd-day="${step.n}"` : `data-open-module="${esc(meta.id)}"`} type="button">${esc(ctaWord)}${ARROW}</button>
             </section>
 
             <h2 class="home-title">${esc(u.phasesTitle)}</h2>
@@ -2687,7 +2659,7 @@
 
       function showGreeting() {
         const u = t();
-        const on = Boolean(manifest) && !loadError && appState.activeView !== "module"
+        const on = Boolean(manifest) && !loadError && appState.langChosen && appState.activeView !== "module"
           && (currentSection() === "matn" || (currentSection() === "path" && !(appState.days && appState.days.open)));
         document.getElementById("greet").hidden = !on;
         document.body.classList.toggle("has-greet", on);
@@ -2787,6 +2759,28 @@
         `;
       }
 
+      // Запись чтения главы. Появляется, когда у урока в data/modules/manifest.json есть
+      // "audio": {"src": "audio/m01.mp3", "reciter": "имя чтеца"}
+      function renderAudio(modId) {
+        const meta = manifest.modules.find((m) => m.id === modId);
+        if (!meta || !meta.audio || !meta.audio.src) return "";
+        const u = t();
+        return `
+          <div class="matn-audio">
+            <span class="${u.textCls} muted">${esc([u.audioLabel, meta.audio.reciter].filter(Boolean).join(" · "))}</span>
+            <audio controls preload="none" src="${esc(meta.audio.src)}"></audio>
+          </div>`;
+      }
+
+      function renderMatnLines(mod, only) {
+        const lines = mod.tabs.rule.matn || [];
+        return `<div class="matn-box">${(only || lines.map((_, i) => i + 1)).map((n) => `
+          <div class="matn-line ar-matn">
+            <span class="matn-num">${n}.</span>
+            <span>${esc(lines[n - 1])}</span>
+          </div>`).join("")}</div>`;
+      }
+
       function renderRuleTab(mod) {
         const rule = mod.tabs.rule;
         const ms = getModState(mod.id);
@@ -2800,14 +2794,8 @@
                 <h3 class="${u.textCls}" style="margin:0;font-size:1.22rem;">${esc(u.matnHeading)}</h3>
                 <span class="badge">${esc(u.matnBadge)}</span>
               </div>
-              <div class="matn-box">
-                ${(rule.matn || []).map((line, i) => `
-                  <div class="matn-line ar-matn">
-                    <span class="matn-num">${i + 1}.</span>
-                    <span>${esc(line)}</span>
-                  </div>
-                `).join("")}
-              </div>
+              ${renderMatnLines(mod)}
+              ${renderAudio(mod.id)}
 
               <div class="restatement-box">
                 <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);">${esc(u.restatementHeading)}</div>
@@ -2829,15 +2817,12 @@
               </div>
             </section>
 
-            <section class="card stack">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            ${rule.governor ? `
+              <section class="card stack">
                 <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.governorHeading)}</h3>
-                <span class="badge">${esc(rule.governor ? u.governorPresent : u.governorNone)}</span>
-              </div>
-              <div class="${rule.governor ? textDirClass(rule.governor) : u.textCls}" style="font-size:0.94rem;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">
-                ${rule.governor ? esc(rule.governor) : esc(u.governorEmptyText)}
-              </div>
-            </section>
+                <div class="${textDirClass(rule.governor)}" style="font-size:0.94rem;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">${esc(rule.governor)}</div>
+              </section>
+            ` : ""}
 
             ${rule.contrast ? `
               <section class="card stack">
@@ -2956,11 +2941,13 @@
                             </div>
                           ` : ""}
                           <div class="kv-grid ${u.textCls}">
-                            <span class="kv-label">${esc(u.kvProof)}</span><span class="${textDirClass(w.proof)}">${esc(w.proof)}</span>
-                            <span class="kv-label">${esc(u.kvRole)}</span><span class="${textDirClass(w.role)}">${esc(w.role || "—")}</span>
-                            <span class="kv-label">${esc(u.kvCase)}</span><span>${esc(arLabel(w.case))}</span>
-                            <span class="kv-label">${esc(u.kvSign)}</span><span>${esc(arLabel(w.sign))}</span>
-                            <span class="kv-label">${esc(u.kvReason)}</span><span class="${textDirClass(w.reason)}">${esc(w.reason || "—")}</span>
+                            ${[
+                              [u.kvProof, w.proof],
+                              [u.kvRole, w.role],
+                              [u.kvCase, w.case && arLabel(w.case)],
+                              [u.kvSign, w.sign && arLabel(w.sign)],
+                              [u.kvReason, w.reason]
+                            ].filter(([, v]) => v).map(([k, v]) => `<span class="kv-label">${esc(k)}</span><span class="${textDirClass(v)}">${esc(v)}</span>`).join("")}
                           </div>
                         </div>
                       `;
@@ -3030,13 +3017,13 @@
                         </select>
                         ${isLegacyProof ? `<div class="legacy-notice ${u.textCls}">${esc(u.legacyNotice)}</div>` : ""}
                         ${checked ? `
-                          <div class="${u.textCls}" style="margin-top:5px;font-size:0.86rem;line-height:1.7;color:${isTypeRight && isProofRight ? "var(--raf)" : "var(--jazm)"};">
+                          <div class="${u.textCls}" style="margin-top:5px;font-size:0.86rem;line-height:1.7;color:${isTypeRight && isProofRight ? "var(--raf-ink)" : "var(--jazm-ink)"};">
                             ${esc(u.typeLabel)} ${isTypeRight ? "✓" : `✗ (${esc(arLabel(item.answer))})`} · ${esc(u.proofLabel)} ${isProofRight ? "✓" : "✗"} <strong>${esc(item.proof)}</strong>
                           </div>
                         ` : ""}
                       ` : `
                         ${checked ? `
-                          <div class="${u.textCls}" style="font-size:0.85rem;color:${isTypeRight ? "var(--raf)" : "var(--jazm)"};">
+                          <div class="${u.textCls}" style="font-size:0.85rem;color:${isTypeRight ? "var(--raf-ink)" : "var(--jazm-ink)"};">
                             ${isTypeRight ? esc(u.correctText) : esc(u.wrongRightIs(arLabel(item.answer)))} · ${esc(u.proofLabel)} <strong>${esc(item.proof)}</strong>
                           </div>
                         ` : `<div class="${u.textCls} muted" style="font-size:0.82rem;">${esc(u.proofAfterCheck)}</div>`}
@@ -3266,20 +3253,15 @@
         `;
       }
 
-      function formatClock(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
-
       function renderModuleView(mod) {
         const u = t();
         const lang = getLang();
         const isLtr = lang !== "ar";
         const ms = getModState(mod.id);
         const prog = calcModuleProgress(mod);
+        const steps = window.NahwDays.steps(mod.id);
+        const fromStep = steps.find((x) => x.n === appState.fromStep);
         const availableMods = manifest.modules.filter((m) => m.available && loadedModules.has(m.id));
-        const pulledCount = getPulledReviewItems(mod).length;
         const metaRec = manifest.modules.find((m) => m.id === mod.id);
         const modSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || (metaRec && metaRec.title && (metaRec.title[lang] || metaRec.title.ky)) || "";
 
@@ -3289,33 +3271,47 @@
         else tabContent = renderRuleTab(mod);
 
         return `
+          <div class="nd-day-top">
+            ${fromStep
+              ? `<button class="btn btn-sm" data-nd-day="${fromStep.n}" type="button">${esc(fromStep.back)}</button>`
+              : `<button class="btn btn-sm" id="backDashboardBtn" type="button">${esc(u.backMatn)}</button>`}
+            <button class="btn btn-sm" id="openLegendBtn" type="button">${esc(u.colors)}</button>
+          </div>
           <section class="card module-head">
-            <div class="module-nav-row">
-              <button class="btn btn-sm" id="backDashboardBtn" type="button">${esc(u.backDash)}</button>
-              <select class="field-select" id="moduleSwitcher" style="width:auto;min-width:210px;padding:6px 10px;">
-                ${availableMods.map((m) => {
-                  const optLabel = lang === "ky"
-                    ? `${m.number}-сабак: ${m.title.ky || m.title.ar}`
-                    : (lang === "ru" ? `Урок ${m.number}: ${m.title.ru || m.title.ar}` : `الوحدة ${m.number}: ${m.title.ar}`);
-                  return `<option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${esc(optLabel)}</option>`;
-                }).join("")}
-              </select>
-              ${pulledCount > 0 ? `
-                <button class="btn btn-sm btn-accent" id="openReviewBtn" type="button">${esc(u.reviewBtn(pulledCount))}</button>
-              ` : ""}
-              <button class="btn btn-sm" id="openLegendBtn" type="button">${esc(u.colors)}</button>
-              <button class="btn btn-sm" id="toggleNotesBtn" type="button">${esc(u.notesBtn)}</button>
+            <div>
+              <h1 class="ar" style="margin:0;font-size:1.55rem;">${esc(mod.title.ar)}</h1>
+              <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.phase, mod.number, isLtr ? modSubTitle : ""))}</div>
             </div>
-            <div style="display:flex;align-items:center;gap:14px;">
-              <div>
-                <h1 class="ar" style="margin:0;font-size:1.55rem;">${esc(mod.title.ar)}</h1>
-                <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.phase, mod.number, isLtr ? modSubTitle : ""))}</div>
-              </div>
-              ${renderRing(prog.pct, 60, 5.5)}
-            </div>
+            ${renderRing(prog.pct, 60, 5.5)}
           </section>
 
           ${renderLegend()}
+
+          <nav class="tabs-bar" aria-label="${esc(u.tabsAria)}">
+            <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">${esc(u.tabRule)}</button>
+            <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">${esc(u.tabModels)}</button>
+            <button type="button" class="tab-btn ${appState.activeTab === "drills" ? "active" : ""}" data-tab="drills">${esc(u.tabDrills)}</button>
+          </nav>
+
+          ${tabContent}
+
+          ${renderSpacedReview(mod)}
+
+          ${steps.length ? `
+            <section class="card stack">
+              <h2 class="${u.textCls}" style="margin:0;font-size:1.1rem;">${esc(u.chapterSteps)}</h2>
+              <div class="chapter-steps">
+                ${steps.map((x) => `<button class="btn" data-nd-day="${x.n}" type="button">${x.done ? "✓ " : ""}${esc(x.label)}</button>`).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          <div class="module-nav-row">
+            <select class="field-select" id="moduleSwitcher" style="flex:1;min-width:210px;" aria-label="${esc(u.phasesTitle)}">
+              ${availableMods.map((m) => `<option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${esc(`${u.unitLabel(m.number)}: ${m.title[lang] || m.title.ar}`)}</option>`).join("")}
+            </select>
+            <button class="btn" id="toggleNotesBtn" type="button" aria-expanded="${notesDrawerOpen}">${esc(u.notesBtn)}</button>
+          </div>
 
           ${notesDrawerOpen ? `
             <section class="card notes-panel">
@@ -3330,48 +3326,76 @@
               >${esc(ms.notes)}</textarea>
             </section>
           ` : ""}
-
-          ${renderSpacedReview(mod)}
-
-          <section class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <h2 class="${u.textCls}" style="margin:0;font-size:1.15rem;">${esc(u.sessionsPlanTitle)}</h2>
-              <span class="badge">${esc(u.sessionsPlanBadge(prog.sessionsDone, (mod.sessions || []).length))}</span>
-            </div>
-            <div class="sessions-grid">
-              ${(mod.sessions || []).map((s, idx) => {
-                const done = !!ms.sessions[s.id];
-                return `
-                  <label class="session-item ${done ? "done" : ""}">
-                    <input type="checkbox" data-session-id="${esc(s.id)}" ${done ? "checked" : ""} />
-                    <div class="${u.textCls}" style="flex:1;">
-                      <div style="font-weight:700;font-size:0.88rem;">${esc(u.sessionRowTitle(idx + 1, s.minutes))}</div>
-                      <div class="muted ${textDirClass(s.label)}" style="font-size:0.84rem;margin-top:2px;">${esc(s.label)}</div>
-                    </div>
-                  </label>
-                `;
-              }).join("")}
-            </div>
-            <div class="timer-bar">
-              <span class="${u.textCls} muted">${esc(u.timerLabel)} <span class="timer-readout" id="timerDisplay">${formatClock(timerState.secondsLeft)}</span></span>
-              <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm" id="timerToggleBtn" type="button">${timerState.running ? esc(u.timerPause) : esc(u.timerStart)}</button>
-                <button class="btn btn-sm" id="timerResetBtn" type="button">${esc(u.timerReset)}</button>
-              </div>
-            </div>
-          </section>
-
-          <nav class="tabs-bar" aria-label="${esc(u.tabsAria)}">
-            <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">${esc(u.tabRule)}</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">${esc(u.tabModels)}</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "drills" ? "active" : ""}" data-tab="drills">${esc(u.tabDrills)}</button>
-          </nav>
-
-          ${tabContent}
         `;
       }
 
+      // Адрес каждого экрана: #/step/5, #/matn/3/drills, #/favaid. «Назад» в браузере ведёт на прошлый экран
+      const TABS = ["rule", "models", "drills"];
+      const SECTION_URL = { path: "#/", matn: "#/matn", tools: "#/favaid", manhaj: "#/manhaj", review: "#/review" };
+
+      function routeOf() {
+        if (appState.activeView === "module") {
+          const tab = TABS.includes(appState.activeTab) && appState.activeTab !== "rule" ? `/${appState.activeTab}` : "";
+          return `#/matn/${Number(appState.activeModuleId.slice(1))}${tab}`;
+        }
+        const open = window.NahwDays.openStep();
+        return currentSection() === "path" && open ? `#/step/${open}` : SECTION_URL[currentSection()];
+      }
+
+      function applyRoute(hash) {
+        const [, name = "", arg, tab] = hash.split("/");
+        appState.activeView = "dashboard";
+        appState.section = Object.keys(SECTION_URL).find((k) => SECTION_URL[k] === `#/${name}`) || "path";
+        window.NahwDays.setOpenStep(name === "step" ? Number(arg) : 0);
+        if (name === "matn" && /^([1-9]|1[0-2])$/.test(arg || "")) {
+          appState.activeView = "module";
+          appState.activeModuleId = `m${arg.padStart(2, "0")}`;
+          appState.activeTab = TABS.includes(tab) ? tab : "rule";
+        }
+      }
+
+      let lastY = 0;
+      let routed = false;
+      function syncRoute() {
+        const next = routeOf();
+        const sub = window.NahwDays.openTitle();
+        const mod = appState.activeView === "module" && loadedModules.get(appState.activeModuleId);
+        document.title = [mod ? mod.title[getLang()] || mod.title.ar : sub, t().pageTitle].filter(Boolean).join(" · ");
+        if (next === window.location.hash) { routed = true; return; }
+        // Вкладки одной главы не копятся в истории
+        const chapter = (h) => (h.match(/^#\/matn\/\d+/) || [h])[0];
+        if (!routed || chapter(next) === chapter(window.location.hash)) history.replaceState(null, "", next);
+        else {
+          history.replaceState({ y: lastY }, "");
+          history.pushState(null, "", next);
+        }
+        routed = true;
+      }
+
       function render() {
+        // Запись матна не должна прерываться, когда экран перерисовывается
+        const was = document.querySelector("#appRoot audio");
+        const playing = was && !was.paused;
+        paint();
+        const now = document.querySelector("#appRoot audio");
+        if (was && now && was.src === now.src) {
+          now.replaceWith(was);
+          if (playing) was.play().catch(() => {});
+        }
+        if (manifest && !loadError && appState.langChosen) syncRoute();
+      }
+
+      function renderWelcome() {
+        return `
+          <section class="card welcome">
+            <p><span lang="ky">Тилди тандаңыз</span> · <span lang="ru">Выберите язык</span> · <span lang="ar" dir="rtl">اختر اللغة</span></p>
+            <button type="button" data-pick-lang="ky" lang="ky">Кыргызча</button>
+            <button type="button" data-pick-lang="ru" lang="ru">Русский</button>
+            <button type="button" data-pick-lang="ar" lang="ar" dir="rtl">العربية</button>
+          </section>`;
+      }
+
+      function paint() {
         showGreeting();
         applyChrome();
         const u = t();
@@ -3396,6 +3420,12 @@
           return;
         }
 
+        if (!appState.langChosen) {
+          root.innerHTML = renderWelcome();
+          root.querySelectorAll("[data-pick-lang]").forEach((b) => { b.onclick = () => setLang(b.getAttribute("data-pick-lang")); });
+          return;
+        }
+
         if (appState.activeView === "module") {
           const mod = loadedModules.get(appState.activeModuleId);
           if (mod) {
@@ -3413,7 +3443,7 @@
 
       function currentSection() {
         if (appState.activeView === "module") return "matn";
-        return ["path", "manhaj", "matn", "tools"].includes(appState.section) ? appState.section : "path";
+        return ["path", "manhaj", "matn", "tools", "review"].includes(appState.section) ? appState.section : "path";
       }
 
       window.NahwDays.init({
@@ -3422,6 +3452,7 @@
         getLang,
         esc,
         ring: renderRing,
+        matn: (modId, lines) => (loadedModules.has(modId) ? renderMatnLines(loadedModules.get(modId), lines) + renderAudio(modId) : ""),
         celebrate,
         go(section) {
           appState.activeView = "dashboard";
@@ -3440,9 +3471,10 @@
             appState.section = "matn";
             appState.activeModuleId = id;
             appState.activeTab = "rule";
+            appState.fromStep = Number(el.getAttribute("data-from-step")) || 0;
             saveState();
             render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo(0, 0);
           };
           el.onclick = openMod;
           el.onkeydown = (e) => {
@@ -3510,17 +3542,11 @@
             if (loadedModules.has(id)) {
               appState.activeModuleId = id;
               appState.activeTab = "rule";
+              appState.fromStep = 0;
               saveState();
               render();
+              window.scrollTo(0, 0);
             }
-          };
-        }
-
-        const openRev = document.getElementById("openReviewBtn");
-        if (openRev) {
-          openRev.onclick = () => {
-            spacedReviewOpen[appState.activeModuleId] = true;
-            render();
           };
         }
 
@@ -3546,54 +3572,6 @@
             const ms = getModState(appState.activeModuleId);
             ms.notes = e.target.value;
             saveState();
-          };
-        }
-
-        document.querySelectorAll("[data-session-id]").forEach((cb) => {
-          cb.onchange = (e) => {
-            const sid = cb.getAttribute("data-session-id");
-            const ms = getModState(appState.activeModuleId);
-            ms.sessions[sid] = e.target.checked;
-            saveState();
-            render();
-          };
-        });
-
-        const timerToggle = document.getElementById("timerToggleBtn");
-        if (timerToggle) {
-          timerToggle.onclick = () => {
-            if (timerState.running) {
-              clearInterval(timerState.intervalId);
-              timerState.running = false;
-              timerState.intervalId = null;
-              render();
-            } else {
-              timerState.running = true;
-              timerState.intervalId = setInterval(() => {
-                if (timerState.secondsLeft > 0) {
-                  timerState.secondsLeft -= 1;
-                  const disp = document.getElementById("timerDisplay");
-                  if (disp) disp.textContent = formatClock(timerState.secondsLeft);
-                } else {
-                  clearInterval(timerState.intervalId);
-                  timerState.running = false;
-                  timerState.intervalId = null;
-                  render();
-                }
-              }, 1000);
-              render();
-            }
-          };
-        }
-
-        const timerReset = document.getElementById("timerResetBtn");
-        if (timerReset) {
-          timerReset.onclick = () => {
-            clearInterval(timerState.intervalId);
-            timerState.running = false;
-            timerState.intervalId = null;
-            timerState.secondsLeft = 45 * 60;
-            render();
           };
         }
 
@@ -3799,7 +3777,29 @@
         loadedModules = cache;
       }
 
+      async function setLang(nextLang) {
+        if (!["ky", "ru", "ar"].includes(nextLang)) return;
+        if (appState.langChosen && appState.lang === nextLang) return;
+        appState.lang = nextLang;
+        appState.langChosen = true;
+        saveState();
+        try {
+          await Promise.all([loadModulesForLang(nextLang), window.NahwDays.load(nextLang)]);
+        } catch (err) {
+          loadError = err && err.message ? err.message : String(err);
+        }
+        render();
+      }
+
       function setupGlobalControls() {
+        history.scrollRestoration = "manual";
+        window.addEventListener("scroll", () => { lastY = window.scrollY; }, { passive: true });
+        window.addEventListener("popstate", (e) => {
+          applyRoute(window.location.hash);
+          saveState();
+          render();
+          window.scrollTo(0, (e.state && e.state.y) || 0);
+        });
         document.getElementById("goHomeBtn").onclick = () => {
           appState.activeView = "dashboard";
           appState.section = "path";
@@ -3809,19 +3809,7 @@
         };
 
         document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-          btn.onclick = async () => {
-            const nextLang = btn.getAttribute("data-set-lang");
-            if (nextLang !== "ky" && nextLang !== "ru" && nextLang !== "ar") return;
-            if (appState.lang === nextLang) return;
-            appState.lang = nextLang;
-            saveState();
-            try {
-              await Promise.all([loadModulesForLang(nextLang), window.NahwDays.load(nextLang)]);
-            } catch (err) {
-              loadError = err && err.message ? err.message : String(err);
-            }
-            render();
-          };
+          btn.onclick = () => setLang(btn.getAttribute("data-set-lang"));
         });
 
         document.getElementById("themeToggleBtn").onclick = () => {
@@ -3842,6 +3830,7 @@
 
       async function init() {
         setupGlobalControls();
+        if (window.location.hash.startsWith("#/")) applyRoute(window.location.hash);
         applyChrome();
         try {
           const mRes = await fetch("data/modules/manifest.json", { cache: "no-cache" });
