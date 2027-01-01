@@ -1,6 +1,6 @@
 /* Разделы «30 шагов», «Манхадж» и «Фаваид». Цвета и карточки берутся из index.html */
 .nd-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elev); }
-.nd-nav button { min-height: 44px; padding: 6px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-soft); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.nd-nav button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-soft); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
 .nd-nav button:hover { background: var(--bg-card-hover); }
 .nd-nav button[aria-current] { background: var(--accent-2); color: #fff; }
 
@@ -35,8 +35,9 @@
 .nd-manhaj-btn strong { font-size: 1.08rem; }
 .nd-manhaj-go { color: var(--accent); font-size: 1.8rem; line-height: 1; }
 
-.nd-stage-title { display: flex; align-items: baseline; gap: 2px; }
-.nd-trail { list-style: none; margin: 0; padding: 4px 0 0; }
+.nd .phase-block h2 { display: grid; gap: 1px; }
+.nd .phase-block small { font-size: 0.82rem; font-weight: 400; }
+.nd-trail { list-style: none; margin: 0; padding: 0 6px 10px; }
 .nd-trail li { position: relative; }
 .nd-trail li + li::before { content: ""; position: absolute; inset-inline-start: 27px; top: -12px; height: 24px; width: 2px; background: var(--border-strong); }
 .nd-trail li.is-done + li::before { background: var(--accent-2); }
@@ -113,7 +114,11 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-link { padding: 6px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.86rem; text-align: start; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 @media (max-width: 600px) {
-  .nd-nav button { font-size: 0.82rem; }
+  /* Вкладки внизу экрана телефона */
+  .nd-nav { position: fixed; z-index: 45; inset-inline: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 20px; box-shadow: 0 6px 24px rgba(40, 32, 16, 0.18); }
+  .nd-nav button { flex-direction: column; gap: 2px; min-height: 56px; border-radius: 16px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.3; }
+  .nd-nav button:hover { background: none; }
+  .nd-nav button[aria-current] { background: none; color: var(--accent); }
   .nd h1 { font-size: 1.38rem; }
   .nd-hero-top { align-items: flex-start; }
   .nd-map { gap: 8px; }

@@ -251,12 +251,18 @@
       </div>`;
   }
 
+  const NAV_ICONS = {
+    path: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    matn: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+    tools: '<path d="m3 8 4 4 5-7 5 7 4-4-2 10H5zM5 21h14"/>'
+  };
+
   function renderNav() {
     const cur = ctx.section() === "manhaj" ? "path" : ctx.section();
     return `
       <nav class="nd-nav" aria-label="${esc(u().navAria)}">
         ${["path", "matn", "tools"].map((k) => `
-          <button type="button" data-nd-section="${k}" ${cur === k ? 'aria-current="page"' : ""}>${esc(u().nav[k])}</button>`).join("")}
+          <button type="button" data-nd-section="${k}" ${cur === k ? 'aria-current="page"' : ""}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[k]}</svg>${esc(u().nav[k])}</button>`).join("")}
       </nav>`;
   }
 
@@ -309,9 +315,10 @@
         const open = now ? now >= s.from && now <= s.to : false;
         return `
           <details class="phase-block" ${open ? "open" : ""}>
-            <summary class="phase-header">
-              <h2 class="nd-stage-title"><span class="phase-chevron" aria-hidden="true">▾</span><span>${esc(u().stage(s.id))}. ${esc(s[lang()])}</span></h2>
-              <span class="muted nd-small">${esc(u().range(s.from, s.to))} · ${k}/${list.length}</span>
+            <summary class="row-btn">
+              <span class="phase-num" aria-hidden="true">${esc(s.id)}</span>
+              <h2><span>${esc(u().stage(s.id))}. ${esc(s[lang()])}</span><small class="muted">${esc(u().range(s.from, s.to))} · ${k}/${list.length}</small></h2>
+              <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <ol class="nd-trail">
               ${list.map((d) => `
