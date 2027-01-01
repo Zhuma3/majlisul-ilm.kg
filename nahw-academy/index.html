@@ -582,6 +582,62 @@
       direction: rtl;
     }
 
+    /* Accessible keyboard focus */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Legend Table */
+    .legend-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .legend-table th,
+    .legend-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    .legend-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .legend-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .device-hint {
+      margin: 8px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     /* Phases & Module Cards */
     .phase-block {
       display: flex;
@@ -589,14 +645,45 @@
       gap: 12px;
     }
 
+    .phase-block > summary {
+      list-style: none;
+    }
+
+    .phase-block > summary::-webkit-details-marker {
+      display: none;
+    }
+
     .phase-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 6px;
+      padding: 8px 4px;
       border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      border-radius: 6px;
+    }
+
+    .phase-header:hover {
+      background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+    }
+
+    .phase-chevron {
+      display: inline-block;
+      margin-inline-end: 6px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      transition: transform 0.18s ease;
+    }
+
+    .phase-block:not([open]) .phase-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .phase-block[open] > .phase-grid {
+      margin-top: 12px;
     }
 
     .phase-grid {
@@ -1173,10 +1260,10 @@
 
       <div class="topbar-actions">
         <div class="lang-switch" role="group" aria-label="Тилди тандоо">
-          <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" type="button">Кыргызча</button>
-          <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button">العربية</button>
+          <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" type="button" aria-pressed="true" aria-label="Кыргыз тилине өтүү">Кыргызча</button>
+          <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button" aria-pressed="false" aria-label="التبديل إلى اللغة العربية">العربية</button>
         </div>
-        <button class="btn btn-sm" id="themeToggleBtn" type="button">☀ Жарык</button>
+        <button class="btn btn-sm" id="themeToggleBtn" type="button" aria-label="Жарык темага өтүү">☀ Жарык</button>
       </div>
     </div>
   </header>
@@ -1223,35 +1310,43 @@
           goHomeTitle: "Башкы бетке кайтуу",
           themeLight: "☀ Жарык",
           themeDark: "🌙 Караңгы",
+          themeLightAria: "Жарык темага өтүү",
+          themeDarkAria: "Караңгы темага өтүү",
           legendTitle: "Иъраб жана сөз түркүмдөрүнүн түс белгилери",
+          legendToggleAria: "Түс белгилеринин таблицасын көрсөтүү же жашыруу",
           hide: "Жашыруу",
           show: "Көрсөтүү",
-          legendItems: [
-            ["c-raf", "var(--raf)", "Рафъ (الرَّفْعُ)", "атооч жөндөмө · фаил / мубтада / хабар"],
-            ["c-nasb", "var(--nasb)", "Насб (النَّصْبُ)", "табыш жөндөмө · тике толуктооч / мансуб"],
-            ["c-khafd", "var(--khafd)", "Хафд / Жарр (الْخَفْضُ)", "илик жөндөмө · жандооч / мудаф илайх"],
-            ["c-jazm", "var(--jazm)", "Жазм (الْجَزْمُ)", "жазм абалындагы этиш"],
-            ["c-ism", "var(--ism)", "Исим (اِسْم)", "атооч сөз (зат, сын, ат атооч)"],
-            ["c-fil", "var(--fil)", "Фиъл (فِعْل)", "этиш"],
-            ["c-harf", "var(--harf)", "Харф (حَرْف)", "кызматчы сөз / жандооч"]
+          legendCols: ["Арабча", "Транскрипция", "Кыргызча мааниси / Жөндөмө"],
+          legendRows: [
+            ["c-raf", "var(--raf)", "الرَّفْعُ", "Рафъ", "Атооч жөндөмө · фаил / мубтада / хабар"],
+            ["c-nasb", "var(--nasb)", "النَّصْبُ", "Насб", "Табыш жөндөмө · тике толуктооч / мансуб"],
+            ["c-khafd", "var(--khafd)", "الْخَفْضُ / الْجَرُّ", "Хафд / Жарр", "Илик жөндөмө · жандооч (предлог) / ээлик идафа"],
+            ["c-jazm", "var(--jazm)", "الْجَزْمُ", "Жазм", "Жазм абалындагы музари этиш"],
+            ["c-ism", "var(--ism)", "اِسْمٌ", "Исим", "Атооч сөз (зат, сын, ат атооч)"],
+            ["c-fil", "var(--fil)", "فِعْلٌ", "Фиъл", "Этиш"],
+            ["c-harf", "var(--harf)", "حَرْفٌ", "Харф", "Кызматчы сөз"]
           ],
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
           heroTitle: "Ажуррумия матны — Окуу программасы",
-          modulesReady: (a, b) => `${a} / ${b} сабак даяр`,
+          modulesReady: (a, b) => `Бардыгы ${b} сабак`,
           heroSubtitle: (cur) => `4 баскычтуу окуу программасы · Жалпы жетишкендик: <strong>${cur}%</strong>`,
+          deviceHint: "Жетишкендигиңиз ушул түзмөктө (браузерде) сакталат",
           statSessions: "📚 Бөлүмдөр:",
           statDrills: "✍️ Көнүгүүлөр:",
           statRecall: "🗣 Кайталоо:",
+          startBtn: "Баштоо →",
+          continueBtn: (n) => `Улантуу (${n}-сабак) →`,
           openModuleBtn: (n) => `${n}-сабакты ачуу →`,
           phaseLabel: (n, t) => `${n}-баскыч: ${t}`,
           unitLabel: (n) => `${n}-сабак`,
           lockedBadge: (n) => `${n}-сабак · 🔒 Жабык`,
           notAvail: "Азырынча жеткиликсиз",
           sessionsShort: "3 × 45 мүн",
-          reviewShort: (rng) => `↻ Кайталоо: ${rng}`,
+          reviewShort: (rng) => `Кайталоо: ${rng}`,
           sessionsDoneTitle: "Аяктаган бөлүмдөр",
           sessionsCount: (d, t) => `${d}/${t} бөлүм`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} көнүгүү · ${rd}/${rt} кайталоо`,
+          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `Бөлүмдөр: ${sd}/${st} · Көнүгүүлөр: ${dd}/${dt} · Кайталоо: ${rd}/${rt}`,
           reviewHeaderBadge: (rng) => `↻ Мурдагыларды кайталоо · ${rng}`,
           reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
           reviewSub: (d, t) => `Мурдагы сабактардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
@@ -1356,6 +1451,8 @@
           goHomeTitle: "العودة إلى لوحة التقدم",
           themeLight: "☀ فاتح",
           themeDark: "🌙 داكن",
+          themeLightAria: "التبديل إلى الوضع الفاتح",
+          themeDarkAria: "التبديل إلى الوضع الداكن",
           exportBtn: "⬇ تصدير JSON",
           importBtn: "⬆ استيراد JSON",
           resetBtn: "↺ تصفير التقدم",
@@ -1364,34 +1461,40 @@
           invalidJson: "بنية ملف JSON غير صالحة.",
           importFailed: "فشل استيراد ملف JSON: ",
           legendTitle: "دليل ألوان الإعراب والأقسام",
+          legendToggleAria: "إظهار أو إخفاء جدول دليل الألوان",
           hide: "إخفاء",
           show: "إظهار",
-          legendItems: [
+          legendCols: ["المصطلح", "الدلالة"],
+          legendRows: [
             ["c-raf", "var(--raf)", "الرَّفْعُ", "فاعل / مبتدأ / خبر"],
             ["c-nasb", "var(--nasb)", "النَّصْبُ", "مفعول به / منصوب"],
-            ["c-khafd", "var(--khafd)", "الْخَفْضُ", "مجرور / مضاف إليه"],
+            ["c-khafd", "var(--khafd)", "الْخَفْضُ / الْجَرُّ", "مجرور / مضاف إليه"],
             ["c-jazm", "var(--jazm)", "الْجَزْمُ", "مضارع مجزوم"],
-            ["c-ism", "var(--ism)", "اِسْم", ""],
-            ["c-fil", "var(--fil)", "فِعْل", ""],
-            ["c-harf", "var(--harf)", "حَرْف", ""]
+            ["c-ism", "var(--ism)", "اِسْمٌ", ""],
+            ["c-fil", "var(--fil)", "فِعْلٌ", ""],
+            ["c-harf", "var(--harf)", "حَرْفٌ", ""]
           ],
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
           heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
-          modulesReady: (a, b) => `${a} / ${b} وحدة جاهزة`,
+          modulesReady: (a, b) => `إجمالي ${b} وحدة`,
           heroSubtitle: (cur) => `منهج منظم في ٤ مراحل · التقدم الإجمالي: <strong>${cur}%</strong>`,
+          deviceHint: "يُحفظ تقدمك تلقائيًا على هذا الجهاز",
           statSessions: "📚 الجلسات:",
           statDrills: "✍️ التدريبات المتقنة:",
           statRecall: "🗣 الاستذكار المتقن:",
+          startBtn: "ابدأ الدراسة ←",
+          continueBtn: (n) => `متابعة (الوحدة ${n}) ←`,
           openModuleBtn: (n) => `فتح الوحدة ${n} ←`,
           phaseLabel: (n, t) => `المرحلة ${n}: ${t}`,
           unitLabel: (n) => `الوحدة ${n}`,
           lockedBadge: (n) => `الوحدة ${n} · 🔒 مقفلة`,
           notAvail: "غير متاحة بعد",
           sessionsShort: "٣ × ٤٥ د",
-          reviewShort: (rng) => `↻ مراجعة: ${rng}`,
+          reviewShort: (rng) => `مراجعة: ${rng}`,
           sessionsDoneTitle: "الجلسات المكتملة",
           sessionsCount: (d, t) => `${d}/${t} جلسات`,
           drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} تدريبات · ${rd}/${rt} استذكار`,
+          cardCompactTitle: (sd, st, dd, dt, rd, rt) => `الجلسات: ${sd}/${st} · التدريبات: ${dd}/${dt} · الاستذكار: ${rd}/${rt}`,
           reviewHeaderBadge: (rng) => `↻ مراجعة تراكمية · من: ${rng}`,
           reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
           reviewSub: (d, t) => `استذكار من الوحدات السابقة (تمت مراجعة ${d} من ${t}).`,
@@ -1566,11 +1669,20 @@
 
         const kyBtn = document.getElementById("langKyBtn");
         const arBtn = document.getElementById("langArBtn");
-        if (kyBtn) kyBtn.classList.toggle("active", lang === "ky");
-        if (arBtn) arBtn.classList.toggle("active", lang === "ar");
+        if (kyBtn) {
+          kyBtn.classList.toggle("active", lang === "ky");
+          kyBtn.setAttribute("aria-pressed", lang === "ky" ? "true" : "false");
+        }
+        if (arBtn) {
+          arBtn.classList.toggle("active", lang === "ar");
+          arBtn.setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+        }
 
         const btn = document.getElementById("themeToggleBtn");
-        if (btn) btn.textContent = theme === "dark" ? u.themeLight : u.themeDark;
+        if (btn) {
+          btn.textContent = theme === "dark" ? u.themeLight : u.themeDark;
+          btn.setAttribute("aria-label", theme === "dark" ? u.themeLightAria : u.themeDarkAria);
+        }
       }
 
       function applyTheme() {
@@ -1647,13 +1759,13 @@
 
       const LEGACY_ROLE_KY = {
         "fa'il": "Фаил · аракеттин ээси (فَاعِلٌ)",
-        "na'ib al-fa'il": "Наиб фаил · туюк мамиле ээси (نَائِبُ الْفَاعِلِ)",
+        "na'ib al-fa'il": "Наиб фаил · туюк мамиле / пассив ээси (نَائِبُ الْفَاعِلِ)",
         "maf'ul bihi": "Мафъул бихи · тике толуктооч (مَفْعُولٌ بِهِ)",
         "maf'ul mutlaq": "Мафъул мутлак · кыймыл атооч (مَفْعُولٌ مُطْلَقٌ)",
         "maf'ul min ajlihi": "Мафъул мин ажлихи · себеп (مَفْعُولٌ مِنْ أَجْلِهِ)",
         "maf'ul ma'ahu": "Мафъул мааху (مَفْعُولٌ مَعَهُ)",
-        "zarf zaman": "Мезгил тактооч (ظَرْفُ زَمَانٍ)",
-        "zarf makan": "Орун тактооч (ظَرْفُ مَكَانٍ)",
+        "zarf zaman": "Убакыт тактоочу (ظَرْفُ زَمَانٍ)",
+        "zarf makan": "Орун тактоочу (ظَرْفُ مَكَانٍ)",
         "mubtada'": "Мубтада · ээ (مُبْتَدَأٌ)",
         "khabar": "Хабар · баяндооч (خَبَرٌ)",
         "ism kana": "Кананын исми (اسْمُ كَانَ)",
@@ -1661,12 +1773,12 @@
         "ism inna": "Иннанын исми (اسْمُ إِنَّ)",
         "khabar inna": "Иннанын хабары (خَبَرُ إِنَّ)",
         "hal": "Хал · абалды билдирүү (حَالٌ)",
-        "tamyiz": "Тамйиз · тактоочу (تَمْيِيزٌ)",
+        "tamyiz": "Тамйиз · маанисин ачыктоочу (تَمْيِيزٌ)",
         "mustathna": "Мустасна · өзгөчөлөнгөн (مُسْتَثْنًى)",
         "ism la": "«Ла» исми (اسْمُ لَا)",
         "munada": "Мунада · каратма (مُنَادًى)",
-        "majrur": "Мажрур · жандоочтон кийин (مَجْرُورٌ)",
-        "mudaf ilayhi": "Мудаф илайх (مُضَافٌ إِلَيْهِ)",
+        "majrur": "Мажрур · жандооч (предлог) менен (مَجْرُورٌ)",
+        "mudaf ilayhi": "Мудаф илайх · ээлик идафа (مُضَافٌ إِلَيْهِ)",
         "na't": "Наът · аныктооч (نَعْتٌ)",
         "ma'tuf": "Маътуф (مَعْطُوفٌ)",
         "tawkid": "Таукид · күчөтүү (تَوْكِيدٌ)",
@@ -1683,7 +1795,7 @@
         return AR_LABELS[val] || LEGACY_ROLE_AR[val] || val;
       }
 
-      function formatReviewRange(pullFrom) {
+      function formatReviewRange(pullFrom, short = false) {
         if (!Array.isArray(pullFrom) || !pullFrom.length) return "";
         const nums = pullFrom
           .map((id) => {
@@ -1696,6 +1808,11 @@
           .sort((a, b) => a - b);
         const isKy = getLang() === "ky";
         if (!nums.length) return pullFrom.join(isKy ? ", " : "، ");
+        if (short) {
+          if (nums.length === 1) return `${nums[0]}`;
+          const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+          return isContiguous ? `${nums[0]}–${nums[nums.length - 1]}` : nums.join(", ");
+        }
         if (nums.length === 1) return isKy ? `${nums[0]}-сабак` : `الوحدة ${nums[0]}`;
         const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
         if (isContiguous) return isKy ? `${nums[0]}–${nums[nums.length - 1]}-сабактар` : `الوحدات ${nums[0]}–${nums[nums.length - 1]}`;
@@ -1756,6 +1873,9 @@
         let totalSessionsDone = 0;
         let totalDrillsDone = 0;
         let totalRecallDone = 0;
+        let totalSessionsTotal = 0;
+        let totalDrillsTotal = 0;
+        let totalRecallTotal = 0;
 
         if (manifest) {
           for (const meta of manifest.modules) {
@@ -1766,13 +1886,27 @@
               totalSessionsDone += p.sessionsDone;
               totalDrillsDone += p.drillsDone;
               totalRecallDone += p.recallDone;
+              totalSessionsTotal += (mod.sessions || []).length;
+              totalDrillsTotal += ((mod.tabs && mod.tabs.drills) || []).length;
+              totalRecallTotal += (mod.recall || []).length;
             }
           }
         }
         const loadedCount = loadedModules.size;
         const curriculumPct = Math.round(sumPct / totalSlots);
         const activePct = loadedCount > 0 ? Math.round(sumPct / loadedCount) : 0;
-        return { curriculumPct, activePct, loadedCount, totalSlots, totalSessionsDone, totalDrillsDone, totalRecallDone };
+        return {
+          curriculumPct,
+          activePct,
+          loadedCount,
+          totalSlots,
+          totalSessionsDone,
+          totalDrillsDone,
+          totalRecallDone,
+          totalSessionsTotal,
+          totalDrillsTotal,
+          totalRecallTotal
+        };
       }
 
       function renderRing(pct, size = 58, stroke = 5.5) {
@@ -1801,19 +1935,38 @@
       function renderLegend() {
         const open = appState.showLegend !== false;
         const u = t();
+        const isKy = getLang() === "ky";
         return `
           <section class="legend-card">
-            <div class="legend-header" id="toggleLegendBtn">
+            <div class="legend-header">
               <div>
                 <span class="${u.textCls}" style="font-weight:700;font-size:1rem;">${esc(u.legendTitle)}</span>
               </div>
-              <span class="btn btn-sm">${open ? u.hide : u.show}</span>
+              <button type="button" class="btn btn-sm" id="toggleLegendBtn" aria-expanded="${open}" aria-label="${esc(u.legendToggleAria)}">${esc(open ? u.hide : u.show)}</button>
             </div>
             ${open ? `
-              <div class="legend-grid">
-                ${u.legendItems.map(([cls, color, title, desc]) => `
-                  <span class="legend-item ${cls}"><span class="dot" style="background:${color}"></span><span><strong>${title}</strong>${desc ? ` · ${desc}` : ""}</span></span>
-                `).join("")}
+              <div class="table-wrap" style="margin-top:10px;">
+                <table class="legend-table">
+                  <thead>
+                    <tr>
+                      ${u.legendCols.map((col) => `<th class="${u.textCls}">${esc(col)}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${u.legendRows.map(([cls, color, arTerm, kyTrans, desc]) => isKy ? `
+                      <tr>
+                        <td><span class="legend-chip ${cls} ar"><span class="dot" style="background:${color}"></span><span>${esc(arTerm)}</span></span></td>
+                        <td class="ky" style="font-weight:600;white-space:nowrap;">${esc(kyTrans)}</td>
+                        <td class="ky muted">${esc(desc)}</td>
+                      </tr>
+                    ` : `
+                      <tr>
+                        <td><span class="legend-chip ${cls} ar"><span class="dot" style="background:${color}"></span><span>${esc(arTerm)}</span></span></td>
+                        <td class="ar muted">${esc(kyTrans || "—")}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
               </div>
             ` : ""}
           </section>
@@ -1838,8 +1991,15 @@
         const u = t();
         const isKy = getLang() === "ky";
         const overall = calcOverallProgress();
+        const hasStarted = overall.totalSessionsDone > 0 || overall.totalDrillsDone > 0 || overall.totalRecallDone > 0;
         const activeMeta = manifest.modules.find((m) => m.id === appState.activeModuleId && loadedModules.has(m.id))
           || manifest.modules.find((m) => loadedModules.has(m.id));
+        const ctaMeta = hasStarted
+          ? activeMeta
+          : (manifest.modules.find((m) => m.id === "m01" && loadedModules.has(m.id)) || activeMeta);
+        const ctaLabel = hasStarted
+          ? u.continueBtn(ctaMeta ? ctaMeta.number : 1)
+          : u.startBtn;
 
         const phasesHtml = manifest.phases.map((phase) => {
           const cards = manifest.modules
@@ -1869,6 +2029,9 @@
 
               const prog = calcModuleProgress(mod);
               const ms = getModState(mod.id);
+              const sLen = (mod.sessions || []).length;
+              const dLen = (mod.tabs.drills || []).length;
+              const rLen = (mod.recall || []).length;
               const dots = (mod.sessions || []).map((s) =>
                 `<span class="session-dot ${ms.sessions[s.id] ? "done" : ""}" title="${esc(s.label)}"></span>`
               ).join("");
@@ -1881,19 +2044,16 @@
                     <div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
                         <span class="badge c-ism">${esc(u.unitLabel(mod.number))}</span>
-                        ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom)))}</span>` : ""}
+                        ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom, true)))}</span>` : ""}
                       </div>
                       <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
                       ${isKy && cardKyTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardKyTitle)}</p>` : ""}
                     </div>
                     ${renderRing(prog.pct, 56, 5)}
                   </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <div class="session-dots" title="${esc(u.sessionsDoneTitle)}">
-                      ${dots}
-                      <span class="muted ${u.textCls}" style="font-size:0.78rem;margin-inline-start:4px;">${esc(u.sessionsCount(prog.sessionsDone, (mod.sessions || []).length))}</span>
-                    </div>
-                    <span class="muted ${u.textCls}" style="font-size:0.78rem;">${esc(u.drillsRecallCount(prog.drillsDone, (mod.tabs.drills || []).length, prog.recallDone, (mod.recall || []).length))}</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;" title="${esc(u.cardCompactTitle(prog.sessionsDone, sLen, prog.drillsDone, dLen, prog.recallDone, rLen))}">
+                    <div class="session-dots">${dots}</div>
+                    <span class="muted ${u.textCls}" style="font-size:0.78rem;direction:ltr;unicode-bidi:isolate;">${prog.sessionsDone}/${sLen} · ${prog.drillsDone}/${dLen} · ${prog.recallDone}/${rLen}</span>
                   </div>
                 </article>
               `;
@@ -1902,13 +2062,13 @@
 
           const phaseMain = isKy ? (phase.title.ky || phase.title.ar) : phase.title.ar;
           return `
-            <section class="phase-block">
-              <div class="phase-header">
-                <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;">${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
+            <details class="phase-block" open>
+              <summary class="phase-header">
+                <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;"><span class="phase-chevron" aria-hidden="true">▾</span>${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
                 ${isKy ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
-              </div>
+              </summary>
               <div class="phase-grid">${cards}</div>
-            </section>
+            </details>
           `;
         }).join("");
 
@@ -1925,14 +2085,15 @@
                 ${u.heroSubtitle(overall.curriculumPct)}
               </p>
               <div class="hero-stats">
-                <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone}</strong></span>
-                <span class="stat-pill">${u.statDrills} <strong>${overall.totalDrillsDone}</strong></span>
-                <span class="stat-pill">${u.statRecall} <strong>${overall.totalRecallDone}</strong></span>
+                <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone} / ${overall.totalSessionsTotal}</strong></span>
+                <span class="stat-pill">${u.statDrills} <strong>${overall.totalDrillsDone} / ${overall.totalDrillsTotal}</strong></span>
+                <span class="stat-pill">${u.statRecall} <strong>${overall.totalRecallDone} / ${overall.totalRecallTotal}</strong></span>
               </div>
+              <p class="device-hint ${u.textCls}">${esc(u.deviceHint)}</p>
             </div>
-            ${activeMeta ? `
-              <button class="btn btn-primary" data-open-module="${esc(activeMeta.id)}" type="button">
-                ${esc(u.openModuleBtn(activeMeta.number))}
+            ${ctaMeta ? `
+              <button class="btn btn-primary" data-open-module="${esc(ctaMeta.id)}" type="button">
+                ${esc(ctaLabel)}
               </button>
             ` : ""}
           </section>
