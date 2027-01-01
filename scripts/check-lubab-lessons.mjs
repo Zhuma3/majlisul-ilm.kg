@@ -17,8 +17,6 @@ const lessons = {
   ...load("lubab_lessons_118_271.js", "LUBAB_LESSONS_118_271")
 };
 const LAST_PAGE = Math.max(...Object.keys(pages).map(Number));
-// The matn of page 681 in Shamela repeats page 691 by mistake, so lessons leave it out
-const SKIP = new Set([681]);
 
 const clean = (s) => s
   .replace(/ *\([١٢٣]\) *|\[نواقض الوضوء\]/g, " ")
@@ -32,7 +30,7 @@ const layer = (id, name) => {
   const cut = text.search(/\n?ــ/);
   if (name === "sharh") return cut < 0 ? "" : clean(text.slice(cut));
   const matn = clean(cut < 0 ? text : text.slice(0, cut));
-  return SKIP.has(id) || /^[. ]*$/.test(matn) ? "" : matn;
+  return /^[. ]*$/.test(matn) ? "" : matn;
 };
 const range = (from, to, name = "matn") => {
   const parts = [];
