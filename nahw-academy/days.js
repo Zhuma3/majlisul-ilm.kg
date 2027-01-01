@@ -1,4 +1,4 @@
-/* «30 шагов по нахву», «Манхадж» и «Фаваид» для академии Ажуррумии.
+/* Единый путь «30 шагов» с главами матна, «Фаваид» и «Манхадж» для академии Ажуррумии.
    Данные: data/days/base.json (арабский, общий) + ru.json / ky.json / ar.json (пояснения).
    В base.json правильный ответ каждого вопроса стоит ПЕРВЫМ; порядок на экране перемешивает shuffled(). */
 (function () {
@@ -18,32 +18,31 @@
 
   const UI = {
     ru: {
-      nav: { path: "30 шагов", manhaj: "Манхадж: путь изучения нахва", matn: "Матн", tools: "Фаваид" },
-      navAria: "Разделы академии",
+      nav: { path: "30 шагов", manhaj: "Манхадж: путь изучения нахва", tools: "Фаваид" },
+      today: "Сегодняшний урок", allDone: "Все 30 шагов пройдены",
+      allDoneSub: "Повторяйте ступени через неделю и через месяц.",
+      stepOf: (n) => `Шаг ${n} из ${TOTAL}, 45–60 минут`,
+      stagesTitle: "Ступени", stageCount: (a, b) => `${a} из ${b}`,
+      chapter: (n) => `Глава ${n} целиком`,
+      stats: { steps: "Шаги", drills: "Упражнения", recall: "Повторение" },
+      close: "Закрыть",
       manhajSub: "Что учить после «Аджуррумии», как построить учебный день и когда идти дальше.",
-      title: "30 шагов по нахву",
-      sub: "Один шаг в день, 45–60 минут. Вы всегда видите, где находитесь.",
       start: "Начать шаг 1",
       cont: (n) => `Продолжить: шаг ${n}`,
       finished: "Открыть манхадж: что дальше",
-      pass: (a) => `Пройдено: ${a} из ${TOTAL}`,
-      mapAria: "Карта 30 шагов",
-      stage: (n) => `Этап ${n}`,
-      range: (a, b) => `шаги ${a}–${b}`,
+      stage: (n) => `Ступень ${n}`,
       day: (n) => `Шаг ${n}`,
-      review: "повторение",
-      stDone: "пройден", stNow: "вы здесь", stNext: "впереди",
+      stDone: "пройден", stNow: "вы здесь",
       saved: "Путь сохраняется в этом браузере. Уроки открыты все, но идти лучше по порядку.",
-      back: "← К карте",
+      back: "← Все шаги",
       warm: "Разминка: вспомните прошлые шаги",
       fromDay: (n) => `шаг ${n}`,
       rule: "Урок", check: "Проверьте себя",
       ex: "Примеры", showIrab: "Показать иъраб", tryFirst: "Сначала разберите сами.",
-      toolsSub: "Полезные советы, таблицы и словарь (فوائد).",
       hack: "Фаида", err: "Частая ошибка",
       quiz: "Вопросы", right: "Верно.", wrong: "Неверно. Правильный ответ:",
       score: (a, b) => `Результат: ${a} из ${b}`,
-      good: "Этап усвоен, можно идти дальше.",
+      good: "Ступень усвоена, можно идти дальше.",
       weak: `Меньше ${PASS}%. Вернитесь к урокам, где были ошибки, и пройдите повторение ещё раз.`,
       again: "Пройти ещё раз",
       task: "Задание", goal: "Цель",
@@ -63,28 +62,27 @@
       quran: "Коран"
     },
     ky: {
-      nav: { path: "30 кадам", manhaj: "Манхаж: нахвды үйрөнүү жолу", matn: "Матн", tools: "Фаваид" },
-      navAria: "Академиянын бөлүмдөрү",
+      nav: { path: "30 кадам", manhaj: "Манхаж: нахвды үйрөнүү жолу", tools: "Фаваид" },
+      today: "Бүгүнкү сабак", allDone: "30 кадамдын баары өтүлдү",
+      allDoneSub: "Баскычтарды бир жумадан жана бир айдан кийин кайталаңыз.",
+      stepOf: (n) => `${TOTAL} кадамдын ${n}-кадамы, 45–60 мүнөт`,
+      stagesTitle: "Баскычтар", stageCount: (a, b) => `${a}/${b}`,
+      chapter: (n) => `${n}-бап толугу менен`,
+      stats: { steps: "Кадамдар", drills: "Көнүгүүлөр", recall: "Кайталоо" },
+      close: "Жабуу",
       manhajSub: "«Ажуррумиядан» кийин эмнени окуу керек, окуу күнүн кантип түзүү керек жана качан алга жылуу керек.",
-      title: "Нахв боюнча 30 кадам",
-      sub: "Күнүнө бир кадам, 45–60 мүнөт. Кайсы жерде экениңиз дайыма көрүнүп турат.",
       start: "1-кадамды баштоо",
       cont: (n) => `Улантуу: ${n}-кадам`,
       finished: "Манхажды ачуу: андан ары эмне",
-      pass: (a) => `Өтүлдү: ${TOTAL} кадамдан ${a}`,
-      mapAria: "30 кадамдын картасы",
       stage: (n) => `${n}-баскыч`,
-      range: (a, b) => `${a}–${b}-кадамдар`,
       day: (n) => `${n}-кадам`,
-      review: "кайталоо",
-      stDone: "өтүлдү", stNow: "сиз ушул жердесиз", stNext: "алдыда",
+      stDone: "өтүлдү", stNow: "сиз ушул жердесиз",
       saved: "Жолуңуз ушул браузерде сакталат. Сабактардын баары ачык, бирок ирети менен өткөн жакшы.",
-      back: "← Картага",
+      back: "← Бардык кадамдар",
       warm: "Кызытуу: өткөн кадамдарды эстеңиз",
       fromDay: (n) => `${n}-кадам`,
       rule: "Сабак", check: "Өзүңүздү текшериңиз",
       ex: "Мисалдар", showIrab: "Иърабын көрсөтүү", tryFirst: "Адегенде өзүңүз талдаңыз.",
-      toolsSub: "Пайдалуу кеңештер, таблицалар жана сөздүк (فوائد).",
       hack: "Фаида", err: "Көп кездешкен ката",
       quiz: "Суроолор", right: "Туура.", wrong: "Туура эмес. Туура жооп:",
       score: (a, b) => `Жыйынтык: ${b} суроодон ${a}`,
@@ -108,28 +106,27 @@
       quran: "Куран"
     },
     ar: {
-      nav: { path: "30 خطوة", manhaj: "المنهج: طريق دراسة النحو", matn: "المتن", tools: "فوائد" },
-      navAria: "أقسام الأكاديمية",
+      nav: { path: "30 خطوة", manhaj: "المنهج: طريق دراسة النحو", tools: "فوائد" },
+      today: "درس اليوم", allDone: "أتممت الخطوات الثلاثين",
+      allDoneSub: "راجع المراحل بعد أسبوع ثم بعد شهر.",
+      stepOf: (n) => `الخطوة ${n} من ${TOTAL}، من 45 إلى 60 دقيقة`,
+      stagesTitle: "المراحل", stageCount: (a, b) => `${a} من ${b}`,
+      chapter: (n) => `الباب ${n} كاملًا`,
+      stats: { steps: "الخطوات", drills: "التدريبات", recall: "المراجعة" },
+      close: "إغلاق",
       manhajSub: "ماذا تدرس بعد الآجرومية، وكيف ترتب يومك الدراسي، ومتى تنتقل.",
-      title: "ثلاثون خطوة في النحو",
-      sub: "خطوة كل يوم، من 45 إلى 60 دقيقة، وترى دائمًا أين وصلت.",
       start: "ابدأ الخطوة الأولى",
       cont: (n) => `أكمل: الخطوة ${n}`,
       finished: "افتح المنهج: ماذا بعد",
-      pass: (a) => `تم: ${a} من ${TOTAL}`,
-      mapAria: "خريطة الخطوات الثلاثين",
       stage: (n) => `المرحلة ${n}`,
-      range: (a, b) => `الخطوات ${a}–${b}`,
       day: (n) => `الخطوة ${n}`,
-      review: "مراجعة",
-      stDone: "تم", stNow: "أنت هنا", stNext: "لاحقًا",
+      stDone: "تم", stNow: "أنت هنا",
       saved: "يُحفظ تقدمك في هذا المتصفح. الدروس كلها مفتوحة، والأفضل أن تسير بالترتيب.",
-      back: "→ إلى الخريطة",
+      back: "→ كل الخطوات",
       warm: "تنشيط: تذكّر الخطوات السابقة",
       fromDay: (n) => `الخطوة ${n}`,
       rule: "الدرس", check: "اختبر نفسك",
       ex: "الأمثلة", showIrab: "أظهر الإعراب", tryFirst: "أعرب بنفسك أولًا.",
-      toolsSub: "نصائح وجداول نافعة.",
       hack: "فائدة", err: "خطأ شائع",
       quiz: "الأسئلة", right: "صحيح.", wrong: "غير صحيح. الجواب:",
       score: (a, b) => `النتيجة: ${a} من ${b}`,
@@ -154,7 +151,7 @@
     }
   };
 
-  /* Общие арабские таблицы для раздела «Фаваид» */
+  /* Общие арабские таблицы для «Фаваид» */
   const SIGNS = [
     ["raf", "الرَّفْعُ", [
       ["الضَّمَّةُ", "الْمُفْرَدُ، جَمْعُ التَّكْسِيرِ، جَمْعُ الْمُؤَنَّثِ السَّالِمُ، الْمُضَارِعُ الَّذِي لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ"],
@@ -189,6 +186,9 @@
   let missList = null;
   let missAnswers = {};
   let failed = false;
+  let openStage = null;
+  let fresh = true;
+  let scrollToFav = false;
 
   const lang = () => ctx.getLang();
   const u = () => UI[lang()];
@@ -309,99 +309,141 @@
       </div>`;
   }
 
-  const NAV_ICONS = {
-    path: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-    matn: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
-    tools: '<path d="m3 8 4 4 5-7 5 7 4-4-2 10H5zM5 21h14"/>'
-  };
-
   const CHEVRON = '<svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-
-  function renderNav() {
-    const cur = ["manhaj", "review"].includes(ctx.section()) ? "path" : ctx.section();
-    return `
-      <nav class="nd-nav" aria-label="${esc(u().navAria)}">
-        ${["path", "matn", "tools"].map((k) => `
-          <button type="button" data-nd-section="${k}" ${cur === k ? 'aria-current="page"' : ""}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICONS[k]}</svg>${esc(u().nav[k])}</button>`).join("")}
-      </nav>`;
-  }
+  const GO = '<svg class="ico ico-dir nd-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const ARROW = '<svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+  const STAR = '<svg class="rib-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 63.500 17.500H82.500V36.500L96 50 82.500 63.500V82.500H63.500L50 96 36.500 82.500H17.500V63.500L4 50 17.500 36.500V17.500H36.500Z"/></svg>';
+  /* Знак ступени: слово, сукун глагола, дамма рафъа, фатха насба, кясра хафда */
+  const STAGE_SIGN = { 1: "كلمة", 2: "ـْ", 3: "ـُ", 4: "ـَ", 5: "ـِ" };
 
   function dayTitle(n) {
     return tx().days[n].t;
   }
 
+  const stageDays = (s) => base.days.filter((d) => d.n >= s.from && d.n <= s.to);
+  const status = (n) => (isDone(n) ? "done" : n === currentDay() ? "now" : "next");
+
+  /* Арабское название в рамке, как заголовок главы в рукописи */
+  function renderPlate(ar) {
+    return `
+      <div class="plate">
+        <svg class="plate-rule" aria-hidden="true"><rect pathLength="1"/></svg>
+        <p class="ar plate-ar">${esc(ar)}</p>
+      </div>`;
+  }
+
+  function renderToday() {
+    const now = currentDay();
+    return `
+      <section class="today">
+        ${renderPlate(now ? base.days[now - 1].ar : base.days[TOTAL - 1].ar)}
+        <div class="today-body">
+          <h1>${esc(now ? u().today : u().allDone)}</h1>
+          ${now && lang() === "ar" ? "" : `<p class="today-title">${now ? mix(dayTitle(now)) : esc(u().allDoneSub)}</p>`}
+          ${now ? `<p class="muted">${esc(u().stepOf(now))}</p>` : ""}
+          <button type="button" class="hero-cta" ${now ? `data-nd-day="${now}"` : 'data-nd-section="manhaj"'}>
+            ${esc(now ? (doneCount() ? u().cont(now) : u().start) : u().finished)}${ARROW}
+          </button>
+        </div>
+      </section>`;
+  }
+
+  function renderRibbon() {
+    const now = currentDay();
+    return `
+      <div class="ribbon" role="group" aria-label="${esc(u().stagesTitle)}">
+        ${base.stages.map((s) => {
+          const list = stageDays(s);
+          const k = list.filter((d) => isDone(d.n)).length;
+          const cls = [k === list.length ? "is-done" : "", now >= s.from && now <= s.to ? "is-now" : ""].join(" ");
+          return `
+            <button type="button" class="rib ${cls}" data-nd-stage="${s.id}" aria-pressed="${s.id === openStage}" aria-controls="stageSteps" style="--p:${k / list.length}">
+              <span class="rib-sign" aria-hidden="true">${STAR}<span class="ar${s.id === 1 ? " is-word" : ""}">${STAGE_SIGN[s.id]}</span></span>
+              <span class="rib-t">${esc(s[lang()])}</span>
+              <span class="rib-n">${esc(u().stageCount(k, list.length))}</span>
+            </button>`;
+        }).join("")}
+      </div>`;
+  }
+
+  /* Шаги ступени стоят под главами матна, к которым относятся */
+  function renderStageSteps() {
+    const s = base.stages.find((x) => x.id === openStage);
+    const stText = { done: u().stDone, now: u().stNow, next: "" };
+    let mod = null;
+    let i = 0;
+    const rows = stageDays(s).map((d) => {
+      let head = "";
+      if (d.mod !== mod && (!d.review || d.n === TOTAL)) {
+        mod = d.mod;
+        head = `
+          <li class="ch" style="--i:${i++}">
+            <button type="button" data-open-module="${esc(d.mod)}">
+              <span class="ch-t">
+                <span class="ch-n">${esc(u().chapter(Number(d.mod.slice(1))))}</span>
+                <span class="ar ch-ar">${esc(ctx.chapter(d.mod).title.ar)}</span>
+              </span>
+              ${GO}
+            </button>
+          </li>`;
+      }
+      return `${head}
+        <li class="step is-${status(d.n)}${d.review ? " is-review" : ""}" style="--i:${i++}">
+          <button type="button" data-nd-day="${d.n}" ${status(d.n) === "now" ? 'aria-current="step"' : ""}>
+            <span class="nd-node" aria-hidden="true">${isDone(d.n) ? "✓" : d.n}</span>
+            <span class="step-t">
+              <span class="step-name"><span class="sr-only">${esc(u().day(d.n))}. </span>${mix(dayTitle(d.n))}</span>
+              ${lang() === "ar" ? "" : `<span class="ar step-ar">${esc(d.ar)}</span>`}
+            </span>
+            <span class="step-st">${esc(stText[status(d.n)])}</span>
+          </button>
+        </li>`;
+    });
+    return `
+      <h3>${esc(u().stage(s.id))}. ${esc(s[lang()])}</h3>
+      <ol class="steps">${rows.join("")}</ol>`;
+  }
+
   function renderPath() {
     const now = currentDay();
-    const done = doneCount();
-    const pct = Math.round((done / TOTAL) * 100);
-    const status = (n) => (isDone(n) ? "done" : n === now ? "now" : "next");
-    const stText = { done: u().stDone, now: u().stNow, next: u().stNext };
-    return `
-      <section class="card nd-hero">
-        <div class="nd-hero-top">
-          ${ctx.ring(pct, 78, 7)}
-          <div class="nd-hero-text">
-            <h1>${esc(u().title)}</h1>
-            <p class="muted">${esc(u().sub)}</p>
-          </div>
-        </div>
-        <div class="nd-map" role="group" aria-label="${esc(u().mapAria)}">
-          ${base.stages.map((s) => `
-            <div class="nd-map-stage">
-              ${base.days.filter((d) => d.n >= s.from && d.n <= s.to).map((d) => `
-                <button type="button" class="nd-dot is-${status(d.n)}${d.review ? " is-review" : ""}" data-nd-day="${d.n}"
-                  aria-label="${esc(`${u().day(d.n)}: ${dayTitle(d.n)}. ${stText[status(d.n)]}`)}">${d.n}</button>`).join("")}
-            </div>`).join("")}
-        </div>
-        <div class="nd-hero-foot">
-          <button type="button" class="btn btn-primary" ${now ? `data-nd-day="${now}"` : 'data-nd-section="manhaj"'}>
-            ${esc(now ? (done ? u().cont(now) : u().start) : u().finished)}
+    if (!base.stages.some((s) => s.id === openStage)) {
+      openStage = (base.stages.find((s) => now >= s.from && now <= s.to) || base.stages[base.stages.length - 1]).id;
+    }
+    const due = dueMisses().length;
+    const sums = ctx.overall();
+    const k = tx().tools;
+    const tip = k.hacks[Math.floor(Date.now() / 864e5) % k.hacks.length];
+    const html = `
+      <div class="home${fresh ? " is-fresh" : ""}">
+        ${renderToday()}
+        ${due ? `
+          <button type="button" class="nd-row nd-miss" data-nd-section="review">
+            <span><strong>${esc(u().missTitle)}</strong><span class="muted">${esc(u().missCount(due))}</span></span>${GO}
+          </button>` : ""}
+        <section class="way">
+          <h2>${esc(u().stagesTitle)}</h2>
+          ${renderRibbon()}
+          <div class="card stage-steps" id="stageSteps">${renderStageSteps()}</div>
+          <dl class="stats">
+            ${Object.keys(sums).map((key) => `<div><dt>${esc(u().stats[key])}</dt><dd><bdi dir="ltr">${sums[key][0]}/${sums[key][1]}</bdi></dd></div>`).join("")}
+          </dl>
+        </section>
+        <div class="side">
+          <section id="favaid" class="card fav" tabindex="-1">
+            <h2>${esc(u().nav.tools)}</h2>
+            <p class="fav-tip"><strong>${mix(tip[0])}</strong> ${mix(tip[1])}</p>
+            <ul>
+              ${favTopics().map((f) => `<li><button type="button" class="nd-row" data-nd-fav="${f.id}"><span>${esc(f.title)}</span>${GO}</button></li>`).join("")}
+            </ul>
+          </section>
+          <button type="button" class="nd-row nd-manhaj" data-nd-section="manhaj">
+            <span><strong>${esc(u().nav.manhaj)}</strong><span class="muted">${esc(u().manhajSub)}</span></span>${GO}
           </button>
-          <span class="stat-pill">${esc(u().pass(done))}</span>
+          <p class="muted nd-small">${esc(u().saved)}</p>
         </div>
-      </section>
-      ${dueMisses().length ? `
-        <button type="button" class="nd-manhaj-btn" data-nd-section="review">
-          <span>
-            <strong>${esc(u().missTitle)}</strong>
-            <span class="muted">${esc(u().missCount(dueMisses().length))}</span>
-          </span>
-          <span class="nd-manhaj-go" aria-hidden="true">${lang() === "ar" ? "‹" : "›"}</span>
-        </button>` : ""}
-      <button type="button" class="nd-manhaj-btn" data-nd-section="manhaj">
-        <span>
-          <strong>${esc(u().nav.manhaj)}</strong>
-          <span class="muted">${esc(u().manhajSub)}</span>
-        </span>
-        <span class="nd-manhaj-go" aria-hidden="true">${lang() === "ar" ? "‹" : "›"}</span>
-      </button>
-      ${base.stages.map((s) => {
-        const list = base.days.filter((d) => d.n >= s.from && d.n <= s.to);
-        const k = list.filter((d) => isDone(d.n)).length;
-        const open = now ? now >= s.from && now <= s.to : false;
-        return `
-          <details class="phase-block" ${open ? "open" : ""}>
-            <summary class="row-btn">
-              <span class="phase-num" aria-hidden="true">${esc(s.id)}</span>
-              <h2><span>${esc(u().stage(s.id))}. ${esc(s[lang()])}</span><small class="muted">${esc(u().range(s.from, s.to))} · ${k}/${list.length}</small></h2>
-              ${CHEVRON}
-            </summary>
-            <ol class="nd-trail">
-              ${list.map((d) => `
-                <li class="is-${status(d.n)}${d.review ? " is-review" : ""}">
-                  <button type="button" data-nd-day="${d.n}">
-                    <span class="nd-node" aria-hidden="true">${isDone(d.n) ? "✓" : d.n}</span>
-                    <span class="nd-trail-text">
-                      <span class="nd-trail-t">${esc(dayTitle(d.n))}</span>
-                      ${lang() === "ar" ? "" : `<span class="ar muted nd-trail-ar">${esc(d.ar)}</span>`}
-                    </span>
-                    <span class="nd-trail-st muted">${esc(status(d.n) === "next" ? (d.review ? u().review : "") : stText[status(d.n)])}</span>
-                  </button>
-                </li>`).join("")}
-            </ol>
-          </details>`;
-      }).join("")}
-      <p class="muted nd-small">${esc(u().saved)}</p>`;
+      </div>`;
+    fresh = false;
+    return html;
   }
 
   function renderExample(e) {
@@ -450,12 +492,12 @@
     return `
       <div class="nd-day-top">
         <button type="button" class="btn btn-sm" data-nd-day="0">${esc(u().back)}</button>
-        <span class="muted nd-small">${esc(u().pass(doneCount()))}</span>
+        <button type="button" class="btn btn-sm" data-nd-fav="signs">${esc(u().nav.tools)}</button>
       </div>
       <section class="card nd-day-head">
-        <p class="nd-eyebrow">${esc(u().day(n))}${day.review ? ` · ${esc(u().review)}` : ""}</p>
-        <h1 id="nd-day-title" tabindex="-1">${esc(d.t)}</h1>
-        ${lang() === "ar" ? "" : `<p class="ar nd-day-ar">${esc(day.ar)}</p>`}
+        ${renderPlate(day.ar)}
+        <p class="nd-step-n">${esc(u().stepOf(n))}</p>
+        <h1 id="nd-day-title" tabindex="-1"${lang() === "ar" ? ' class="sr-only"' : ""}>${mix(d.t)}</h1>
         <p><strong>${esc(u().goal)}:</strong> ${mix(d.goal)}</p>
       </section>
       ${warm.length ? `
@@ -536,7 +578,7 @@
                 <p><strong>${esc(m.goalLabel)}:</strong> ${mix(l.goal)}</p>
                 <p class="muted"><strong>${esc(m.exitLabel)}:</strong> ${mix(l.exit)}</p>
                 ${l.here === "path" ? `<button type="button" class="btn btn-sm" data-nd-section="path">${esc(m.openPath)}</button>` : ""}
-                ${l.here === "modules" ? `<button type="button" class="btn btn-sm" data-nd-section="matn">${esc(m.openModules)}</button>` : ""}
+                ${l.here === "modules" ? `<button type="button" class="btn btn-sm" data-nd-section="path">${esc(m.openModules)}</button>` : ""}
                 ${l.link ? `<a class="btn btn-sm" href="${esc(l.link)}">${esc(m.openLink)}</a>` : ""}
               </div>
             </li>`).join("")}
@@ -560,58 +602,79 @@
       <section class="card"><h2>${esc(m.sourceTitle)}</h2><p class="muted">${mix(m.source)}</p></section>`;
   }
 
-  function renderTools() {
+  /* Темы «Фаваид»: открываются поверх главного экрана и поверх урока */
+  function favTopics() {
     const k = tx().tools;
-    const ar = lang() === "ar";
-    return `
-      <section class="card"><h1>${esc(u().nav.tools)}</h1><p>${mix(u().toolsSub)} ${mix(k.intro)}</p></section>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.hackTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
-        <dl class="nd-dl">${k.hacks.map(([a, b]) => `<dt>${mix(a)}</dt><dd>${mix(b)}</dd>`).join("")}</dl>
-      </div></details>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.algoTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
-        <ol class="nd-algo">${k.algo.map(([a, b]) => `<li><strong>${mix(a)}</strong> ${mix(b)}</li>`).join("")}</ol>
-      </div></details>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.askTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
+    return [
+      { id: "hacks", title: k.hackTitle, html: () => `
+        <dl class="nd-dl">${k.hacks.map(([a, b]) => `<dt>${mix(a)}</dt><dd>${mix(b)}</dd>`).join("")}</dl>` },
+      { id: "algo", title: k.algoTitle, html: () => `
+        <ol class="nd-algo">${k.algo.map(([a, b]) => `<li><strong>${mix(a)}</strong> ${mix(b)}</li>`).join("")}</ol>` },
+      { id: "asks", title: k.askTitle, html: () => `
         <div class="table-wrap"><table class="legend-table nd-table">
-          <thead><tr>${k.askHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${k.asks.map((q, i) => `<tr><td>${mix(q)}</td><td><span class="ar">${esc(ASKS[i][0])}</span></td><td><span class="ar nd-chip ${ASKS[i][1][0] ? `c-${ASKS[i][1][0]}` : ""}">${esc(ASKS[i][1][1])}</span></td></tr>`).join("")}</tbody>
-        </table></div>
-      </div></details>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.signTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
-        <div class="table-wrap"><table class="legend-table nd-table">
-          <thead><tr>${k.signHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${SIGNS.map(([c, name, rows]) => rows.map((r, i) => `<tr>${i === 0 ? `<td rowspan="${rows.length}"><span class="ar nd-chip c-${c}">${esc(name)}</span></td>` : ""}<td><span class="ar">${esc(r[0])}</span></td><td><span class="ar">${esc(r[1])}</span></td></tr>`).join("")).join("")}</tbody>
-        </table></div>
-      </div></details>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.formTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
+        <thead><tr>${k.askHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${k.asks.map((q, i) => `<tr><td>${mix(q)}</td><td><span class="ar">${esc(ASKS[i][0])}</span></td><td><span class="ar nd-chip ${ASKS[i][1][0] ? `c-${ASKS[i][1][0]}` : ""}">${esc(ASKS[i][1][1])}</span></td></tr>`).join("")}</tbody>
+        </table></div>` },
+      { id: "signs", title: k.signTitle, html: () => `
+        <div class="table-wrap"><table class="legend-table nd-table nd-signs">
+        <thead><tr>${k.signHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${SIGNS.map(([c, name, rows]) => rows.map((r, i) => `<tr>${i === 0 ? `<td rowspan="${rows.length}"><span class="ar nd-chip c-${c}">${esc(name)}</span></td>` : ""}<td><span class="ar">${esc(r[0])}</span></td><td><span class="ar">${esc(r[1])}</span></td></tr>`).join("")).join("")}</tbody>
+        </table></div>` },
+      { id: "forms", title: k.formTitle, html: () => `
         <p class="muted">${esc(k.formIntro)}</p>
-        <dl class="nd-dl">${k.forms.map(([a, b]) => `<dt>${esc(a)}</dt><dd><span class="ar nd-form">${esc(b)}</span></dd>`).join("")}</dl>
-      </div></details>
-      <details class="phase-block nd-fold">
-        <summary class="row-btn"><h2>${esc(k.errTitle)}</h2>${CHEVRON}</summary>
-        <div class="nd-fold-body">
+        <dl class="nd-dl">${k.forms.map(([a, b]) => `<dt>${esc(a)}</dt><dd><span class="ar nd-form">${esc(b)}</span></dd>`).join("")}</dl>` },
+      { id: "errors", title: k.errTitle, html: () => `
         <ul class="nd-errs">${base.days.filter((d) => !d.review).map((d) => `
-          <li><p>${mix(tx().days[d.n].err)}</p><button type="button" class="nd-link" data-nd-day="${d.n}">${esc(u().day(d.n))}: ${esc(dayTitle(d.n))}</button></li>`).join("")}</ul>
-      </div></details>
-      ${!ar && k.gloss.length ? `
-        <details class="phase-block nd-fold">
-          <summary class="row-btn"><h2>${esc(k.glossTitle)}</h2>${CHEVRON}</summary>
-          <div class="nd-fold-body">
-          <div class="table-wrap"><table class="legend-table nd-table">
-            <thead><tr>${k.glossHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-            <tbody>${k.gloss.map((g) => `<tr><td><span class="ar">${esc(g[0])}</span></td><td>${esc(g[1])}</td><td>${mix(g[2])}</td></tr>`).join("")}</tbody>
-          </table></div>
-        </div></details>` : ""}`;
+        <li><p>${mix(tx().days[d.n].err)}</p><button type="button" class="nd-link" data-nd-day="${d.n}">${esc(u().day(d.n))}: ${esc(dayTitle(d.n))}</button></li>`).join("")}</ul>` },
+      { id: "gloss", title: k.glossTitle, html: () => `
+        <div class="table-wrap"><table class="legend-table nd-table">
+        <thead><tr>${k.glossHead.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${k.gloss.map((g) => `<tr><td><span class="ar">${esc(g[0])}</span></td><td>${esc(g[1])}</td><td>${mix(g[2])}</td></tr>`).join("")}</tbody>
+        </table></div>` }
+    ].filter((f) => f.id !== "gloss" || (lang() !== "ar" && k.gloss.length));
+  }
+
+  function favDialog() {
+    let box = document.getElementById("favDialog");
+    if (!box) {
+      box = document.createElement("dialog");
+      box.id = "favDialog";
+      box.className = "fav-dialog";
+      box.setAttribute("aria-labelledby", "favTitle");
+      box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+      window.addEventListener("popstate", () => box.close());
+      document.body.append(box);
+    }
+    return box;
+  }
+
+  function openFav(id) {
+    const box = favDialog();
+    const topics = favTopics();
+    const cur = topics.find((f) => f.id === id) || topics[0];
+    box.innerHTML = `
+      <div class="fav-head">
+        <h2 id="favTitle">${esc(u().nav.tools)}</h2>
+        <button type="button" class="btn btn-sm" data-fav-close>${esc(u().close)}</button>
+      </div>
+      <div class="fav-tabs">
+        ${topics.map((f) => `<button type="button" data-fav-topic="${f.id}" aria-pressed="${f === cur}">${esc(f.title)}</button>`).join("")}
+      </div>
+      <div class="fav-body nd${lang() === "ar" ? " nd-rtl" : ""}" tabindex="-1">${cur.html()}</div>`;
+    box.querySelectorAll(".ar").forEach((el) => { el.lang = "ar"; el.dir = "rtl"; });
+    box.querySelector("[data-fav-close]").onclick = () => box.close();
+    box.querySelectorAll("[data-fav-topic]").forEach((b) => {
+      b.onclick = () => {
+        openFav(b.getAttribute("data-fav-topic"));
+        box.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      };
+    });
+    box.querySelectorAll("[data-nd-day]").forEach((b) => {
+      b.onclick = () => { box.close(); goToDay(Number(b.getAttribute("data-nd-day"))); };
+    });
+    if (!box.open) box.showModal();
+    const tabs = box.querySelector(".fav-tabs");
+    centerIn(tabs, tabs.querySelector('[aria-pressed="true"]'), false);
   }
 
   async function getJson(name) {
@@ -639,12 +702,54 @@
     if (!base || !tx()) html = `<div class="card">${esc(failed ? u().loadErr : "…")}</div>`;
     else if (s === "manhaj") html = renderManhaj();
     else if (s === "review") html = renderReview();
-    else if (s === "tools") html = renderTools();
     else {
       const open = Number(st().open);
       html = open >= 1 && open <= TOTAL ? renderDay(open) : renderPath();
     }
     return `<div class="stack nd ${lang() === "ar" ? "nd-rtl" : ""}">${html}</div>`;
+  }
+
+  const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Ставит элемент посередине ленты, не двигая саму страницу */
+  function centerIn(strip, el, smooth) {
+    const a = strip.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    strip.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: smooth && !calm() ? "smooth" : "instant" });
+  }
+
+  function goToDay(n) {
+    st().open = n;
+    if (n) openStage = base.stages.find((x) => n >= x.from && n <= x.to).id;
+    ctx.go("path");
+    toTop();
+    const h = document.getElementById("nd-day-title");
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function bindDays(root) {
+    root.querySelectorAll("[data-nd-day]").forEach((b) => {
+      b.onclick = () => goToDay(Number(b.getAttribute("data-nd-day")));
+    });
+  }
+
+  function bindRibbon(root) {
+    const ribbon = root.querySelector(".ribbon");
+    if (!ribbon) return;
+    centerIn(ribbon, ribbon.querySelector('[aria-pressed="true"]'), false);
+    ribbon.querySelectorAll("[data-nd-stage]").forEach((b) => {
+      b.onclick = () => {
+        openStage = Number(b.getAttribute("data-nd-stage"));
+        ribbon.querySelectorAll("[data-nd-stage]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        centerIn(ribbon, b, true);
+        const box = document.getElementById("stageSteps");
+        box.innerHTML = renderStageSteps();
+        box.classList.add("is-switching");
+        box.querySelectorAll(".ar").forEach((el) => { el.lang = "ar"; el.dir = "rtl"; });
+        bindDays(box);
+        ctx.bindChapters(box);
+      };
+    });
   }
 
   function toTop() {
@@ -656,21 +761,22 @@
     root.querySelectorAll("[data-nd-section]").forEach((b) => {
       b.onclick = () => {
         const k = b.getAttribute("data-nd-section");
-        if (k === "path") st().open = 0;
+        if (k === "path") { st().open = 0; openStage = null; }
         if (k === "review") missList = null;
         ctx.go(k);
         toTop();
       };
     });
-    root.querySelectorAll("[data-nd-day]").forEach((b) => {
-      b.onclick = () => {
-        st().open = Number(b.getAttribute("data-nd-day"));
-        ctx.go("path");
-        toTop();
-        const h = document.getElementById("nd-day-title");
-        if (h) h.focus({ preventScroll: true });
-      };
+    bindDays(root);
+    bindRibbon(root);
+    root.querySelectorAll("[data-nd-fav]").forEach((b) => {
+      b.onclick = () => openFav(b.getAttribute("data-nd-fav"));
     });
+    const fav = document.getElementById("favaid");
+    if (scrollToFav && fav) {
+      scrollToFav = false;
+      requestAnimationFrame(() => { fav.scrollIntoView(); fav.focus({ preventScroll: true }); });
+    }
     root.querySelectorAll("[data-nd-answer]").forEach((b) => {
       b.onclick = () => {
         const [group, idx, opt] = b.getAttribute("data-nd-answer").split(":");
@@ -717,6 +823,7 @@
         if (st().done[n]) delete st().done[n];
         else {
           st().done[n] = dateKey(new Date());
+          openStage = null;
           ctx.celebrate(u().doneMsg);
         }
         keepOpen(() => ctx.go("path"));
@@ -735,15 +842,13 @@
 
   window.NahwDays = {
     init(c) { ctx = c; },
-    load, render, renderNav, bind, streak,
+    load, render, bind, streak,
+    showFavaid() { scrollToFav = true; },
+    favaidName: () => u().nav.tools,
     today: () => dateKey(new Date()),
-    /* Шаги главы матна: общий прогресс для «30 шагов» и «Матна» */
+    /* Шаги главы матна: общий прогресс пути и главы */
     steps: (mod) => (base ? base.days.filter((d) => d.mod === mod) : [])
       .map((d) => ({ n: d.n, done: isDone(d.n), label: u().day(d.n), back: u().backTo(d.n) })),
-    current() {
-      const n = base && tx() ? currentDay() : null;
-      return n ? { n, mod: base.days[n - 1].mod, label: u().day(n), ar: base.days[n - 1].ar, title: dayTitle(n) } : null;
-    },
     openStep: () => (st().open >= 1 && st().open <= TOTAL ? Number(st().open) : 0),
     setOpenStep(n) { st().open = Number.isInteger(n) && n >= 1 && n <= TOTAL ? n : 0; missList = null; },
     openTitle() {
