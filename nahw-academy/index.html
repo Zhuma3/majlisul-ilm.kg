@@ -562,8 +562,56 @@
 
     @media (min-width: 720px) {
       .hero {
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: 1fr auto;
       }
+      .hero-more {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-main h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+      line-height: 1.3;
+    }
+
+    .hero-main p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .hero-cta {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      min-height: 64px;
+      padding: 12px 28px;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .hero-cta strong {
+      font-size: 1.18rem;
+    }
+
+    .hero-cta span {
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .hero-more summary {
+      width: fit-content;
+      padding: 6px 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
     .hero-stats {
@@ -720,6 +768,64 @@
       background: var(--bg-card-hover);
     }
 
+    .module-cell {
+      position: relative;
+      display: grid;
+    }
+
+    /* Описание и счётчики занимают одно место: карточка не меняет высоту */
+    .module-swap {
+      display: grid;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .module-swap > p {
+      grid-area: 1 / 1;
+      margin: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .module-more,
+    .module-cell.is-open .module-desc {
+      opacity: 0;
+    }
+
+    .module-cell.is-open .module-more {
+      opacity: 1;
+    }
+
+    .module-toggle {
+      position: absolute;
+      inset-block-end: 4px;
+      inset-inline-end: 6px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (hover: none) {
+      .module-swap {
+        padding-inline-end: 40px;
+      }
+    }
+
+    @media (hover: hover) {
+      .module-toggle {
+        display: none;
+      }
+      .module-card:is(:hover, :focus-visible) .module-desc {
+        opacity: 0;
+      }
+      .module-card:is(:hover, :focus-visible) .module-more {
+        opacity: 1;
+      }
+    }
+
     .module-card.locked {
       opacity: 0.52;
       filter: grayscale(0.45);
@@ -737,6 +843,14 @@
     .module-card-top > div {
       min-width: 0;
       flex: 1;
+    }
+
+    .module-card-top > .ring-wrap {
+      flex: none;
+    }
+
+    html[dir="ltr"] .module-card-top h3.ar {
+      text-align: left;
     }
 
     .session-dots {
@@ -1284,7 +1398,7 @@
       const DEFAULT_STATE = {
         theme: "dark",
         lang: "ky",
-        showLegend: true,
+        legendOpen: false,
         activeView: "dashboard",
         section: "path",
         activeModuleId: "m01",
@@ -1303,6 +1417,7 @@
       let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
       let spacedReviewOpen = {};
+      const phaseOpen = {};
 
       const UI = {
         ky: {
@@ -1333,7 +1448,9 @@
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
           heroTitle: "Ажуррумия матны — Окуу программасы",
           modulesReady: (a, b) => `Бардыгы ${b} сабак`,
-          heroSubtitle: (cur) => `4 баскычтуу окуу программасы · Жалпы жетишкендик: <strong>${cur}%</strong>`,
+          heroSubtitle: (a, b) => `${a} сабак, ${b} баскыч`,
+          statsTitle: "Статистика",
+          cardMoreAria: "Сабактын жүрүшүн көрсөтүү",
           deviceHint: "Жетишкендигиңиз ушул түзмөктө (браузерде) сакталат",
           statSessions: "📚 Бөлүмдөр:",
           statDrills: "✍️ Көнүгүүлөр:",
@@ -1474,7 +1591,9 @@
           serverAlert: `<strong>Для <code class="en-inline">fetch()</code> нужен локальный сервер:</strong> открытие файла через <code class="en-inline">file://</code> блокирует загрузку уроков. Команда:`,
           heroTitle: "Матн «Аль-Аджуррумия» — Программа курса",
           modulesReady: (a, b) => `Всего ${b} уроков`,
-          heroSubtitle: (cur) => `Программа в 4 этапа · Общий прогресс: <strong>${cur}%</strong>`,
+          heroSubtitle: (a, b) => `${a} уроков, ${b} этапа`,
+          statsTitle: "Статистика",
+          cardMoreAria: "Показать ход урока",
           deviceHint: "Прогресс сохраняется на этом устройстве (в браузере)",
           statSessions: "📚 Сессии:",
           statDrills: "✍️ Упражнения:",
@@ -1622,7 +1741,9 @@
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
           heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
           modulesReady: (a, b) => `إجمالي ${b} وحدة`,
-          heroSubtitle: (cur) => `منهج منظم في ٤ مراحل · التقدم الإجمالي: <strong>${cur}%</strong>`,
+          heroSubtitle: (a, b) => `${a} وحدة في ${b} مراحل`,
+          statsTitle: "الإحصاء",
+          cardMoreAria: "أظهر تقدم الوحدة",
           deviceHint: "يُحفظ تقدمك تلقائيًا على هذا الجهاز",
           statSessions: "📚 الجلسات:",
           statDrills: "✍️ التدريبات المتقنة:",
@@ -2141,7 +2262,7 @@
       }
 
       function renderLegend() {
-        const open = appState.showLegend !== false;
+        const open = appState.legendOpen === true;
         const u = t();
         const isLtr = getLang() !== "ar";
         return `
@@ -2241,40 +2362,40 @@
               const sLen = (mod.sessions || []).length;
               const dLen = (mod.tabs.drills || []).length;
               const rLen = (mod.recall || []).length;
-              const dots = (mod.sessions || []).map((s) =>
-                `<span class="session-dot ${ms.sessions[s.id] ? "done" : ""}" title="${esc(s.label)}"></span>`
-              ).join("");
               const pullFrom = (mod.review && mod.review.pullFrom) || [];
               const cardSubTitle = (mod.title && (mod.title[lang] || mod.title.ky)) || subTitle;
 
               return `
-                <article class="module-card active" data-open-module="${esc(mod.id)}" tabindex="0" role="button">
-                  <div class="module-card-top">
-                    <div>
-                      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <div class="module-cell">
+                  <article class="module-card active" data-open-module="${esc(mod.id)}" tabindex="0" role="button">
+                    <div class="module-card-top">
+                      <div>
                         <span class="badge c-ism">${esc(u.unitLabel(mod.number))}</span>
-                        ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom, true)))}</span>` : ""}
+                        <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
                       </div>
-                      <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
-                      ${isLtr && cardSubTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardSubTitle)}</p>` : ""}
+                      ${renderRing(prog.pct, 52, 5)}
                     </div>
-                    ${renderRing(prog.pct, 56, 5)}
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;" title="${esc(u.cardCompactTitle(prog.sessionsDone, sLen, prog.drillsDone, dLen, prog.recallDone, rLen))}">
-                    <div class="session-dots">${dots}</div>
-                    <span class="muted ${u.textCls}" style="font-size:0.78rem;direction:ltr;unicode-bidi:isolate;">${prog.sessionsDone}/${sLen} · ${prog.drillsDone}/${dLen} · ${prog.recallDone}/${rLen}</span>
-                  </div>
-                </article>
+                    <div class="module-swap muted ${u.textCls}">
+                      <p class="module-desc">${isLtr ? esc(cardSubTitle) : ""}</p>
+                      <p class="module-more">${esc(u.cardCompactTitle(prog.sessionsDone, sLen, prog.drillsDone, dLen, prog.recallDone, rLen))}${pullFrom.length ? `<br>${esc(u.reviewShort(formatReviewRange(pullFrom)))}` : ""}</p>
+                    </div>
+                  </article>
+                  <button type="button" class="module-toggle" data-card-more aria-pressed="false" aria-label="${esc(`${u.cardMoreAria}: ${u.unitLabel(mod.number)}`)}">⋯</button>
+                </div>
               `;
             })
             .join("");
 
+          const phaseMods = manifest.modules.filter((m) => m.phase === phase.phase);
+          const isOpen = phase.phase in phaseOpen
+            ? phaseOpen[phase.phase]
+            : Boolean(ctaMeta && ctaMeta.phase === phase.phase);
           const phaseMain = isLtr ? (phase.title[lang] || phase.title.ky || phase.title.ar) : phase.title.ar;
           return `
-            <details class="phase-block" open>
+            <details class="phase-block" data-phase="${esc(phase.phase)}" ${isOpen ? "open" : ""}>
               <summary class="phase-header">
                 <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;"><span class="phase-chevron" aria-hidden="true">▾</span>${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
-                ${isLtr ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
+                <span class="muted ${u.textCls}" style="font-size:0.84rem;">${esc(formatReviewRange(phaseMods.map((m) => m.id)))}</span>
               </summary>
               <div class="phase-grid">${cards}</div>
             </details>
@@ -2284,27 +2405,28 @@
         return `
           ${renderServerBanner()}
           <section class="card hero">
-            ${renderRing(overall.curriculumPct, 86, 7)}
-            <div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <h1 class="${u.textCls}" style="margin:0;font-size:1.6rem;">${esc(u.heroTitle)}</h1>
-                <span class="badge">${esc(u.modulesReady(overall.loadedCount, overall.totalSlots))}</span>
+            <div class="hero-main">
+              ${renderRing(overall.curriculumPct, 72, 6)}
+              <div>
+                <h1 class="${u.textCls}">${esc(u.heroTitle)}</h1>
+                <p class="${u.textCls} muted">${esc(u.heroSubtitle(overall.totalSlots, manifest.phases.length))}</p>
               </div>
-              <p class="${u.textCls} muted" style="margin:4px 0 0;font-size:0.9rem;">
-                ${u.heroSubtitle(overall.curriculumPct)}
-              </p>
+            </div>
+            ${ctaMeta ? `
+              <button class="btn btn-primary hero-cta" data-open-module="${esc(ctaMeta.id)}" type="button">
+                <strong>${esc(ctaLabel)}</strong>
+                <span class="${u.textCls}">${esc((ctaMeta.title && (ctaMeta.title[lang] || ctaMeta.title.ky)) || "")}</span>
+              </button>
+            ` : ""}
+            <details class="hero-more">
+              <summary class="${u.textCls}">${esc(u.statsTitle)}</summary>
               <div class="hero-stats">
                 <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone} / ${overall.totalSessionsTotal}</strong></span>
                 <span class="stat-pill">${u.statDrills} <strong>${overall.totalDrillsDone} / ${overall.totalDrillsTotal}</strong></span>
                 <span class="stat-pill">${u.statRecall} <strong>${overall.totalRecallDone} / ${overall.totalRecallTotal}</strong></span>
               </div>
               <p class="device-hint ${u.textCls}">${esc(u.deviceHint)}</p>
-            </div>
-            ${ctaMeta ? `
-              <button class="btn btn-primary" data-open-module="${esc(ctaMeta.id)}" type="button">
-                ${esc(ctaLabel)}
-              </button>
-            ` : ""}
+            </details>
           </section>
           ${renderLegend()}
           ${phasesHtml}
@@ -3026,11 +3148,24 @@
         const toggleLegend = document.getElementById("toggleLegendBtn");
         if (toggleLegend) {
           toggleLegend.onclick = () => {
-            appState.showLegend = appState.showLegend === false;
+            appState.legendOpen = appState.legendOpen !== true;
             saveState();
             render();
           };
         }
+
+        document.querySelectorAll("details[data-phase] > summary").forEach((el) => {
+          el.addEventListener("click", () => {
+            phaseOpen[el.parentElement.dataset.phase] = !el.parentElement.open;
+          });
+        });
+
+        document.querySelectorAll("[data-card-more]").forEach((btn) => {
+          btn.onclick = () => {
+            const open = btn.parentElement.classList.toggle("is-open");
+            btn.setAttribute("aria-pressed", String(open));
+          };
+        });
 
         const retryBtn = document.getElementById("retryLoadBtn");
         if (retryBtn) retryBtn.onclick = () => window.location.reload();
