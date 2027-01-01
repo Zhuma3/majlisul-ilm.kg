@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ажуррумия Академиясы · أكاديمية الآجرومية</title>
-  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 12 сабак, иъраб үлгүлөрү жана көнүгүүлөр." />
+  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 30 күндүк курс, 12 матн сабагы, окуу манхажы, иъраб үлгүлөрү жана көнүгүүлөр." />
   <link rel="canonical" href="https://majlisul-ilm.pages.dev/nahw-academy/" />
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ажуррумия Академиясы · Нахв курсу" />
-  <meta property="og:description" content="«Ажуррумия» матны боюнча 12 сабак: эреже, иъраб үлгүлөрү жана көнүгүүлөр. Кыргызча жана арабча." />
+  <meta property="og:description" content="«Ажуррумия» матны боюнча 30 күндүк курс жана манхаж: эреже, иъраб үлгүлөрү, көнүгүүлөр. Кыргызча, орусча жана арабча." />
   <meta property="og:url" content="https://majlisul-ilm.pages.dev/nahw-academy/" />
   <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/icons/icon-512.png" />
   <meta property="og:locale" content="ky_KG" />
@@ -1246,6 +1246,7 @@
       display: none !important;
     }
   </style>
+  <link rel="stylesheet" href="days.css?v=1" />
 </head>
 <body>
   <header class="topbar">
@@ -1275,6 +1276,7 @@
     </div>
   </main>
 
+  <script src="days.js?v=1"></script>
   <script>
     (function () {
       const STORAGE_KEY = "ajurumiyah_academy_v1";
@@ -1284,6 +1286,7 @@
         lang: "ky",
         showLegend: true,
         activeView: "dashboard",
+        section: "path",
         activeModuleId: "m01",
         activeTab: "rule",
         modules: {}
@@ -2982,22 +2985,43 @@
         if (appState.activeView === "module") {
           const mod = loadedModules.get(appState.activeModuleId);
           if (mod) {
-            root.innerHTML = renderModuleView(mod);
+            root.innerHTML = window.NahwDays.renderNav() + renderModuleView(mod);
             bindEvents();
             return;
           }
           appState.activeView = "dashboard";
         }
 
-        root.innerHTML = renderDashboard();
+        root.innerHTML = window.NahwDays.renderNav()
+          + (currentSection() === "matn" ? renderDashboard() : window.NahwDays.render());
         bindEvents();
       }
+
+      function currentSection() {
+        if (appState.activeView === "module") return "matn";
+        return ["path", "manhaj", "matn", "tools"].includes(appState.section) ? appState.section : "path";
+      }
+
+      window.NahwDays.init({
+        state: () => appState,
+        section: currentSection,
+        getLang,
+        esc,
+        ring: renderRing,
+        go(section) {
+          appState.activeView = "dashboard";
+          appState.section = section;
+          saveState();
+          render();
+        }
+      });
 
       function bindEvents() {
         document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
           el.lang = "ar";
           el.dir = "rtl";
         });
+        window.NahwDays.bind();
 
         const toggleLegend = document.getElementById("toggleLegendBtn");
         if (toggleLegend) {
@@ -3016,6 +3040,7 @@
             const id = el.getAttribute("data-open-module");
             if (!loadedModules.has(id)) return;
             appState.activeView = "module";
+            appState.section = "matn";
             appState.activeModuleId = id;
             appState.activeTab = "rule";
             saveState();
@@ -3339,6 +3364,8 @@
       function setupGlobalControls() {
         document.getElementById("goHomeBtn").onclick = () => {
           appState.activeView = "dashboard";
+          appState.section = "path";
+          if (appState.days) appState.days.open = 0;
           saveState();
           render();
         };
@@ -3351,7 +3378,7 @@
             appState.lang = nextLang;
             saveState();
             try {
-              await loadModulesForLang(nextLang);
+              await Promise.all([loadModulesForLang(nextLang), window.NahwDays.load(nextLang)]);
             } catch (err) {
               loadError = err && err.message ? err.message : String(err);
             }
@@ -3373,7 +3400,7 @@
           const mRes = await fetch("data/modules/manifest.json", { cache: "no-cache" });
           if (!mRes.ok) throw new Error(`HTTP ${mRes.status} loading data/modules/manifest.json`);
           manifest = await mRes.json();
-          await loadModulesForLang(getLang());
+          await Promise.all([loadModulesForLang(getLang()), window.NahwDays.load(getLang())]);
         } catch (err) {
           loadError = err && err.message ? err.message : String(err);
         }
