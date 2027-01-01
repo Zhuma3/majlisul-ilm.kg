@@ -1,5 +1,5 @@
 /* Разделы «30 дней», «Манхадж» и «Лайфхаки». Цвета и карточки берутся из index.html */
-.nd-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elev); }
+.nd-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elev); }
 .nd-nav button { min-height: 44px; padding: 6px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-soft); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
 .nd-nav button:hover { background: var(--bg-card-hover); }
 .nd-nav button[aria-current] { background: var(--accent-2); color: #fff; }
@@ -28,6 +28,12 @@
 .nd-dot:hover { border-color: var(--accent); color: var(--text); }
 .nd-dot.is-done { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
 .nd-dot.is-now { border: 2px solid var(--accent); color: var(--text); }
+
+.nd-manhaj-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 18px; border: 1px solid var(--accent); border-radius: var(--radius-lg); background: var(--bg-card); color: var(--text); font: inherit; line-height: 1.5; text-align: start; cursor: pointer; }
+.nd-manhaj-btn:hover { background: var(--bg-card-hover); }
+.nd-manhaj-btn > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.nd-manhaj-btn strong { font-size: 1.08rem; }
+.nd-manhaj-go { color: var(--accent); font-size: 1.8rem; line-height: 1; }
 
 .nd-stage-title { display: flex; align-items: baseline; gap: 2px; }
 .nd-trail { list-style: none; margin: 0; padding: 4px 0 0; }

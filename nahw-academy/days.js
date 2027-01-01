@@ -9,8 +9,9 @@
 
   const UI = {
     ru: {
-      nav: { path: "30 дней", manhaj: "Манхадж", matn: "Матн", tools: "Лайфхаки" },
+      nav: { path: "30 дней", manhaj: "Манхадж: путь изучения нахва", matn: "Матн", tools: "Лайфхаки" },
       navAria: "Разделы академии",
+      manhajSub: "Что учить после «Аджуррумии», как построить учебный день и когда идти дальше.",
       title: "30 дней нахва",
       sub: "Один урок в день, 45–60 минут. Вы всегда видите, где находитесь.",
       start: "Начать день 1",
@@ -45,8 +46,9 @@
       openDay: "Открыть день", quran: "Коран"
     },
     ky: {
-      nav: { path: "30 күн", manhaj: "Манхаж", matn: "Матн", tools: "Лайфхактар" },
+      nav: { path: "30 күн", manhaj: "Манхаж: нахвды үйрөнүү жолу", matn: "Матн", tools: "Лайфхактар" },
       navAria: "Академиянын бөлүмдөрү",
+      manhajSub: "«Ажуррумиядан» кийин эмнени окуу керек, окуу күнүн кантип түзүү керек жана качан алга жылуу керек.",
       title: "Нахв 30 күндө",
       sub: "Күнүнө бир сабак, 45–60 мүнөт. Кайсы жерде экениңиз дайыма көрүнүп турат.",
       start: "1-күндү баштоо",
@@ -81,8 +83,9 @@
       openDay: "Күндү ачуу", quran: "Куран"
     },
     ar: {
-      nav: { path: "30 يومًا", manhaj: "المنهج", matn: "المتن", tools: "فوائد" },
+      nav: { path: "30 يومًا", manhaj: "المنهج: طريق دراسة النحو", matn: "المتن", tools: "فوائد" },
       navAria: "أقسام الأكاديمية",
+      manhajSub: "ماذا تدرس بعد الآجرومية، وكيف ترتب يومك الدراسي، ومتى تنتقل.",
       title: "النحو في ثلاثين يومًا",
       sub: "درس كل يوم، من 45 إلى 60 دقيقة، وترى دائمًا أين وصلت.",
       start: "ابدأ اليوم الأول",
@@ -246,10 +249,10 @@
   }
 
   function renderNav() {
-    const cur = ctx.section();
+    const cur = ctx.section() === "manhaj" ? "path" : ctx.section();
     return `
       <nav class="nd-nav" aria-label="${esc(u().navAria)}">
-        ${["path", "manhaj", "matn", "tools"].map((k) => `
+        ${["path", "matn", "tools"].map((k) => `
           <button type="button" data-nd-section="${k}" ${cur === k ? 'aria-current="page"' : ""}>${esc(u().nav[k])}</button>`).join("")}
       </nav>`;
   }
@@ -290,6 +293,13 @@
           ${str > 1 ? `<span class="stat-pill">${esc(u().streak(str))}</span>` : ""}
         </div>
       </section>
+      <button type="button" class="nd-manhaj-btn" data-nd-section="manhaj">
+        <span>
+          <strong>${esc(u().nav.manhaj)}</strong>
+          <span class="muted">${esc(u().manhajSub)}</span>
+        </span>
+        <span class="nd-manhaj-go" aria-hidden="true">${lang() === "ar" ? "‹" : "›"}</span>
+      </button>
       ${base.stages.map((s) => {
         const list = base.days.filter((d) => d.n >= s.from && d.n <= s.to);
         const k = list.filter((d) => isDone(d.n)).length;
@@ -403,7 +413,7 @@
         ${n > 1 ? `<button type="button" class="btn" data-nd-day="${n - 1}">${esc(u().prev)}</button>` : "<span></span>"}
         ${n < TOTAL
           ? `<button type="button" class="btn${isDone(n) ? " btn-primary" : ""}" data-nd-day="${n + 1}">${esc(u().next)}</button>`
-          : `<button type="button" class="btn${isDone(n) ? " btn-primary" : ""}" data-nd-section="manhaj">${esc(u().finished)}</button>`}
+          : `<button type="button" class="btn${isDone(n) ? " btn-primary" : ""}" data-nd-day="0">${esc(u().back)}</button>`}
       </div>`;
   }
 
@@ -411,6 +421,7 @@
     const m = tx().manhaj;
     const pathDone = doneCount() === TOTAL;
     return `
+      <div class="nd-day-top"><button type="button" class="btn btn-sm" data-nd-section="path">${esc(u().back)}</button></div>
       <section class="card"><h1>${esc(u().nav.manhaj)}</h1><p>${mix(m.intro)}</p></section>
       <section class="card">
         <h2>${esc(m.levelsTitle)}</h2>
