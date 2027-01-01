@@ -4,19 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ажуррумия Академиясы · أكاديمية الآجرومية</title>
-  <meta name="description" content="Ажуррумия матны боюнча кыргызча-арабча нахв курсу · أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
+  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 12 сабак, иъраб үлгүлөрү жана көнүгүүлөр." />
   <link rel="canonical" href="https://majlisul-ilm.pages.dev/nahw-academy/" />
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="عِلْم" />
-  <meta property="og:locale" content="ky" />
+  <meta property="og:title" content="Ажуррумия Академиясы · Нахв курсу" />
+  <meta property="og:description" content="«Ажуррумия» матны боюнча 12 сабак: эреже, иъраб үлгүлөрү жана көнүгүүлөр. Кыргызча жана арабча." />
   <meta property="og:url" content="https://majlisul-ilm.pages.dev/nahw-academy/" />
-  <meta property="og:title" content="Ажуррумия Академиясы · أكاديمية الآجرومية" />
-  <meta property="og:description" content="Ажуррумия матны боюнча кыргызча-арабча нахв курсу · أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
-  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="أكاديمية العلوم الشرعية والعقلية" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/icons/icon-512.png" />
+  <meta property="og:locale" content="ky_KG" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -204,6 +201,11 @@
     html[dir="ltr"] .field-textarea {
       font-family: var(--font-en);
       line-height: 1.55;
+    }
+
+    html[dir="ltr"] .tab-btn,
+    html[dir="ltr"] .irab-formula {
+      font-family: "Plus Jakarta Sans", "Noto Naskh Arabic", sans-serif;
     }
 
     html[dir="ltr"] .brand-en {
@@ -1088,6 +1090,9 @@
     }
 
     @media (max-width: 600px) {
+      .topbar {
+        position: static;
+      }
       .container {
         padding: 12px 12px 56px;
       }
@@ -1189,7 +1194,6 @@
       const DEFAULT_STATE = {
         theme: "dark",
         lang: "ky",
-        showServerNote: false,
         showLegend: true,
         activeView: "dashboard",
         activeModuleId: "m01",
@@ -1207,7 +1211,7 @@
       let irabSelection = {};
       let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
-      let spacedReviewDismissed = {};
+      let spacedReviewOpen = {};
 
       const UI = {
         ky: {
@@ -1239,10 +1243,9 @@
             ["c-harf", "var(--harf)", "Харф (حَرْف)", "кызматчы сөз"]
           ],
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
-          serverNote: `<strong>Жергиликтүү сервер эскертмеси:</strong> Сабактар <code class="en-inline">fetch()</code> аркылуу <code class="en-inline">data/modules/*.json</code> папкасынан жүктөлөт:`,
           heroTitle: "Ажуррумия матны — Окуу панели",
           modulesReady: (a, b) => `${a} / ${b} сабак даяр`,
-          heroSubtitle: (act, cur) => `4 баскычтуу программа · Жеткиликтүү сабактар: <strong>${act}%</strong> · Жалпы прогресс: <strong>${cur}%</strong>`,
+          heroSubtitle: (cur) => `4 баскычтуу программа · Жалпы прогресс: <strong>${cur}%</strong>`,
           statSessions: "📚 Бөлүмдөр:",
           statDrills: "✍️ Көнүгүүлөр:",
           statRecall: "🗣 Кайталоо:",
@@ -1260,6 +1263,7 @@
           reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
           reviewSub: (d, t) => `Мурдагы сабактардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
           hideReview: "Кайталоону жашыруу",
+          showReview: "Кайталоону ачуу",
           fromUnit: (n) => `${n}-сабактан`,
           reviewed: "Кайталанды",
           showAnswer: "Жообун көрүү",
@@ -1347,6 +1351,7 @@
           tabModels: "Иъраб үлгүсү (النموذج)",
           tabDrills: "Көнүгүүлөр (التدريبات)",
           loadErrTitle: "Сабак файлдарын (JSON) жүктөө мүмкүн болгон жок",
+          retryLoad: "Кайра жүктөө",
           loadingManifest: "Программанын мазмуну жүктөлүүдө…"
         },
         ar: {
@@ -1378,10 +1383,9 @@
             ["c-harf", "var(--harf)", "حَرْف", ""]
           ],
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
-          serverNote: `<strong>ملاحظة الخادم المحلي:</strong> تُحمَّل الوحدات عبر <code class="en-inline">fetch()</code> من <code class="en-inline">data/modules/*.json</code>:`,
           heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
           modulesReady: (a, b) => `${a} / ${b} وحدة جاهزة`,
-          heroSubtitle: (act, cur) => `منهج منظم في ٤ مراحل · متوسط الوحدات المتاحة: <strong>${act}%</strong> · الإجمالي للمنهج: <strong>${cur}%</strong>`,
+          heroSubtitle: (cur) => `منهج منظم في ٤ مراحل · التقدم الإجمالي: <strong>${cur}%</strong>`,
           statSessions: "📚 الجلسات:",
           statDrills: "✍️ التدريبات المتقنة:",
           statRecall: "🗣 الاستذكار المتقن:",
@@ -1399,6 +1403,7 @@
           reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
           reviewSub: (d, t) => `استذكار من الوحدات السابقة (تمت مراجعة ${d} من ${t}).`,
           hideReview: "إخفاء المراجعة",
+          showReview: "فتح المراجعة",
           fromUnit: (n) => `من الوحدة ${n}`,
           reviewed: "تمت المراجعة",
           showAnswer: "إظهار الإجابة",
@@ -1486,6 +1491,7 @@
           tabModels: "النموذج الإعرابي",
           tabDrills: "التدريبات",
           loadErrTitle: "تعذّر تحميل ملفات الوحدات (JSON)",
+          retryLoad: "إعادة التحميل",
           loadingManifest: "جارٍ تحميل فهرس المنهج…"
         }
       };
@@ -1823,7 +1829,7 @@
 
       function renderServerBanner() {
         const isFileProto = window.location.protocol === "file:";
-        if (!loadError && !isFileProto) return "";
+        if (!isFileProto) return "";
         const u = t();
         return `
           <div class="server-banner alert">
@@ -1923,7 +1929,7 @@
                 <span class="badge">${esc(u.modulesReady(overall.loadedCount, overall.totalSlots))}</span>
               </div>
               <p class="${u.textCls} muted" style="margin:4px 0 0;font-size:0.9rem;">
-                ${u.heroSubtitle(overall.activePct, overall.curriculumPct)}
+                ${u.heroSubtitle(overall.curriculumPct)}
               </p>
               <div class="hero-stats">
                 <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone}</strong></span>
@@ -1965,7 +1971,8 @@
 
       function renderSpacedReview(mod) {
         const items = getPulledReviewItems(mod);
-        if (!items.length || spacedReviewDismissed[mod.id]) return "";
+        if (!items.length) return "";
+        const open = !!spacedReviewOpen[mod.id];
         const ms = getModState(mod.id);
         const doneCount = items.filter((it) => !!ms.reviewAck[it.key]).length;
         const u = t();
@@ -1978,9 +1985,9 @@
                 <h2 class="${u.textCls}" style="margin:6px 0 2px;font-size:1.25rem;">${esc(u.reviewHeading)}</h2>
                 <p class="${u.textCls} muted" style="margin:0;font-size:0.84rem;">${esc(u.reviewSub(doneCount, items.length))}</p>
               </div>
-              <button class="btn btn-sm" id="dismissReviewBtn" type="button">${esc(u.hideReview)}</button>
+              <button class="btn btn-sm" id="toggleReviewBtn" type="button" aria-expanded="${open}">${esc(open ? u.hideReview : u.showReview)}</button>
             </div>
-            <div class="stack" style="margin-top:12px;gap:10px;">
+            ${open ? `<div class="stack" style="margin-top:12px;gap:10px;">
               ${items.map((it) => {
                 const checked = !!ms.reviewAck[it.key];
                 return `
@@ -2000,7 +2007,7 @@
                   </div>
                 `;
               }).join("")}
-            </div>
+            </div>` : ""}
           </section>
         `;
       }
@@ -2595,7 +2602,8 @@
             ${renderServerBanner()}
             <div class="card ${u.textCls}">
               <h2 style="margin-top:0;">${esc(u.loadErrTitle)}</h2>
-              <p class="en">${esc(loadError)}</p>
+              <p class="en muted">${esc(loadError)}</p>
+              <button class="btn btn-primary" id="retryLoadBtn" type="button">${esc(u.retryLoad)}</button>
             </div>
           `;
           bindEvents();
@@ -2622,6 +2630,11 @@
       }
 
       function bindEvents() {
+        document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
+          el.lang = "ar";
+          el.dir = "rtl";
+        });
+
         const toggleLegend = document.getElementById("toggleLegendBtn");
         if (toggleLegend) {
           toggleLegend.onclick = () => {
@@ -2631,14 +2644,8 @@
           };
         }
 
-        const dismissServer = document.getElementById("dismissServerNoteBtn");
-        if (dismissServer) {
-          dismissServer.onclick = () => {
-            appState.showServerNote = false;
-            saveState();
-            render();
-          };
-        }
+        const retryBtn = document.getElementById("retryLoadBtn");
+        if (retryBtn) retryBtn.onclick = () => window.location.reload();
 
         document.querySelectorAll("[data-open-module]").forEach((el) => {
           const openMod = () => {
@@ -2685,15 +2692,15 @@
         const openRev = document.getElementById("openReviewBtn");
         if (openRev) {
           openRev.onclick = () => {
-            spacedReviewDismissed[appState.activeModuleId] = false;
+            spacedReviewOpen[appState.activeModuleId] = true;
             render();
           };
         }
 
-        const dismissRev = document.getElementById("dismissReviewBtn");
-        if (dismissRev) {
-          dismissRev.onclick = () => {
-            spacedReviewDismissed[appState.activeModuleId] = true;
+        const toggleRev = document.getElementById("toggleReviewBtn");
+        if (toggleRev) {
+          toggleRev.onclick = () => {
+            spacedReviewOpen[appState.activeModuleId] = !spacedReviewOpen[appState.activeModuleId];
             render();
           };
         }
@@ -2952,9 +2959,9 @@
           await Promise.all(
             avail.map(async (meta) => {
               const langPath = targetLang === "ky" ? `data/modules/ky/${meta.id}.json` : meta.path;
-              let res = await fetch(langPath, { cache: "no-store" });
+              let res = await fetch(langPath, { cache: "no-cache" });
               if (!res.ok && targetLang === "ky") {
-                res = await fetch(meta.path, { cache: "no-store" });
+                res = await fetch(meta.path, { cache: "no-cache" });
               }
               if (!res.ok) throw new Error(`HTTP ${res.status} loading ${langPath}`);
               const modJson = await res.json();
@@ -2999,7 +3006,7 @@
         setupGlobalControls();
         applyChrome();
         try {
-          const mRes = await fetch("data/modules/manifest.json", { cache: "no-store" });
+          const mRes = await fetch("data/modules/manifest.json", { cache: "no-cache" });
           if (!mRes.ok) throw new Error(`HTTP ${mRes.status} loading data/modules/manifest.json`);
           manifest = await mRes.json();
           await loadModulesForLang(getLang());
