@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ажуррумия Академиясы · أكاديمية الآجرومية</title>
-  <meta name="description" content="Араб тилинин грамматикасы (нахв) кыргызча: «Ажуррумия» матны боюнча 12 сабак, иъраб үлгүлөрү жана көнүгүүлөр." />
+  <meta name="description" content="Ажуррумия матны боюнча кыргызча-арабча нахв курсу · أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
   <link rel="canonical" href="https://majlisul-ilm.pages.dev/nahw-academy/" />
-  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ажуррумия Академиясы · Нахв курсу" />
-  <meta property="og:description" content="«Ажуррумия» матны боюнча 12 сабак: эреже, иъраб үлгүлөрү жана көнүгүүлөр. Кыргызча жана арабча." />
+  <meta property="og:site_name" content="عِلْم" />
+  <meta property="og:locale" content="ky" />
   <meta property="og:url" content="https://majlisul-ilm.pages.dev/nahw-academy/" />
-  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/icons/icon-512.png" />
-  <meta property="og:locale" content="ky_KG" />
+  <meta property="og:title" content="Ажуррумия Академиясы · أكاديمية الآجرومية" />
+  <meta property="og:description" content="Ажуррумия матны боюнча кыргызча-арабча нахв курсу · أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
+  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="أكاديمية العلوم الشرعية والعقلية" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -61,22 +64,51 @@
     }
 
     html[data-theme="dark"] {
-      --bg: #0b111b;
-      --bg-elev: #111927;
-      --bg-card: #162032;
-      --bg-card-hover: #1b283d;
-      --bg-subtle: #0f1724;
-      --border: #25344c;
-      --border-strong: #334869;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --accent: #38bdf8;
-      --accent-2: #10b981;
-      --accent-gold: #eab308;
-      --danger: #f43f5e;
-      --success: #10b981;
-      --ring-track: #243247;
+      --bg: #0c1311;
+      --bg-elev: #111c18;
+      --bg-card: #15221e;
+      --bg-card-hover: #1b2c27;
+      --bg-subtle: #101916;
+      --border: rgba(196, 214, 205, 0.11);
+      --border-strong: rgba(196, 214, 205, 0.22);
+      --text: #eeeae0;
+      --text-muted: #8f9f97;
+      --text-soft: #c9d0c8;
+      --accent: #d6b46c;
+      --accent-2: #2e8b6f;
+      --accent-gold: #d6b46c;
+      --danger: #dc7582;
+      --success: #4ebd95;
+      --ring-track: #1f312b;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+
+      --raf: #52c49c;
+      --raf-bg: rgba(82, 196, 156, 0.11);
+      --raf-border: rgba(82, 196, 156, 0.34);
+
+      --nasb: #e2b262;
+      --nasb-bg: rgba(226, 178, 98, 0.11);
+      --nasb-border: rgba(226, 178, 98, 0.34);
+
+      --khafd: #6eb7d4;
+      --khafd-bg: rgba(110, 183, 212, 0.11);
+      --khafd-border: rgba(110, 183, 212, 0.34);
+
+      --jazm: #de7d8a;
+      --jazm-bg: rgba(222, 125, 138, 0.11);
+      --jazm-border: rgba(222, 125, 138, 0.34);
+
+      --ism: #52b8a8;
+      --ism-bg: rgba(82, 184, 168, 0.11);
+      --ism-border: rgba(82, 184, 168, 0.34);
+
+      --fil: #df9a6b;
+      --fil-bg: rgba(223, 154, 107, 0.11);
+      --fil-border: rgba(223, 154, 107, 0.34);
+
+      --harf: #ae98de;
+      --harf-bg: rgba(174, 152, 222, 0.11);
+      --harf-border: rgba(174, 152, 222, 0.34);
     }
 
     html[data-theme="light"] {
@@ -111,6 +143,12 @@
       line-height: 1.6;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -8%, rgba(46, 139, 111, 0.14), transparent 72%),
+        var(--bg);
     }
 
     .ar {
@@ -166,11 +204,6 @@
     html[dir="ltr"] .field-textarea {
       font-family: var(--font-en);
       line-height: 1.55;
-    }
-
-    html[dir="ltr"] .tab-btn,
-    html[dir="ltr"] .irab-formula {
-      font-family: "Plus Jakarta Sans", "Noto Naskh Arabic", sans-serif;
     }
 
     html[dir="ltr"] .brand-en {
@@ -265,8 +298,9 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #fff;
+      background: linear-gradient(135deg, #256f59, #1b4d3e);
+      border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
+      color: #f4e6c3;
       display: grid;
       place-items: center;
       font-family: var(--font-matn);
@@ -336,19 +370,19 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-2), #0d9488);
-      border-color: transparent;
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-2), #216b55);
+      border-color: color-mix(in srgb, var(--accent-2) 60%, var(--accent-gold) 25%);
+      color: #f6f3eb;
     }
 
     .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      background: linear-gradient(135deg, var(--accent-2), #0d9488);
+      filter: brightness(1.08);
+      background: linear-gradient(135deg, var(--accent-2), #216b55);
     }
 
     .btn-accent {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
       color: var(--accent);
     }
 
@@ -775,8 +809,8 @@
     .restatement-box {
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
     }
 
     .conditions-grid {
@@ -895,7 +929,7 @@
 
     .word-card.highlight {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
     .kv-grid {
@@ -997,7 +1031,7 @@
 
     .choice-pill.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
       color: var(--accent);
     }
 
@@ -1054,9 +1088,6 @@
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        position: static;
-      }
       .container {
         padding: 12px 12px 56px;
       }
@@ -1141,10 +1172,6 @@
           <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button">العربية</button>
         </div>
         <button class="btn btn-sm" id="themeToggleBtn" type="button">☀ Жарык</button>
-        <button class="btn btn-sm" id="exportBtn" type="button">⬇ Экспорт JSON</button>
-        <button class="btn btn-sm" id="importBtn" type="button">⬆ Импорт JSON</button>
-        <button class="btn btn-sm btn-danger-ghost" id="resetAllBtn" type="button" title="Прогрессти жана белгилерди тазалоо">↺ Тазалоо</button>
-        <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
       </div>
     </div>
   </header>
@@ -1162,6 +1189,7 @@
       const DEFAULT_STATE = {
         theme: "dark",
         lang: "ky",
+        showServerNote: false,
         showLegend: true,
         activeView: "dashboard",
         activeModuleId: "m01",
@@ -1179,7 +1207,7 @@
       let irabSelection = {};
       let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
-      let spacedReviewOpen = {};
+      let spacedReviewDismissed = {};
 
       const UI = {
         ky: {
@@ -1211,9 +1239,10 @@
             ["c-harf", "var(--harf)", "Харф (حَرْف)", "кызматчы сөз"]
           ],
           serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
+          serverNote: `<strong>Жергиликтүү сервер эскертмеси:</strong> Сабактар <code class="en-inline">fetch()</code> аркылуу <code class="en-inline">data/modules/*.json</code> папкасынан жүктөлөт:`,
           heroTitle: "Ажуррумия матны — Окуу панели",
           modulesReady: (a, b) => `${a} / ${b} сабак даяр`,
-          heroSubtitle: (cur) => `4 баскычтуу программа · Жалпы прогресс: <strong>${cur}%</strong>`,
+          heroSubtitle: (act, cur) => `4 баскычтуу программа · Жеткиликтүү сабактар: <strong>${act}%</strong> · Жалпы прогресс: <strong>${cur}%</strong>`,
           statSessions: "📚 Бөлүмдөр:",
           statDrills: "✍️ Көнүгүүлөр:",
           statRecall: "🗣 Кайталоо:",
@@ -1231,7 +1260,6 @@
           reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
           reviewSub: (d, t) => `Мурдагы сабактардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
           hideReview: "Кайталоону жашыруу",
-          showReview: "Кайталоону ачуу",
           fromUnit: (n) => `${n}-сабактан`,
           reviewed: "Кайталанды",
           showAnswer: "Жообун көрүү",
@@ -1319,7 +1347,6 @@
           tabModels: "Иъраб үлгүсү (النموذج)",
           tabDrills: "Көнүгүүлөр (التدريبات)",
           loadErrTitle: "Сабак файлдарын (JSON) жүктөө мүмкүн болгон жок",
-          retryLoad: "Кайра жүктөө",
           loadingManifest: "Программанын мазмуну жүктөлүүдө…"
         },
         ar: {
@@ -1351,9 +1378,10 @@
             ["c-harf", "var(--harf)", "حَرْف", ""]
           ],
           serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
+          serverNote: `<strong>ملاحظة الخادم المحلي:</strong> تُحمَّل الوحدات عبر <code class="en-inline">fetch()</code> من <code class="en-inline">data/modules/*.json</code>:`,
           heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
           modulesReady: (a, b) => `${a} / ${b} وحدة جاهزة`,
-          heroSubtitle: (cur) => `منهج منظم في ٤ مراحل · التقدم الإجمالي: <strong>${cur}%</strong>`,
+          heroSubtitle: (act, cur) => `منهج منظم في ٤ مراحل · متوسط الوحدات المتاحة: <strong>${act}%</strong> · الإجمالي للمنهج: <strong>${cur}%</strong>`,
           statSessions: "📚 الجلسات:",
           statDrills: "✍️ التدريبات المتقنة:",
           statRecall: "🗣 الاستذكار المتقن:",
@@ -1371,7 +1399,6 @@
           reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
           reviewSub: (d, t) => `استذكار من الوحدات السابقة (تمت مراجعة ${d} من ${t}).`,
           hideReview: "إخفاء المراجعة",
-          showReview: "فتح المراجعة",
           fromUnit: (n) => `من الوحدة ${n}`,
           reviewed: "تمت المراجعة",
           showAnswer: "إظهار الإجابة",
@@ -1459,7 +1486,6 @@
           tabModels: "النموذج الإعرابي",
           tabDrills: "التدريبات",
           loadErrTitle: "تعذّر تحميل ملفات الوحدات (JSON)",
-          retryLoad: "إعادة التحميل",
           loadingManifest: "جارٍ تحميل فهرس المنهج…"
         }
       };
@@ -1546,16 +1572,6 @@
 
         const btn = document.getElementById("themeToggleBtn");
         if (btn) btn.textContent = theme === "dark" ? u.themeLight : u.themeDark;
-
-        const expBtn = document.getElementById("exportBtn");
-        const impBtn = document.getElementById("importBtn");
-        const rstBtn = document.getElementById("resetAllBtn");
-        if (expBtn) expBtn.textContent = u.exportBtn;
-        if (impBtn) impBtn.textContent = u.importBtn;
-        if (rstBtn) {
-          rstBtn.textContent = u.resetBtn;
-          rstBtn.title = u.resetTitle;
-        }
       }
 
       function applyTheme() {
@@ -1807,7 +1823,7 @@
 
       function renderServerBanner() {
         const isFileProto = window.location.protocol === "file:";
-        if (!isFileProto) return "";
+        if (!loadError && !isFileProto) return "";
         const u = t();
         return `
           <div class="server-banner alert">
@@ -1907,7 +1923,7 @@
                 <span class="badge">${esc(u.modulesReady(overall.loadedCount, overall.totalSlots))}</span>
               </div>
               <p class="${u.textCls} muted" style="margin:4px 0 0;font-size:0.9rem;">
-                ${u.heroSubtitle(overall.curriculumPct)}
+                ${u.heroSubtitle(overall.activePct, overall.curriculumPct)}
               </p>
               <div class="hero-stats">
                 <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone}</strong></span>
@@ -1949,8 +1965,7 @@
 
       function renderSpacedReview(mod) {
         const items = getPulledReviewItems(mod);
-        if (!items.length) return "";
-        const open = !!spacedReviewOpen[mod.id];
+        if (!items.length || spacedReviewDismissed[mod.id]) return "";
         const ms = getModState(mod.id);
         const doneCount = items.filter((it) => !!ms.reviewAck[it.key]).length;
         const u = t();
@@ -1963,9 +1978,9 @@
                 <h2 class="${u.textCls}" style="margin:6px 0 2px;font-size:1.25rem;">${esc(u.reviewHeading)}</h2>
                 <p class="${u.textCls} muted" style="margin:0;font-size:0.84rem;">${esc(u.reviewSub(doneCount, items.length))}</p>
               </div>
-              <button class="btn btn-sm" id="toggleReviewBtn" type="button" aria-expanded="${open}">${esc(open ? u.hideReview : u.showReview)}</button>
+              <button class="btn btn-sm" id="dismissReviewBtn" type="button">${esc(u.hideReview)}</button>
             </div>
-            ${open ? `<div class="stack" style="margin-top:12px;gap:10px;">
+            <div class="stack" style="margin-top:12px;gap:10px;">
               ${items.map((it) => {
                 const checked = !!ms.reviewAck[it.key];
                 return `
@@ -1985,7 +2000,7 @@
                   </div>
                 `;
               }).join("")}
-            </div>` : ""}
+            </div>
           </section>
         `;
       }
@@ -2580,8 +2595,7 @@
             ${renderServerBanner()}
             <div class="card ${u.textCls}">
               <h2 style="margin-top:0;">${esc(u.loadErrTitle)}</h2>
-              <p class="en muted">${esc(loadError)}</p>
-              <button class="btn btn-primary" id="retryLoadBtn" type="button">${esc(u.retryLoad)}</button>
+              <p class="en">${esc(loadError)}</p>
             </div>
           `;
           bindEvents();
@@ -2608,11 +2622,6 @@
       }
 
       function bindEvents() {
-        document.querySelectorAll("#appRoot .ar, #appRoot .ar-matn, #appRoot .word-chip").forEach((el) => {
-          el.lang = "ar";
-          el.dir = "rtl";
-        });
-
         const toggleLegend = document.getElementById("toggleLegendBtn");
         if (toggleLegend) {
           toggleLegend.onclick = () => {
@@ -2622,8 +2631,14 @@
           };
         }
 
-        const retryBtn = document.getElementById("retryLoadBtn");
-        if (retryBtn) retryBtn.onclick = () => window.location.reload();
+        const dismissServer = document.getElementById("dismissServerNoteBtn");
+        if (dismissServer) {
+          dismissServer.onclick = () => {
+            appState.showServerNote = false;
+            saveState();
+            render();
+          };
+        }
 
         document.querySelectorAll("[data-open-module]").forEach((el) => {
           const openMod = () => {
@@ -2670,15 +2685,15 @@
         const openRev = document.getElementById("openReviewBtn");
         if (openRev) {
           openRev.onclick = () => {
-            spacedReviewOpen[appState.activeModuleId] = true;
+            spacedReviewDismissed[appState.activeModuleId] = false;
             render();
           };
         }
 
-        const toggleRev = document.getElementById("toggleReviewBtn");
-        if (toggleRev) {
-          toggleRev.onclick = () => {
-            spacedReviewOpen[appState.activeModuleId] = !spacedReviewOpen[appState.activeModuleId];
+        const dismissRev = document.getElementById("dismissReviewBtn");
+        if (dismissRev) {
+          dismissRev.onclick = () => {
+            spacedReviewDismissed[appState.activeModuleId] = true;
             render();
           };
         }
@@ -2937,9 +2952,9 @@
           await Promise.all(
             avail.map(async (meta) => {
               const langPath = targetLang === "ky" ? `data/modules/ky/${meta.id}.json` : meta.path;
-              let res = await fetch(langPath, { cache: "no-cache" });
+              let res = await fetch(langPath, { cache: "no-store" });
               if (!res.ok && targetLang === "ky") {
-                res = await fetch(meta.path, { cache: "no-cache" });
+                res = await fetch(meta.path, { cache: "no-store" });
               }
               if (!res.ok) throw new Error(`HTTP ${res.status} loading ${langPath}`);
               const modJson = await res.json();
@@ -2978,86 +2993,13 @@
           saveState();
           applyChrome();
         };
-
-        document.getElementById("exportBtn").onclick = () => {
-          const payload = {
-            exportedAt: new Date().toISOString(),
-            schemaVersion: 1,
-            state: appState
-          };
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "ajurumiyah-progress.json";
-          a.click();
-          URL.revokeObjectURL(url);
-        };
-
-        const importInput = document.getElementById("importFileInput");
-        document.getElementById("importBtn").onclick = () => importInput.click();
-        importInput.onchange = async (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          try {
-            const parsed = JSON.parse(await file.text());
-            const importedState = parsed && parsed.state ? parsed.state : parsed;
-            if (!importedState || typeof importedState !== "object" || typeof importedState.modules !== "object") {
-              alert(t().invalidJson);
-              return;
-            }
-            appState = {
-              ...structuredClone(DEFAULT_STATE),
-              ...importedState,
-              lang: importedState.lang === "ar" ? "ar" : "ky",
-              modules: importedState.modules
-            };
-            await loadModulesForLang(appState.lang);
-            saveState();
-            render();
-          } catch (err) {
-            alert(t().importFailed + err.message);
-          } finally {
-            importInput.value = "";
-          }
-        };
-
-        const resetAllBtn = document.getElementById("resetAllBtn");
-        if (resetAllBtn) {
-          resetAllBtn.onclick = () => {
-            const ok = window.confirm(t().resetConfirm);
-            if (!ok) return;
-            const currentTheme = appState.theme;
-            const currentLang = getLang();
-            try {
-              localStorage.removeItem(STORAGE_KEY);
-            } catch (err) {
-              console.error("Failed to clear localStorage:", err);
-            }
-            if (timerState.intervalId) {
-              clearInterval(timerState.intervalId);
-            }
-            timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
-            selectedModelWord = {};
-            irabSelection = {};
-            spacedReviewOpen = {};
-            notesDrawerOpen = false;
-            appState = {
-              ...structuredClone(DEFAULT_STATE),
-              theme: currentTheme,
-              lang: currentLang
-            };
-            saveState();
-            render();
-          };
-        }
       }
 
       async function init() {
         setupGlobalControls();
         applyChrome();
         try {
-          const mRes = await fetch("data/modules/manifest.json", { cache: "no-cache" });
+          const mRes = await fetch("data/modules/manifest.json", { cache: "no-store" });
           if (!mRes.ok) throw new Error(`HTTP ${mRes.status} loading data/modules/manifest.json`);
           manifest = await mRes.json();
           await loadModulesForLang(getLang());
