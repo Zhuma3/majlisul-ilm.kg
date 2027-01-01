@@ -1,22 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ky" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكاديمية الآجرومية · Ajurumiyah Academy</title>
-  <meta name="description" content="أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
-  <link rel="canonical" href="https://majlisul-ilm.pages.dev/nahw-academy/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="عِلْم" />
-  <meta property="og:locale" content="ar" />
-  <meta property="og:url" content="https://majlisul-ilm.pages.dev/nahw-academy/" />
-  <meta property="og:title" content="أكاديمية الآجرومية" />
-  <meta property="og:description" content="أكاديمية تفاعلية لدراسة متن الآجرومية في علم النحو." />
-  <meta property="og:image" content="https://majlisul-ilm.pages.dev/assets/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="أكاديمية العلوم الشرعية والعقلية" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <title>Ажуррумия Академиясы · أكاديمية الآجرومية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -138,10 +125,74 @@
       text-align: left;
     }
 
+    .ky {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      line-height: 1.72;
+    }
+
     .en-inline {
       font-family: var(--font-en);
       direction: ltr;
       unicode-bidi: embed;
+    }
+
+    html[dir="ltr"] .btn,
+    html[dir="ltr"] .badge,
+    html[dir="ltr"] .legend-item,
+    html[dir="ltr"] .stat-pill,
+    html[dir="ltr"] .field-input,
+    html[dir="ltr"] .field-select,
+    html[dir="ltr"] .field-textarea,
+    html[dir="ltr"] .irab-formula {
+      direction: ltr;
+      text-align: left;
+    }
+
+    html[dir="ltr"] .field-input,
+    html[dir="ltr"] .field-select,
+    html[dir="ltr"] .field-textarea {
+      font-family: var(--font-en);
+      line-height: 1.55;
+    }
+
+    html[dir="ltr"] .brand-en {
+      text-align: left;
+    }
+
+    html[dir="ltr"] .kv-grid {
+      direction: ltr;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      gap: 2px;
+    }
+
+    .lang-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-switch-btn.active {
+      background: var(--accent-2);
+      color: #ffffff;
     }
 
     a {
@@ -1058,19 +1109,23 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button class="brand" id="goHomeBtn" type="button" title="العودة إلى لوحة التقدم">
+      <button class="brand" id="goHomeBtn" type="button" title="Окуу панелине кайтуу">
         <span class="brand-mark">آ</span>
         <span class="brand-title">
-          <span class="brand-ar">أكاديمية الآجرومية</span>
-          <span class="brand-en">Ajurumiyah Academy</span>
+          <span class="brand-ar" id="brandPrimary">أكاديمية الآجرومية</span>
+          <span class="brand-en" id="brandSub">Ажуррумия Академиясы · Нахв курсу</span>
         </span>
       </button>
 
       <div class="topbar-actions">
-        <button class="btn btn-sm" id="themeToggleBtn" type="button">🌙 داكن</button>
-        <button class="btn btn-sm" id="exportBtn" type="button">⬇ تصدير JSON</button>
-        <button class="btn btn-sm" id="importBtn" type="button">⬆ استيراد JSON</button>
-        <button class="btn btn-sm btn-danger-ghost" id="resetAllBtn" type="button" title="مسح التقدم والملاحظات من المتصفح">↺ تصفير التقدم</button>
+        <div class="lang-switch" role="group" aria-label="Тилди тандоо">
+          <button class="lang-switch-btn active" id="langKyBtn" data-set-lang="ky" type="button">Кыргызча</button>
+          <button class="lang-switch-btn" id="langArBtn" data-set-lang="ar" type="button">العربية</button>
+        </div>
+        <button class="btn btn-sm" id="themeToggleBtn" type="button">☀ Жарык</button>
+        <button class="btn btn-sm" id="exportBtn" type="button">⬇ Экспорт JSON</button>
+        <button class="btn btn-sm" id="importBtn" type="button">⬆ Импорт JSON</button>
+        <button class="btn btn-sm btn-danger-ghost" id="resetAllBtn" type="button" title="Прогрессти жана белгилерди тазалоо">↺ Тазалоо</button>
         <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
       </div>
     </div>
@@ -1078,7 +1133,7 @@
 
   <main class="container">
     <div id="appRoot" class="stack">
-      <div class="card ar">جارٍ تحميل وحدات أكاديمية الآجرومية…</div>
+      <div class="card ky">Ажуррумия Академиясынын сабактары жүктөлүүдө…</div>
     </div>
   </main>
 
@@ -1088,7 +1143,8 @@
 
       const DEFAULT_STATE = {
         theme: "dark",
-        showServerNote: false,
+        lang: "ky",
+        showServerNote: true,
         showLegend: true,
         activeView: "dashboard",
         activeModuleId: "m01",
@@ -1097,14 +1153,305 @@
       };
 
       let appState = loadState();
+      if (appState.lang !== "ar" && appState.lang !== "ky") appState.lang = "ky";
       let manifest = null;
-      const loadedModules = new Map();
+      const loadedModulesByLang = { ky: new Map(), ar: new Map() };
+      let loadedModules = loadedModulesByLang[appState.lang];
       let loadError = null;
       let selectedModelWord = {};
       let irabSelection = {};
       let timerState = { running: false, secondsLeft: 45 * 60, intervalId: null, sessionLabel: "" };
       let notesDrawerOpen = false;
       let spacedReviewDismissed = {};
+
+      const UI = {
+        ky: {
+          dir: "ltr",
+          textCls: "ky",
+          pageTitle: "Ажуррумия Академиясы · أكاديمية الآجرومية",
+          brandPrimary: "أكاديمية الآجرومية",
+          brandSub: "Ажуррумия Академиясы · Нахв курсу",
+          goHomeTitle: "Окуу панелине кайтуу",
+          themeLight: "☀ Жарык",
+          themeDark: "🌙 Караңгы",
+          exportBtn: "⬇ Экспорт JSON",
+          importBtn: "⬆ Импорт JSON",
+          resetBtn: "↺ Тазалоо",
+          resetTitle: "Браузердеги бардык прогрессти жана белгилерди тазалоо",
+          resetConfirm: "Браузерде сакталган бардык прогрессти, жоопторду жана белгилерди өчүрүүнү каалайсызбы?\nБул аракетти артка кайтаруу мүмкүн эмес (алгач JSON экспорттоп алсаңыз болот).",
+          invalidJson: "JSON файлынын түзүлүшү туура эмес.",
+          importFailed: "JSON импорттоо ишке ашкан жок: ",
+          legendTitle: "Иъраб жана сөз түркүмдөрүнүн түс белгилери",
+          hide: "Жашыруу",
+          show: "Көрсөтүү",
+          legendItems: [
+            ["c-raf", "var(--raf)", "Рафъ (الرَّفْعُ)", "фаил / мубтада / хабар"],
+            ["c-nasb", "var(--nasb)", "Насб (النَّصْبُ)", "мафъул бихи / мансуб"],
+            ["c-khafd", "var(--khafd)", "Хафд (الْخَفْضُ)", "мажрур / мудаф илайхи"],
+            ["c-jazm", "var(--jazm)", "Жазм (الْجَزْمُ)", "жазм абалындагы этиш"],
+            ["c-ism", "var(--ism)", "Исм (اِسْم)", "зат атооч / атооч"],
+            ["c-fil", "var(--fil)", "Фиъл (فِعْل)", "этиш"],
+            ["c-harf", "var(--harf)", "Харф (حَرْف)", "кызматчы сөз"]
+          ],
+          serverAlert: `<strong><code class="en-inline">fetch()</code> үчүн жергиликтүү сервер керек:</strong> Файлды <code class="en-inline">file://</code> аркылуу ачуу сабактарды жүктөөгө тоскоол болот. Буйрук:`,
+          serverNote: `<strong>Жергиликтүү сервер эскертмеси:</strong> Сабактар <code class="en-inline">fetch()</code> аркылуу <code class="en-inline">data/modules/*.json</code> папкасынан жүктөлөт:`,
+          heroTitle: "Ажуррумия матны — Окуу панели",
+          modulesReady: (a, b) => `${a} / ${b} сабак даяр`,
+          heroSubtitle: (act, cur) => `4 баскычтуу программа · Жеткиликтүү сабактар: <strong>${act}%</strong> · Жалпы прогресс: <strong>${cur}%</strong>`,
+          statSessions: "📚 Бөлүмдөр:",
+          statDrills: "✍️ Көнүгүүлөр:",
+          statRecall: "🗣 Кайталоо:",
+          openModuleBtn: (n) => `${n}-сабакты ачуу →`,
+          phaseLabel: (n, t) => `${n}-баскыч: ${t}`,
+          unitLabel: (n) => `${n}-сабак`,
+          lockedBadge: (n) => `${n}-сабак · 🔒 Жабык`,
+          notAvail: "Азырынча жеткиликсиз",
+          sessionsShort: "3 × 45 мүн",
+          reviewShort: (rng) => `↻ Кайталоо: ${rng}`,
+          sessionsDoneTitle: "Аяктаган бөлүмдөр",
+          sessionsCount: (d, t) => `${d}/${t} бөлүм`,
+          drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} көнүгүү · ${rd}/${rt} кайталоо`,
+          reviewHeaderBadge: (rng) => `↻ Мурдагыларды кайталоо · ${rng}`,
+          reviewHeading: "САБАККА ЧЕЙИНКИ КАЙТАЛОО",
+          reviewSub: (d, t) => `Мурдагы сабактардан оозеки кайталоо (${t} суроонун ${d} аяктады).`,
+          hideReview: "Кайталоону жашыруу",
+          fromUnit: (n) => `${n}-сабактан`,
+          reviewed: "Кайталанды",
+          showAnswer: "Жообун көрүү",
+          matnHeading: "Матндын тексти (نَصُّ الْمَتْنِ)",
+          matnBadge: "Толук харакаттуу арабча матн",
+          restatementHeading: "ЭРЕЖЕНИН ТҮШҮНДҮРМӨСҮ",
+          conditionsHeading: "Шарттар жана эрежелер",
+          governorHeading: "Амил (Башкаруучу сөз · الْعَامِلُ)",
+          governorPresent: "Сөзгө таасир этүүчү амил",
+          governorNone: "Амил жок (сөз түркүмдөрүн бөлүү)",
+          governorEmptyText: "Бул бөлүмдө амил жок — амилдерди өтүүдөн мурун каламды жана сөз түркүмдөрүн таанып алууга арналган.",
+          recallHeading: "Оозеки кайталоо (الِاسْتِذْكَارُ)",
+          recallProgress: (d, t) => `${t} суроодон ${d} өздөштүрүлдү`,
+          qPrefix: (i) => `С${i}:`,
+          mastered: "Өздөштүрдүм",
+          modelBadge: (i) => `Үлгү ${i} · Иърабын көрүү үчүн сөздү басыңыз`,
+          showAllWords: "Бардык сөздөрдү көрүү",
+          showingAllWords: (n) => `Бардык сөздөр көрсөтүлүүдө (${n})`,
+          uninflected: "Өзгөрбөс (مَبْنِيّ)",
+          kvProof: "Далил:",
+          kvRole: "Кызматы:",
+          kvCase: "Абалы:",
+          kvSign: "Белгиси:",
+          kvReason: "Себеби:",
+          notesHeading: "Пайдалар жана эскертүүлөр",
+          classifyBadge: "Сөз түркүмүн аныктоо",
+          irabBadge: "Иъраб көнүгүүсү",
+          explainBadge: "Түшүндүрүү көнүгүүсү",
+          doneBadge: "✓ Аткарылды",
+          inProgressBadge: "Аткарылууда",
+          selfGradeBadge: "Өзүн-өзү текшерүү",
+          masteredBadge: "✓ Өздөштүрүлдү",
+          step1Badge: "1-кадам: Алды сызылган сөздү басыңыз",
+          step2Badge: "2-кадам: Иъраб талааларын тандаңыз",
+          chooseProof: "Далилди тандаңыз…",
+          legacySavedPrefix: "Мурда сакталган жооп: ",
+          legacyNotice: "Бул жооп мурунку тилде/версияда сакталган; жогорудан жаңы жоопту тандаңыз же «Кайра баштоо» баскычын басыңыз.",
+          typeLabel: "Түрү:",
+          proofLabel: "Далил:",
+          correctText: "✓ Туура",
+          wrongRightIs: (v) => `✗ Туурасы: ${v}`,
+          proofAfterCheck: "Үлгү далил текшерүүдөн кийин көрүнөт",
+          checkAnswers: "Жоопторду текшерүү",
+          resetDrill: "Кайра баштоо",
+          clickTargetHint: (tok) => `Иърабды баштоо үчүн алды сызылган сөздү (<span class="ar" style="font-size:1.1rem;font-weight:700;">${esc(tok)}</span>) басыңыз.`,
+          openIrabHint: "Иъраб талааларын ачуу үчүн жогорудагы алды сызылган сөздү басыңыз.",
+          fieldCase: "Иъраб абалы *",
+          chooseCase: "Абалды тандаңыз…",
+          fieldSign: "Белгиси *",
+          chooseSign: "Белгини тандаңыз…",
+          fieldRole: "Сүйлөмдөгү кызматы",
+          chooseRole: "Кызматын тандаңыз…",
+          rolePlaceholder: "Мисалы: Фаил (ээ), Мафъул бихи, Мудариъ этиш",
+          fieldReason: "Себеби",
+          chooseReason: "Себебин тандаңыз…",
+          reasonPlaceholder: "Мисалы: Жекелик сандагы исм, Эркек тектүү көптүк",
+          checkIrab: "Иърабды текшерүү",
+          irabAllOk: "✓ Бардык иъраб талаалары туура!",
+          irabCoreOk: "✓ Абалы жана белгиси туура!",
+          irabErr: "✗ Төмөндөгү үлгү жооп боюнча каталарды текшериңиз.",
+          yourPick: (v) => `(Сиздин тандоо: ${v})`,
+          explainPlaceholder: "Үлгү жоопту ачардан мурун өз жообуңузду жазып көрүңүз…",
+          revealShown: "Үлгү жооп ачык",
+          revealBtn: "Үлгү жоопту көрүү",
+          modelAnswerTitle: "Үлгү жооп",
+          gradePass: "Өздөштүрдүм ✓",
+          gradeRetry: "Кайра кайталоо ↺",
+          unsupportedDrill: "Колдоого алынбаган көнүгүү түрү: ",
+          backDash: "← Окуу панелине",
+          reviewBtn: (n) => `↻ Кайталоо (${n})`,
+          notesBtn: "📝 Сабак белгилери",
+          moduleMetaLine: (ph, num, ky) => `${ph}-баскыч · ${num}-сабак · ${ky}`,
+          notesTitle: (num) => `Сабак белгилери (${num}-сабак)`,
+          notesAutoSave: "Браузерде автоматтык сакталат",
+          notesPlaceholder: "Бул сабак боюнча өз белгилериңизди, суроолоруңузду же устаздын пайдаларын жазыңыз…",
+          sessionsPlanTitle: "Сабак планы (3 × 45 мүнөт)",
+          sessionsPlanBadge: (d, t) => `${d} / ${t} бөлүм аяктады`,
+          sessionRowTitle: (i, m) => `${i}-бөлүм · ${m} мүнөт`,
+          timerLabel: "Көңүл топтоо таймери (45 мүнөт):",
+          timerPause: "⏸ Тыныгуу",
+          timerStart: "▶ 45 мүнөттү баштоо",
+          timerReset: "↺ Кайра баштоо",
+          tabsAria: "Сабактын бөлүмдөрү",
+          tabRule: "Эреже (القاعدة)",
+          tabModels: "Иъраб үлгүсү (النموذج)",
+          tabDrills: "Көнүгүүлөр (التدريبات)",
+          loadErrTitle: "Сабак файлдарын (JSON) жүктөө мүмкүн болгон жок",
+          loadingManifest: "Программанын мазмуну жүктөлүүдө…"
+        },
+        ar: {
+          dir: "rtl",
+          textCls: "ar",
+          pageTitle: "أكاديمية الآجرومية · دورة النحو",
+          brandPrimary: "أكاديمية الآجرومية",
+          brandSub: "دَوْرَةُ النَّحْوِ · مَتْنُ الْآجُرُّومِيَّةِ",
+          goHomeTitle: "العودة إلى لوحة التقدم",
+          themeLight: "☀ فاتح",
+          themeDark: "🌙 داكن",
+          exportBtn: "⬇ تصدير JSON",
+          importBtn: "⬆ استيراد JSON",
+          resetBtn: "↺ تصفير التقدم",
+          resetTitle: "مسح التقدم والملاحظات من المتصفح",
+          resetConfirm: "هل تريد تصفير جميع بيانات التقدم والإجابات المحفوظة والملاحظات من المتصفح؟\nلا يمكن التراجع عن هذه الخطوة (يمكنك تصدير نسخة JSON أولًا).",
+          invalidJson: "بنية ملف JSON غير صالحة.",
+          importFailed: "فشل استيراد ملف JSON: ",
+          legendTitle: "دليل ألوان الإعراب والأقسام",
+          hide: "إخفاء",
+          show: "إظهار",
+          legendItems: [
+            ["c-raf", "var(--raf)", "الرَّفْعُ", "فاعل / مبتدأ / خبر"],
+            ["c-nasb", "var(--nasb)", "النَّصْبُ", "مفعول به / منصوب"],
+            ["c-khafd", "var(--khafd)", "الْخَفْضُ", "مجرور / مضاف إليه"],
+            ["c-jazm", "var(--jazm)", "الْجَزْمُ", "مضارع مجزوم"],
+            ["c-ism", "var(--ism)", "اِسْم", ""],
+            ["c-fil", "var(--fil)", "فِعْل", ""],
+            ["c-harf", "var(--harf)", "حَرْف", ""]
+          ],
+          serverAlert: `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`,
+          serverNote: `<strong>ملاحظة الخادم المحلي:</strong> تُحمَّل الوحدات عبر <code class="en-inline">fetch()</code> من <code class="en-inline">data/modules/*.json</code>:`,
+          heroTitle: "مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ",
+          modulesReady: (a, b) => `${a} / ${b} وحدة جاهزة`,
+          heroSubtitle: (act, cur) => `منهج منظم في ٤ مراحل · متوسط الوحدات المتاحة: <strong>${act}%</strong> · الإجمالي للمنهج: <strong>${cur}%</strong>`,
+          statSessions: "📚 الجلسات:",
+          statDrills: "✍️ التدريبات المتقنة:",
+          statRecall: "🗣 الاستذكار المتقن:",
+          openModuleBtn: (n) => `فتح الوحدة ${n} ←`,
+          phaseLabel: (n, t) => `المرحلة ${n}: ${t}`,
+          unitLabel: (n) => `الوحدة ${n}`,
+          lockedBadge: (n) => `الوحدة ${n} · 🔒 مقفلة`,
+          notAvail: "غير متاحة بعد",
+          sessionsShort: "٣ × ٤٥ د",
+          reviewShort: (rng) => `↻ مراجعة: ${rng}`,
+          sessionsDoneTitle: "الجلسات المكتملة",
+          sessionsCount: (d, t) => `${d}/${t} جلسات`,
+          drillsRecallCount: (dd, dt, rd, rt) => `${dd}/${dt} تدريبات · ${rd}/${rt} استذكار`,
+          reviewHeaderBadge: (rng) => `↻ مراجعة تراكمية · من: ${rng}`,
+          reviewHeading: "مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ",
+          reviewSub: (d, t) => `استذكار من الوحدات السابقة (تمت مراجعة ${d} من ${t}).`,
+          hideReview: "إخفاء المراجعة",
+          fromUnit: (n) => `من الوحدة ${n}`,
+          reviewed: "تمت المراجعة",
+          showAnswer: "إظهار الإجابة",
+          matnHeading: "نَصُّ الْمَتْنِ",
+          matnBadge: "المتن مشكولًا بالكامل",
+          restatementHeading: "خُلَاصَةُ الْقَاعِدَةِ",
+          conditionsHeading: "الشُّرُوطُ وَالضَّوَابِطُ",
+          governorHeading: "الْعَامِلُ",
+          governorPresent: "عامل ظاهر أو معنوي",
+          governorNone: "لا عامل (تقسيم الكلمة)",
+          governorEmptyText: "لا يوجد عامل هنا — هذه الوحدة تؤسس لتقسيم الكلام والكلمة قبل دراسة العوامل.",
+          recallHeading: "الِاسْتِذْكَارُ الشَّفَوِيُّ",
+          recallProgress: (d, t) => `تم إتقان ${d} من ${t}`,
+          qPrefix: (i) => `س${i}:`,
+          mastered: "مُتْقَن",
+          modelBadge: (i) => `النموذج ${i} · اضغط على الكلمة لعرض إعرابها`,
+          showAllWords: "عرض جميع الكلمات",
+          showingAllWords: (n) => `عرض جميع الكلمات (${n})`,
+          uninflected: "مَبْنِيّ / غَيْرُ مُعْرَبٍ",
+          kvProof: "الدليل:",
+          kvRole: "الموقع:",
+          kvCase: "الحالة:",
+          kvSign: "العلامة:",
+          kvReason: "السبب:",
+          notesHeading: "فوائد وتنبيهات",
+          classifyBadge: "تدريب التصنيف",
+          irabBadge: "تدريب الإعراب",
+          explainBadge: "تدريب التعليل والشرح",
+          doneBadge: "✓ مكتمل",
+          inProgressBadge: "قيد الحل",
+          selfGradeBadge: "تقييم ذاتي",
+          masteredBadge: "✓ مُتْقَن",
+          step1Badge: "الخطوة ١: اضغط الكلمة المسطَّرة",
+          step2Badge: "الخطوة ٢: اختر الإعراب",
+          chooseProof: "اختر الدليل…",
+          legacySavedPrefix: "إجابة محفوظة سابقة: ",
+          legacyNotice: "توجد إجابة محفوظة من نسخة/لغة سابقة؛ يمكنك اختيار الإجابة الجديدة أعلاه أو الضغط على «إعادة ضبط».",
+          typeLabel: "النوع:",
+          proofLabel: "الدليل:",
+          correctText: "✓ صحيح",
+          wrongRightIs: (v) => `✗ الصواب: ${v}`,
+          proofAfterCheck: "يظهر الدليل النموذجي بعد التحقق",
+          checkAnswers: "تحقق من الإجابات",
+          resetDrill: "إعادة ضبط",
+          clickTargetHint: (tok) => `اختر الكلمة التي تحتها خط (<span class="ar" style="font-size:1.1rem;font-weight:700;">${esc(tok)}</span>) للبدء في الإعراب.`,
+          openIrabHint: "اضغط على الكلمة المسطَّرة أعلاه لفتح حقول الإعراب.",
+          fieldCase: "الحالة الإعرابية *",
+          chooseCase: "اختر الحالة…",
+          fieldSign: "العلامة *",
+          chooseSign: "اختر العلامة…",
+          fieldRole: "الموقع الإعرابي",
+          chooseRole: "اختر الموقع الإعرابي…",
+          rolePlaceholder: "مثال: فاعل، مفعول به، فعل مضارع",
+          fieldReason: "السبب",
+          chooseReason: "اختر السبب…",
+          reasonPlaceholder: "مثال: اسم مفرد، جمع مذكر سالم",
+          checkIrab: "تحقق من الإعراب",
+          irabAllOk: "✓ جميع حقول الإعراب صحيحة!",
+          irabCoreOk: "✓ الحالة والعلامة صحيحتان!",
+          irabErr: "✗ راجع الحقول المحددة وفق المفتاح النموذجي أدناه.",
+          yourPick: (v) => `(اختيارك: ${v})`,
+          explainPlaceholder: "اكتب إجابتك هنا قبل إظهار الإجابة النموذجية…",
+          revealShown: "الإجابة النموذجية ظاهرة",
+          revealBtn: "إظهار الإجابة النموذجية",
+          modelAnswerTitle: "الإجابة النموذجية",
+          gradePass: "أَتْقَنْتُهُ ✓",
+          gradeRetry: "مراجعة مجدداً ↺",
+          unsupportedDrill: "نوع تدريب غير مدعوم: ",
+          backDash: "→ لوحة التقدم",
+          reviewBtn: (n) => `↻ مراجعة تراكمية (${n})`,
+          notesBtn: "📝 ملاحظات الدرس",
+          moduleMetaLine: (ph, num, ky) => `المرحلة ${ph} · الوحدة ${num}`,
+          notesTitle: (num) => `مُلَاحَظَاتُ الدَّرْسِ (الوحدة ${num})`,
+          notesAutoSave: "تُحفظ تلقائيًا في المتصفح",
+          notesPlaceholder: "اكتب ملاحظاتك أو أسئلتك أو فوائد الشيخ لهذه الوحدة…",
+          sessionsPlanTitle: "خُطَّةُ الْجَلَسَاتِ (٣ × ٤٥ دقيقة)",
+          sessionsPlanBadge: (d, t) => `${d} / ${t} جلسات مكتملة`,
+          sessionRowTitle: (i, m) => `الجلسة ${i} · ${m} دقيقة`,
+          timerLabel: "مؤقت التركيز (٤٥ دقيقة):",
+          timerPause: "⏸ إيقاف مؤقت",
+          timerStart: "▶ ابدأ ٤٥ دقيقة",
+          timerReset: "↺ إعادة ضبط",
+          tabsAria: "أقسام الوحدة",
+          tabRule: "القاعدة",
+          tabModels: "النموذج الإعرابي",
+          tabDrills: "التدريبات",
+          loadErrTitle: "تعذّر تحميل ملفات الوحدات (JSON)",
+          loadingManifest: "جارٍ تحميل فهرس المنهج…"
+        }
+      };
+
+      function getLang() {
+        return appState.lang === "ar" ? "ar" : "ky";
+      }
+
+      function t() {
+        return UI[getLang()];
+      }
 
       function loadState() {
         try {
@@ -1157,13 +1504,43 @@
           .replace(/'/g, "&#39;");
       }
 
-      function applyTheme() {
+      function applyChrome() {
         const theme = appState.theme === "light" ? "light" : "dark";
+        const lang = getLang();
+        const u = t();
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", u.dir);
+        document.title = u.pageTitle;
+
+        const bp = document.getElementById("brandPrimary");
+        const bs = document.getElementById("brandSub");
+        const gh = document.getElementById("goHomeBtn");
+        if (bp) bp.textContent = u.brandPrimary;
+        if (bs) bs.textContent = u.brandSub;
+        if (gh) gh.title = u.goHomeTitle;
+
+        const kyBtn = document.getElementById("langKyBtn");
+        const arBtn = document.getElementById("langArBtn");
+        if (kyBtn) kyBtn.classList.toggle("active", lang === "ky");
+        if (arBtn) arBtn.classList.toggle("active", lang === "ar");
+
         const btn = document.getElementById("themeToggleBtn");
-        if (btn) {
-          btn.textContent = theme === "dark" ? "☀ فاتح" : "🌙 داكن";
+        if (btn) btn.textContent = theme === "dark" ? u.themeLight : u.themeDark;
+
+        const expBtn = document.getElementById("exportBtn");
+        const impBtn = document.getElementById("importBtn");
+        const rstBtn = document.getElementById("resetAllBtn");
+        if (expBtn) expBtn.textContent = u.exportBtn;
+        if (impBtn) impBtn.textContent = u.importBtn;
+        if (rstBtn) {
+          rstBtn.textContent = u.resetBtn;
+          rstBtn.title = u.resetTitle;
         }
+      }
+
+      function applyTheme() {
+        applyChrome();
       }
 
       const AR_LABELS = {
@@ -1183,6 +1560,25 @@
         "ya'": "الْيَاءُ",
         "nun": "النُّونُ",
         "hadhf": "الْحَذْفُ"
+      };
+
+      const KY_LABELS = {
+        "ism": "Исм (اِسْم)",
+        "fi'l": "Фиъл (فِعْل)",
+        "harf": "Харф (حَرْف)",
+        "raf'": "Рафъ (الرَّفْعُ)",
+        "nasb": "Насб (النَّصْبُ)",
+        "khafd": "Хафд / Жарр (الْخَفْضُ)",
+        "jazm": "Жазм (الْجَزْمُ)",
+        "damma": "Дамма (الضَّمَّةُ)",
+        "fatha": "Фатха (الْفَتْحَةُ)",
+        "kasra": "Касра (الْكَسْرَةُ)",
+        "sukun": "Сукун (السُّكُونُ)",
+        "waw": "Вав (الْوَاوُ)",
+        "alif": "Алиф (الْأَلِفُ)",
+        "ya'": "Я (الْيَاءُ)",
+        "nun": "Нун (النُّونُ)",
+        "hadhf": "Хазф / түшүрүү (الْحَذْفُ)"
       };
 
       const LEGACY_ROLE_AR = {
@@ -1215,8 +1611,41 @@
         "verb": "فِعْلٌ"
       };
 
+      const LEGACY_ROLE_KY = {
+        "fa'il": "Фаил (ээ · فَاعِلٌ)",
+        "na'ib al-fa'il": "Наиб фаил (نَائِبُ الْفَاعِلِ)",
+        "maf'ul bihi": "Мафъул бихи (مَفْعُولٌ بِهِ)",
+        "maf'ul mutlaq": "Мафъул мутлак (مَفْعُولٌ مُطْلَقٌ)",
+        "maf'ul min ajlihi": "Мафъул мин ажлихи (مَفْعُولٌ مِنْ أَجْلِهِ)",
+        "maf'ul ma'ahu": "Мафъул мааху (مَفْعُولٌ مَعَهُ)",
+        "zarf zaman": "Мезгил бышыктооч (ظَرْفُ زَمَانٍ)",
+        "zarf makan": "Орун бышыктооч (ظَرْفُ مَكَانٍ)",
+        "mubtada'": "Мубтада (مُبْتَدَأٌ)",
+        "khabar": "Хабар (خَبَرٌ)",
+        "ism kana": "Кананын исми (اسْمُ كَانَ)",
+        "khabar kana": "Кананын хабары (خَبَرُ كَانَ)",
+        "ism inna": "Иннанын исми (اسْمُ إِنَّ)",
+        "khabar inna": "Иннанын хабары (خَبَرُ إِنَّ)",
+        "hal": "Хал (حَالٌ)",
+        "tamyiz": "Тамйиз (تَمْيِيزٌ)",
+        "mustathna": "Мустасна (مُسْتَثْنًى)",
+        "ism la": "«Ла» исми (اسْمُ لَا)",
+        "munada": "Мунада (مُنَادًى)",
+        "majrur": "Мажрур (مَجْرُورٌ)",
+        "mudaf ilayhi": "Мудаф илайхи (مُضَافٌ إِلَيْهِ)",
+        "na't": "Наът (نَعْتٌ)",
+        "ma'tuf": "Маътуф (مَعْطُوفٌ)",
+        "tawkid": "Таукид (تَوْكِيدٌ)",
+        "badal": "Бадал (بَدَلٌ)",
+        "fi'l mudari'": "Мудариъ этиш (فِعْلٌ مُضَارِعٌ)",
+        "verb": "Этиш (فِعْلٌ)"
+      };
+
       function arLabel(val) {
         if (!val) return "—";
+        if (getLang() === "ky") {
+          return KY_LABELS[val] || LEGACY_ROLE_KY[val] || val;
+        }
         return AR_LABELS[val] || LEGACY_ROLE_AR[val] || val;
       }
 
@@ -1231,19 +1660,24 @@
           })
           .filter((n) => n !== null)
           .sort((a, b) => a - b);
-        if (!nums.length) return pullFrom.join("، ");
-        if (nums.length === 1) return `الوحدة ${nums[0]}`;
+        const isKy = getLang() === "ky";
+        if (!nums.length) return pullFrom.join(isKy ? ", " : "، ");
+        if (nums.length === 1) return isKy ? `${nums[0]}-сабак` : `الوحدة ${nums[0]}`;
         const isContiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
-        if (isContiguous) return `الوحدات ${nums[0]}–${nums[nums.length - 1]}`;
-        return `الوحدات ${nums.join("، ")}`;
+        if (isContiguous) return isKy ? `${nums[0]}–${nums[nums.length - 1]}-сабактар` : `الوحدات ${nums[0]}–${nums[nums.length - 1]}`;
+        return isKy ? `${nums.join(", ")}-сабактар` : `الوحدات ${nums.join("، ")}`;
       }
 
       function isArText(str) {
-        return /[\u0600-\u06FF]/.test(String(str || ""));
+        const s = String(str || "");
+        const hasAr = /[\u0600-\u06FF]/.test(s);
+        const hasCyr = /[\u0400-\u04FF]/.test(s);
+        return hasAr && !hasCyr;
       }
 
       function textDirClass(str) {
-        return isArText(str) ? "ar" : "en";
+        if (isArText(str)) return "ar";
+        return getLang() === "ky" ? "ky" : "en";
       }
 
       function getCaseClass(caseVal) {
@@ -1332,23 +1766,20 @@
 
       function renderLegend() {
         const open = appState.showLegend !== false;
+        const u = t();
         return `
           <section class="legend-card">
             <div class="legend-header" id="toggleLegendBtn">
               <div>
-                <span class="ar" style="font-weight:700;font-size:1rem;">دليل ألوان الإعراب والأقسام</span>
+                <span class="${u.textCls}" style="font-weight:700;font-size:1rem;">${esc(u.legendTitle)}</span>
               </div>
-              <span class="btn btn-sm">${open ? "إخفاء" : "إظهار"}</span>
+              <span class="btn btn-sm">${open ? u.hide : u.show}</span>
             </div>
             ${open ? `
               <div class="legend-grid">
-                <span class="legend-item c-raf"><span class="dot" style="background:var(--raf)"></span><span><strong>الرَّفْعُ</strong> · فاعل / مبتدأ / خبر</span></span>
-                <span class="legend-item c-nasb"><span class="dot" style="background:var(--nasb)"></span><span><strong>النَّصْبُ</strong> · مفعول به / منصوب</span></span>
-                <span class="legend-item c-khafd"><span class="dot" style="background:var(--khafd)"></span><span><strong>الْخَفْضُ</strong> · مجرور / مضاف إليه</span></span>
-                <span class="legend-item c-jazm"><span class="dot" style="background:var(--jazm)"></span><span><strong>الْجَزْمُ</strong> · مضارع مجزوم</span></span>
-                <span class="legend-item c-ism"><span class="dot" style="background:var(--ism)"></span><span><strong>اِسْم</strong></span></span>
-                <span class="legend-item c-fil"><span class="dot" style="background:var(--fil)"></span><span><strong>فِعْل</strong></span></span>
-                <span class="legend-item c-harf"><span class="dot" style="background:var(--harf)"></span><span><strong>حَرْف</strong></span></span>
+                ${u.legendItems.map(([cls, color, title, desc]) => `
+                  <span class="legend-item ${cls}"><span class="dot" style="background:${color}"></span><span><strong>${title}</strong>${desc ? ` · ${desc}` : ""}</span></span>
+                `).join("")}
               </div>
             ` : ""}
           </section>
@@ -1359,20 +1790,21 @@
         const isFileProto = window.location.protocol === "file:";
         if (!loadError && !appState.showServerNote && !isFileProto) return "";
         const isAlert = Boolean(loadError || isFileProto);
+        const u = t();
         return `
           <div class="server-banner ${isAlert ? "alert" : ""}">
-            <div class="ar" style="flex:1;min-width:240px;">
-              ${isAlert
-                ? `<strong>مطلوب خادم محلي لـ <code class="en-inline">fetch()</code>:</strong> فتح الملف عبر <code class="en-inline">file://</code> يمنع تحميل الوحدات. شغّل:`
-                : `<strong>ملاحظة الخادم المحلي:</strong> تُحمَّل الوحدات عبر <code class="en-inline">fetch()</code> من <code class="en-inline">data/modules/*.json</code>:`}
+            <div class="${u.textCls}" style="flex:1;min-width:240px;">
+              ${isAlert ? u.serverAlert : u.serverNote}
               <span class="code-chip" style="margin-inline-start:6px;">python3 -m http.server 8000</span>
             </div>
-            ${!isAlert ? `<button class="btn btn-sm" id="dismissServerNoteBtn" type="button">إخفاء</button>` : ""}
+            ${!isAlert ? `<button class="btn btn-sm" id="dismissServerNoteBtn" type="button">${esc(u.hide)}</button>` : ""}
           </div>
         `;
       }
 
       function renderDashboard() {
+        const u = t();
+        const isKy = getLang() === "ky";
         const overall = calcOverallProgress();
         const activeMeta = manifest.modules.find((m) => m.id === appState.activeModuleId && loadedModules.has(m.id))
           || manifest.modules.find((m) => loadedModules.has(m.id));
@@ -1383,20 +1815,21 @@
             .map((meta) => {
               const mod = loadedModules.get(meta.id);
               const isAvailable = meta.available && Boolean(mod);
+              const subTitle = (meta.title && meta.title.ky) || "";
               if (!isAvailable) {
                 return `
                   <article class="module-card locked" aria-disabled="true">
                     <div class="module-card-top">
                       <div>
-                        <span class="badge">الوحدة ${meta.number} · 🔒 مقفلة</span>
+                        <span class="badge">${esc(u.lockedBadge(meta.number))}</span>
                         <h3 class="ar" style="margin:8px 0 2px;font-size:1.18rem;">${esc(meta.title.ar)}</h3>
-                        <p class="en muted" style="margin:0;font-size:0.78rem;">${esc(meta.title.en)}</p>
+                        ${isKy && subTitle ? `<p class="ky muted" style="margin:0;font-size:0.82rem;">${esc(subTitle)}</p>` : ""}
                       </div>
                       ${renderRing(0, 52, 5)}
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;" class="muted">
-                      <span class="ar">غير متاحة بعد</span>
-                      <span class="ar">٣ × ٤٥ د</span>
+                      <span class="${u.textCls}">${esc(u.notAvail)}</span>
+                      <span class="${u.textCls}">${esc(u.sessionsShort)}</span>
                     </div>
                   </article>
                 `;
@@ -1408,37 +1841,39 @@
                 `<span class="session-dot ${ms.sessions[s.id] ? "done" : ""}" title="${esc(s.label)}"></span>`
               ).join("");
               const pullFrom = (mod.review && mod.review.pullFrom) || [];
+              const cardKyTitle = (mod.title && mod.title.ky) || subTitle;
 
               return `
                 <article class="module-card active" data-open-module="${esc(mod.id)}" tabindex="0" role="button">
                   <div class="module-card-top">
                     <div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                        <span class="badge c-ism">الوحدة ${mod.number}</span>
-                        ${pullFrom.length ? `<span class="badge">↻ مراجعة: ${esc(formatReviewRange(pullFrom))}</span>` : ""}
+                        <span class="badge c-ism">${esc(u.unitLabel(mod.number))}</span>
+                        ${pullFrom.length ? `<span class="badge">${esc(u.reviewShort(formatReviewRange(pullFrom)))}</span>` : ""}
                       </div>
                       <h3 class="ar" style="margin:8px 0 2px;font-size:1.25rem;">${esc(mod.title.ar)}</h3>
-                      <p class="en muted" style="margin:0;font-size:0.78rem;">${esc(mod.title.en)}</p>
+                      ${isKy && cardKyTitle ? `<p class="ky muted" style="margin:0;font-size:0.83rem;">${esc(cardKyTitle)}</p>` : ""}
                     </div>
                     ${renderRing(prog.pct, 56, 5)}
                   </div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <div class="session-dots" title="الجلسات المكتملة">
+                    <div class="session-dots" title="${esc(u.sessionsDoneTitle)}">
                       ${dots}
-                      <span class="muted ar" style="font-size:0.78rem;margin-inline-start:4px;">${prog.sessionsDone}/${(mod.sessions || []).length} جلسات</span>
+                      <span class="muted ${u.textCls}" style="font-size:0.78rem;margin-inline-start:4px;">${esc(u.sessionsCount(prog.sessionsDone, (mod.sessions || []).length))}</span>
                     </div>
-                    <span class="muted ar" style="font-size:0.78rem;">${prog.drillsDone}/${(mod.tabs.drills || []).length} تدريبات · ${prog.recallDone}/${(mod.recall || []).length} استذكار</span>
+                    <span class="muted ${u.textCls}" style="font-size:0.78rem;">${esc(u.drillsRecallCount(prog.drillsDone, (mod.tabs.drills || []).length, prog.recallDone, (mod.recall || []).length))}</span>
                   </div>
                 </article>
               `;
             })
             .join("");
 
+          const phaseMain = isKy ? (phase.title.ky || phase.title.ar) : phase.title.ar;
           return `
             <section class="phase-block">
               <div class="phase-header">
-                <h2 class="ar" style="margin:0;font-size:1.28rem;">المرحلة ${phase.phase}: ${esc(phase.title.ar)}</h2>
-                <span class="en muted" style="font-size:0.8rem;">Phase ${phase.phase} · ${esc(phase.title.en)}</span>
+                <h2 class="${u.textCls}" style="margin:0;font-size:1.24rem;">${esc(u.phaseLabel(phase.phase, phaseMain))}</h2>
+                ${isKy ? `<span class="ar muted" style="font-size:0.95rem;">${esc(phase.title.ar)}</span>` : ""}
               </div>
               <div class="phase-grid">${cards}</div>
             </section>
@@ -1451,21 +1886,21 @@
             ${renderRing(overall.curriculumPct, 86, 7)}
             <div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <h1 class="ar" style="margin:0;font-size:1.65rem;">مَتْنُ الْآجُرُّومِيَّةِ — لَوْحَةُ التَّقَدُّمِ</h1>
-                <span class="badge">${overall.loadedCount} / ${overall.totalSlots} وحدة جاهزة</span>
+                <h1 class="${u.textCls}" style="margin:0;font-size:1.6rem;">${esc(u.heroTitle)}</h1>
+                <span class="badge">${esc(u.modulesReady(overall.loadedCount, overall.totalSlots))}</span>
               </div>
-              <p class="ar muted" style="margin:4px 0 0;font-size:0.9rem;">
-                منهج منظم في ٤ مراحل · متوسط الوحدات المتاحة: <strong>${overall.activePct}%</strong> · الإجمالي للمنهج: <strong>${overall.curriculumPct}%</strong>
+              <p class="${u.textCls} muted" style="margin:4px 0 0;font-size:0.9rem;">
+                ${u.heroSubtitle(overall.activePct, overall.curriculumPct)}
               </p>
               <div class="hero-stats">
-                <span class="stat-pill">📚 الجلسات: <strong>${overall.totalSessionsDone}</strong></span>
-                <span class="stat-pill">✍️ التدريبات المتقنة: <strong>${overall.totalDrillsDone}</strong></span>
-                <span class="stat-pill">🗣 الاستذكار المتقن: <strong>${overall.totalRecallDone}</strong></span>
+                <span class="stat-pill">${u.statSessions} <strong>${overall.totalSessionsDone}</strong></span>
+                <span class="stat-pill">${u.statDrills} <strong>${overall.totalDrillsDone}</strong></span>
+                <span class="stat-pill">${u.statRecall} <strong>${overall.totalRecallDone}</strong></span>
               </div>
             </div>
             ${activeMeta ? `
               <button class="btn btn-primary" data-open-module="${esc(activeMeta.id)}" type="button">
-                فتح الوحدة ${activeMeta.number} ←
+                ${esc(u.openModuleBtn(activeMeta.number))}
               </button>
             ` : ""}
           </section>
@@ -1500,16 +1935,17 @@
         if (!items.length || spacedReviewDismissed[mod.id]) return "";
         const ms = getModState(mod.id);
         const doneCount = items.filter((it) => !!ms.reviewAck[it.key]).length;
+        const u = t();
 
         return `
           <section class="card spaced-review-card">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
               <div>
-                <span class="badge">↻ مراجعة تراكمية · من: ${esc(formatReviewRange(mod.review.pullFrom))}</span>
-                <h2 class="ar" style="margin:6px 0 2px;font-size:1.3rem;">مُرَاجَعَةٌ تَرَاكُمِيَّةٌ قَبْلَ الْبَدْءِ</h2>
-                <p class="ar muted" style="margin:0;font-size:0.84rem;">استذكار من الوحدات السابقة (تمت مراجعة ${doneCount} من ${items.length}).</p>
+                <span class="badge">${esc(u.reviewHeaderBadge(formatReviewRange(mod.review.pullFrom)))}</span>
+                <h2 class="${u.textCls}" style="margin:6px 0 2px;font-size:1.25rem;">${esc(u.reviewHeading)}</h2>
+                <p class="${u.textCls} muted" style="margin:0;font-size:0.84rem;">${esc(u.reviewSub(doneCount, items.length))}</p>
               </div>
-              <button class="btn btn-sm" id="dismissReviewBtn" type="button">إخفاء المراجعة</button>
+              <button class="btn btn-sm" id="dismissReviewBtn" type="button">${esc(u.hideReview)}</button>
             </div>
             <div class="stack" style="margin-top:12px;gap:10px;">
               ${items.map((it) => {
@@ -1517,15 +1953,15 @@
                 return `
                   <div class="recall-item">
                     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;">
-                      <span class="badge">من الوحدة ${it.srcNumber} · <span class="ar">${esc(it.srcTitleAr)}</span></span>
+                      <span class="badge">${esc(u.fromUnit(it.srcNumber))} · <span class="ar">${esc(it.srcTitleAr)}</span></span>
                       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;">
                         <input type="checkbox" data-review-ack="${esc(it.key)}" ${checked ? "checked" : ""} />
-                        <span>تمت المراجعة</span>
+                        <span>${esc(u.reviewed)}</span>
                       </label>
                     </div>
                     <div class="${textDirClass(it.q)}" style="font-weight:600;">${esc(it.q)}</div>
                     <details>
-                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">إظهار الإجابة</summary>
+                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">${esc(u.showAnswer)}</summary>
                       <div class="${textDirClass(it.a)}" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(it.a)}</div>
                     </details>
                   </div>
@@ -1540,13 +1976,14 @@
         const rule = mod.tabs.rule;
         const ms = getModState(mod.id);
         const recall = mod.recall || [];
+        const u = t();
 
         return `
           <div class="stack">
             <section class="card stack">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3 class="ar" style="margin:0;font-size:1.25rem;">نَصُّ الْمَتْنِ</h3>
-                <span class="badge">المتن مشكولًا بالكامل</span>
+                <h3 class="${u.textCls}" style="margin:0;font-size:1.22rem;">${esc(u.matnHeading)}</h3>
+                <span class="badge">${esc(u.matnBadge)}</span>
               </div>
               <div class="matn-box">
                 ${(rule.matn || []).map((line, i) => `
@@ -1558,18 +1995,18 @@
               </div>
 
               <div class="restatement-box">
-                <div class="ar" style="font-size:0.82rem;font-weight:700;color:var(--accent);">خُلَاصَةُ الْقَاعِدَةِ</div>
-                <div class="${textDirClass(rule.restatement)}" style="margin-top:4px;font-size:0.98rem;">${esc(rule.restatement)}</div>
+                <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);">${esc(u.restatementHeading)}</div>
+                <div class="${textDirClass(rule.restatement)}" style="margin-top:4px;font-size:0.96rem;">${esc(rule.restatement)}</div>
               </div>
             </section>
 
             <section class="card stack">
-              <h3 class="ar" style="margin:0;font-size:1.2rem;">الشُّرُوطُ وَالضَّوَابِطُ</h3>
+              <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.conditionsHeading)}</h3>
               <div class="conditions-grid">
                 ${(rule.conditions || []).map((c) => `
                   <div class="condition-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <span class="ar" style="font-size:1.22rem;font-weight:700;color:var(--accent-gold);">${esc(c.name)}</span>
+                      <span class="${textDirClass(c.name)}" style="font-size:1.08rem;font-weight:700;color:var(--accent-gold);">${esc(c.name)}</span>
                     </div>
                     <p class="${textDirClass(c.note)}" style="margin:6px 0 0;font-size:0.9rem;color:var(--text-soft);">${esc(c.note)}</p>
                   </div>
@@ -1579,13 +2016,11 @@
 
             <section class="card stack">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3 class="ar" style="margin:0;font-size:1.2rem;">الْعَامِلُ</h3>
-                <span class="badge">${rule.governor ? "عامل ظاهر أو معنوي" : "لا عامل (تقسيم الكلمة)"}</span>
+                <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.governorHeading)}</h3>
+                <span class="badge">${esc(rule.governor ? u.governorPresent : u.governorNone)}</span>
               </div>
-              <div class="${rule.governor ? textDirClass(rule.governor) : "ar"}" style="font-size:0.94rem;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">
-                ${rule.governor
-                  ? esc(rule.governor)
-                  : "لا يوجد عامل هنا — هذه الوحدة تأسس لتقسيم الكلام والكلمة قبل دراسة العوامل."}
+              <div class="${rule.governor ? textDirClass(rule.governor) : u.textCls}" style="font-size:0.94rem;padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">
+                ${rule.governor ? esc(rule.governor) : esc(u.governorEmptyText)}
               </div>
             </section>
 
@@ -1605,8 +2040,8 @@
                       ${(rule.contrast.rows || []).map((row) => `
                         <tr>
                           ${row.map((cell) => {
-                            const hasArabic = isArText(cell);
-                            return `<td class="${hasArabic ? "ar" : "en"}" style="${hasArabic ? "font-size:1.06rem;font-weight:600;" : ""}">${esc(cell)}</td>`;
+                            const cls = textDirClass(cell);
+                            return `<td class="${cls}" style="${cls === "ar" ? "font-size:1.06rem;font-weight:600;" : ""}">${esc(cell)}</td>`;
                           }).join("")}
                         </tr>
                       `).join("")}
@@ -1618,22 +2053,22 @@
 
             <section class="card stack">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3 class="ar" style="margin:0;font-size:1.2rem;">الِاسْتِذْكَارُ الشَّفَوِيُّ</h3>
-                <span class="badge">تم إتقان ${recall.filter((_, idx) => !!ms.recall[String(idx)]).length} من ${recall.length}</span>
+                <h3 class="${u.textCls}" style="margin:0;font-size:1.18rem;">${esc(u.recallHeading)}</h3>
+                <span class="badge">${esc(u.recallProgress(recall.filter((_, idx) => !!ms.recall[String(idx)]).length, recall.length))}</span>
               </div>
               ${recall.map((qa, idx) => {
                 const mastered = !!ms.recall[String(idx)];
                 return `
                   <div class="recall-item">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                      <span class="${textDirClass(qa.q)}" style="font-weight:600;">س${idx + 1}: ${esc(qa.q)}</span>
+                      <span class="${textDirClass(qa.q)}" style="font-weight:600;">${esc(u.qPrefix(idx + 1))} ${esc(qa.q)}</span>
                       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;">
                         <input type="checkbox" data-recall-idx="${idx}" ${mastered ? "checked" : ""} />
-                        <span>مُتْقَن</span>
+                        <span>${esc(u.mastered)}</span>
                       </label>
                     </div>
                     <details>
-                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">إظهار الإجابة</summary>
+                      <summary style="cursor:pointer;color:var(--accent);font-size:0.84rem;font-weight:600;">${esc(u.showAnswer)}</summary>
                       <div class="${textDirClass(qa.a)}" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${esc(qa.a)}</div>
                     </details>
                   </div>
@@ -1646,6 +2081,7 @@
 
       function renderModelsTab(mod) {
         const models = mod.tabs.models || [];
+        const u = t();
         return `
           <div class="stack">
             ${models.map((model, mIdx) => {
@@ -1658,10 +2094,10 @@
               return `
                 <section class="card stack">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                    <span class="badge">النموذج ${mIdx + 1} · اضغط على الكلمة لعرض إعرابها</span>
+                    <span class="badge">${esc(u.modelBadge(mIdx + 1))}</span>
                     ${typeof selIdx === "number"
-                      ? `<button class="btn btn-sm" data-model-show-all="${esc(model.id)}" type="button">عرض جميع الكلمات</button>`
-                      : `<span class="muted ar" style="font-size:0.8rem;">عرض جميع الكلمات (${words.length})</span>`}
+                      ? `<button class="btn btn-sm" data-model-show-all="${esc(model.id)}" type="button">${esc(u.showAllWords)}</button>`
+                      : `<span class="muted ${u.textCls}" style="font-size:0.8rem;">${esc(u.showingAllWords(words.length))}</span>`}
                   </div>
 
                   <div class="sentence-strip">
@@ -1692,7 +2128,7 @@
                             <span class="ar-matn" style="font-size:1.45rem;font-weight:700;">${esc(w.text)}</span>
                             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                               <span class="badge ${typeCls}">${esc(arLabel(w.type))}</span>
-                              ${w.case ? `<span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>` : `<span class="badge">مَبْنِيّ / غَيْرُ مُعْرَبٍ</span>`}
+                              ${w.case ? `<span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>` : `<span class="badge">${esc(u.uninflected)}</span>`}
                             </div>
                           </div>
                           ${w.case ? `
@@ -1701,15 +2137,15 @@
                               <span class="badge ${caseCls}">${esc(arLabel(w.case))}</span>
                               <span class="sep">+</span>
                               <span>${esc(arLabel(w.sign))}</span>
-                              ${w.reason ? `<span class="sep">←</span><span class="muted">${esc(w.reason)}</span>` : ""}
+                              ${w.reason ? `<span class="sep">${u.dir === "rtl" ? "←" : "→"}</span><span class="muted">${esc(w.reason)}</span>` : ""}
                             </div>
                           ` : ""}
-                          <div class="kv-grid ar">
-                            <span class="kv-label">الدليل:</span><span class="${textDirClass(w.proof)}">${esc(w.proof)}</span>
-                            <span class="kv-label">الموقع:</span><span class="${textDirClass(w.role)}">${esc(w.role || "—")}</span>
-                            <span class="kv-label">الحالة:</span><span>${esc(arLabel(w.case))}</span>
-                            <span class="kv-label">العلامة:</span><span>${esc(arLabel(w.sign))}</span>
-                            <span class="kv-label">السبب:</span><span class="${textDirClass(w.reason)}">${esc(w.reason || "—")}</span>
+                          <div class="kv-grid ${u.textCls}">
+                            <span class="kv-label">${esc(u.kvProof)}</span><span class="${textDirClass(w.proof)}">${esc(w.proof)}</span>
+                            <span class="kv-label">${esc(u.kvRole)}</span><span class="${textDirClass(w.role)}">${esc(w.role || "—")}</span>
+                            <span class="kv-label">${esc(u.kvCase)}</span><span>${esc(arLabel(w.case))}</span>
+                            <span class="kv-label">${esc(u.kvSign)}</span><span>${esc(arLabel(w.sign))}</span>
+                            <span class="kv-label">${esc(u.kvReason)}</span><span class="${textDirClass(w.reason)}">${esc(w.reason || "—")}</span>
                           </div>
                         </div>
                       `;
@@ -1718,8 +2154,8 @@
 
                   ${(model.notes && model.notes.length) ? `
                     <div class="restatement-box">
-                      <div class="ar" style="font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:4px;">فوائد وتنبيهات</div>
-                      <ul class="ar" style="margin:0;padding-inline-start:18px;font-size:0.9rem;">
+                      <div class="${u.textCls}" style="font-size:0.82rem;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(u.notesHeading)}</div>
+                      <ul class="${u.textCls}" style="margin:0;padding-inline-start:18px;font-size:0.9rem;">
                         ${model.notes.map((n) => `<li class="${textDirClass(n)}">${esc(n)}</li>`).join("")}
                       </ul>
                     </div>
@@ -1736,12 +2172,13 @@
         const proofs = dState.proofs || {};
         const hasProofOptions = Array.isArray(drill.proofOptions) && drill.proofOptions.length > 0;
         const checked = Boolean(dState.checked);
+        const u = t();
 
         return `
           <div class="card drill-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <span class="badge c-ism">تدريب التصنيف</span>
-              ${dState.completed ? `<span class="badge c-raf">✓ مكتمل</span>` : `<span class="badge">قيد الحل</span>`}
+              <span class="badge c-ism">${esc(u.classifyBadge)}</span>
+              ${dState.completed ? `<span class="badge c-raf">${esc(u.doneBadge)}</span>` : `<span class="badge">${esc(u.inProgressBadge)}</span>`}
             </div>
             <div class="${textDirClass(drill.prompt)}" style="font-weight:600;">${esc(drill.prompt)}</div>
             <div class="sentence-strip">
@@ -1772,22 +2209,22 @@
                     <div>
                       ${hasProofOptions ? `
                         <select class="field-select" data-classify-proof="${esc(drill.id)}" data-item-idx="${idx}">
-                          <option value="">اختر الدليل…</option>
-                          ${isLegacyProof ? `<option value="${esc(chosenProof)}" selected disabled>إجابة محفوظة سابقة: ${esc(chosenProof)}</option>` : ""}
+                          <option value="">${esc(u.chooseProof)}</option>
+                          ${isLegacyProof ? `<option value="${esc(chosenProof)}" selected disabled>${esc(u.legacySavedPrefix)}${esc(chosenProof)}</option>` : ""}
                           ${drill.proofOptions.map((p) => `<option value="${esc(p)}" ${chosenProof === p ? "selected" : ""}>${esc(p)}</option>`).join("")}
                         </select>
-                        ${isLegacyProof ? `<div class="legacy-notice ar">هذه الإجابة محفوظة من نسخة سابقة؛ اختر الدليل العربي أعلاه أو اضغط «إعادة ضبط».</div>` : ""}
+                        ${isLegacyProof ? `<div class="legacy-notice ${u.textCls}">${esc(u.legacyNotice)}</div>` : ""}
                         ${checked ? `
-                          <div class="ar" style="margin-top:5px;font-size:0.86rem;line-height:1.8;color:${isTypeRight && isProofRight ? "var(--raf)" : "var(--jazm)"};">
-                            النوع: ${isTypeRight ? "✓" : `✗ (${esc(arLabel(item.answer))})`} · الدليل: ${isProofRight ? "✓" : "✗"} <strong>${esc(item.proof)}</strong>
+                          <div class="${u.textCls}" style="margin-top:5px;font-size:0.86rem;line-height:1.7;color:${isTypeRight && isProofRight ? "var(--raf)" : "var(--jazm)"};">
+                            ${esc(u.typeLabel)} ${isTypeRight ? "✓" : `✗ (${esc(arLabel(item.answer))})`} · ${esc(u.proofLabel)} ${isProofRight ? "✓" : "✗"} <strong>${esc(item.proof)}</strong>
                           </div>
                         ` : ""}
                       ` : `
                         ${checked ? `
-                          <div class="ar" style="font-size:0.85rem;color:${isTypeRight ? "var(--raf)" : "var(--jazm)"};">
-                            ${isTypeRight ? "✓ صحيح" : `✗ الصواب: ${esc(arLabel(item.answer))}`} · الدليل: <strong>${esc(item.proof)}</strong>
+                          <div class="${u.textCls}" style="font-size:0.85rem;color:${isTypeRight ? "var(--raf)" : "var(--jazm)"};">
+                            ${isTypeRight ? esc(u.correctText) : esc(u.wrongRightIs(arLabel(item.answer)))} · ${esc(u.proofLabel)} <strong>${esc(item.proof)}</strong>
                           </div>
-                        ` : `<div class="ar muted" style="font-size:0.82rem;">يظهر الدليل النموذجي بعد التحقق</div>`}
+                        ` : `<div class="${u.textCls} muted" style="font-size:0.82rem;">${esc(u.proofAfterCheck)}</div>`}
                       `}
                     </div>
                   </div>
@@ -1796,14 +2233,15 @@
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <button class="btn btn-primary" data-check-classify="${esc(drill.id)}" type="button">تحقق من الإجابات</button>
-              <button class="btn btn-sm" data-reset-drill="${esc(drill.id)}" type="button">إعادة ضبط</button>
+              <button class="btn btn-primary" data-check-classify="${esc(drill.id)}" type="button">${esc(u.checkAnswers)}</button>
+              <button class="btn btn-sm" data-reset-drill="${esc(drill.id)}" type="button">${esc(u.resetDrill)}</button>
             </div>
           </div>
         `;
       }
 
       function renderIrabDrill(mod, drill, dState) {
+        const u = t();
         const tokens = (drill.sentence || "").trim().split(/\s+/).filter(Boolean);
         const targetToken = drill.target;
         const sel = irabSelection[drill.id] || { pickedIdx: null, wrongMsg: false };
@@ -1823,16 +2261,17 @@
         const isReasonOk = !reasonOpts || savedReason === drill.answer.reason;
         const allOk = isCaseOk && isSignOk && isRoleOk && isReasonOk;
         const ansCaseCls = getCaseClass(drill.answer.case);
+        const arrowSep = u.dir === "rtl" ? "←" : "→";
 
         return `
           <div class="card drill-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <span class="badge c-nasb">تدريب الإعراب</span>
+              <span class="badge c-nasb">${esc(u.irabBadge)}</span>
               ${dState.completed
-                ? `<span class="badge c-raf">✓ مكتمل</span>`
+                ? `<span class="badge c-raf">${esc(u.doneBadge)}</span>`
                 : targetSelected
-                  ? `<span class="badge c-nasb">الخطوة ٢: اختر الإعراب</span>`
-                  : `<span class="badge">الخطوة ١: اضغط الكلمة المسطَّرة</span>`}
+                  ? `<span class="badge c-nasb">${esc(u.step2Badge)}</span>`
+                  : `<span class="badge">${esc(u.step1Badge)}</span>`}
             </div>
             <div class="${textDirClass(drill.prompt)}" style="font-weight:600;">${esc(drill.prompt)}</div>
 
@@ -1852,44 +2291,44 @@
             </div>
 
             ${sel.wrongMsg ? `
-              <div class="feedback-box feedback-err ar">
-                اختر الكلمة التي تحتها خط (<span class="ar" style="font-size:1.1rem;font-weight:700;">${esc(targetToken)}</span>) للبدء في الإعراب.
+              <div class="feedback-box feedback-err ${u.textCls}">
+                ${u.clickTargetHint(targetToken)}
               </div>
             ` : ""}
 
             ${targetSelected || dState.completed || checked ? `
               <div class="irab-form">
                 <div>
-                  <label class="ar" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">الحالة الإعرابية *</label>
+                  <label class="${u.textCls}" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(u.fieldCase)}</label>
                   <select class="field-select" data-irab-field="case" data-drill-id="${esc(drill.id)}">
-                    <option value="">اختر الحالة…</option>
+                    <option value="">${esc(u.chooseCase)}</option>
                     ${((drill.options && drill.options.case) || []).map((c) => `
                       <option value="${esc(c)}" ${savedCase === c ? "selected" : ""}>${esc(arLabel(c))}</option>
                     `).join("")}
                   </select>
                 </div>
                 <div>
-                  <label class="ar" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">العلامة *</label>
+                  <label class="${u.textCls}" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(u.fieldSign)}</label>
                   <select class="field-select" data-irab-field="sign" data-drill-id="${esc(drill.id)}">
-                    <option value="">اختر العلامة…</option>
+                    <option value="">${esc(u.chooseSign)}</option>
                     ${((drill.options && drill.options.sign) || []).map((s) => `
                       <option value="${esc(s)}" ${savedSign === s ? "selected" : ""}>${esc(arLabel(s))}</option>
                     `).join("")}
                   </select>
                 </div>
                 <div>
-                  <label class="ar" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">الموقع الإعرابي${roleOpts ? " *" : ""}</label>
+                  <label class="${u.textCls}" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(u.fieldRole)}${roleOpts ? " *" : ""}</label>
                   ${roleOpts ? `
                     <select class="field-select" data-irab-field="role" data-drill-id="${esc(drill.id)}">
-                      <option value="">اختر الموقع الإعرابي…</option>
-                      ${isLegacyRole ? `<option value="${esc(savedRole)}" selected disabled>إجابة محفوظة سابقة: ${esc(arLabel(savedRole))}</option>` : ""}
+                      <option value="">${esc(u.chooseRole)}</option>
+                      ${isLegacyRole ? `<option value="${esc(savedRole)}" selected disabled>${esc(u.legacySavedPrefix)}${esc(arLabel(savedRole))}</option>` : ""}
                       ${roleOpts.map((r) => `<option value="${esc(r)}" ${savedRole === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
                     </select>
                   ` : `
                     <input
                       type="text"
-                      class="field-input ar"
-                      placeholder="مثال: فاعل، مفعول به، فعل مضارع"
+                      class="field-input ${u.textCls}"
+                      placeholder="${esc(u.rolePlaceholder)}"
                       value="${esc(savedRole)}"
                       data-irab-field="role"
                       data-drill-id="${esc(drill.id)}"
@@ -1897,18 +2336,18 @@
                   `}
                 </div>
                 <div>
-                  <label class="ar" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">السبب${reasonOpts ? " *" : ""}</label>
+                  <label class="${u.textCls}" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">${esc(u.fieldReason)}${reasonOpts ? " *" : ""}</label>
                   ${reasonOpts ? `
                     <select class="field-select" data-irab-field="reason" data-drill-id="${esc(drill.id)}">
-                      <option value="">اختر السبب…</option>
-                      ${isLegacyReason ? `<option value="${esc(savedReason)}" selected disabled>إجابة محفوظة سابقة: ${esc(savedReason)}</option>` : ""}
+                      <option value="">${esc(u.chooseReason)}</option>
+                      ${isLegacyReason ? `<option value="${esc(savedReason)}" selected disabled>${esc(u.legacySavedPrefix)}${esc(savedReason)}</option>` : ""}
                       ${reasonOpts.map((rsn) => `<option value="${esc(rsn)}" ${savedReason === rsn ? "selected" : ""}>${esc(rsn)}</option>`).join("")}
                     </select>
                   ` : `
                     <input
                       type="text"
-                      class="field-input ar"
-                      placeholder="مثال: اسم مفرد، جمع مذكر سالم"
+                      class="field-input ${u.textCls}"
+                      placeholder="${esc(u.reasonPlaceholder)}"
                       value="${esc(savedReason)}"
                       data-irab-field="reason"
                       data-drill-id="${esc(drill.id)}"
@@ -1918,42 +2357,40 @@
               </div>
 
               ${isLegacyRole || isLegacyReason ? `
-                <div class="legacy-notice ar">
-                  توجد إجابة محفوظة من نسخة سابقة؛ يمكنك اختيار الإجابة العربية الجديدة أعلاه أو الضغط على «إعادة ضبط».
-                </div>
+                <div class="legacy-notice ${u.textCls}">${esc(u.legacyNotice)}</div>
               ` : ""}
 
               <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <button class="btn btn-primary" data-check-irab="${esc(drill.id)}" type="button">تحقق من الإعراب</button>
-                <button class="btn btn-sm" data-reset-drill="${esc(drill.id)}" type="button">إعادة ضبط</button>
+                <button class="btn btn-primary" data-check-irab="${esc(drill.id)}" type="button">${esc(u.checkIrab)}</button>
+                <button class="btn btn-sm" data-reset-drill="${esc(drill.id)}" type="button">${esc(u.resetDrill)}</button>
               </div>
             ` : `
-              <div class="muted ar" style="font-size:0.85rem;">اضغط على الكلمة المسطَّرة أعلاه لفتح حقول الإعراب.</div>
+              <div class="muted ${u.textCls}" style="font-size:0.85rem;">${esc(u.openIrabHint)}</div>
             `}
 
             ${checked ? `
-              <div class="feedback-box ${allOk ? "feedback-ok" : "feedback-err"} ar">
+              <div class="feedback-box ${allOk ? "feedback-ok" : "feedback-err"} ${u.textCls}">
                 <div style="font-weight:700;margin-bottom:8px;">
                   ${allOk
-                    ? (roleOpts || reasonOpts ? "✓ جميع حقول الإعراب صحيحة!" : "✓ الحالة والعلامة صحيحتان!")
-                    : "✗ راجع الحقول المحددة وفق المفتاح النموذجي أدناه."}
+                    ? (roleOpts || reasonOpts ? esc(u.irabAllOk) : esc(u.irabCoreOk))
+                    : esc(u.irabErr)}
                 </div>
                 <div class="irab-formula" style="margin-bottom:10px;">
                   <strong class="ar-matn" style="font-size:1.15rem;">${esc(targetToken)}</strong>
-                  <span class="sep">←</span>
+                  <span class="sep">${arrowSep}</span>
                   <strong>${esc(drill.answer.role)}</strong>
                   <span class="sep">+</span>
                   <span class="badge ${ansCaseCls}">${esc(arLabel(drill.answer.case))}</span>
                   <span class="sep">+</span>
                   <span>${esc(arLabel(drill.answer.sign))}</span>
-                  <span class="sep">←</span>
+                  <span class="sep">${arrowSep}</span>
                   <span class="muted">${esc(drill.answer.reason)}</span>
                 </div>
                 <div class="kv-grid">
-                  <span class="kv-label">الموقع:</span><span>${esc(drill.answer.role)} ${roleOpts ? (isRoleOk ? "✓" : `(اختيارك: ${esc(arLabel(savedRole))})`) : ""}</span>
-                  <span class="kv-label">الحالة:</span><span>${esc(arLabel(drill.answer.case))} ${isCaseOk ? "✓" : `(اختيارك: ${esc(arLabel(savedCase))})`}</span>
-                  <span class="kv-label">العلامة:</span><span>${esc(arLabel(drill.answer.sign))} ${isSignOk ? "✓" : `(اختيارك: ${esc(arLabel(savedSign))})`}</span>
-                  <span class="kv-label">السبب:</span><span>${esc(drill.answer.reason)} ${reasonOpts ? (isReasonOk ? "✓" : `(اختيارك: ${esc(savedReason || "—")})`) : ""}</span>
+                  <span class="kv-label">${esc(u.kvRole)}</span><span>${esc(drill.answer.role)} ${roleOpts ? (isRoleOk ? "✓" : esc(u.yourPick(arLabel(savedRole)))) : ""}</span>
+                  <span class="kv-label">${esc(u.kvCase)}</span><span>${esc(arLabel(drill.answer.case))} ${isCaseOk ? "✓" : esc(u.yourPick(arLabel(savedCase)))}</span>
+                  <span class="kv-label">${esc(u.kvSign)}</span><span>${esc(arLabel(drill.answer.sign))} ${isSignOk ? "✓" : esc(u.yourPick(arLabel(savedSign)))}</span>
+                  <span class="kv-label">${esc(u.kvReason)}</span><span>${esc(drill.answer.reason)} ${reasonOpts ? (isReasonOk ? "✓" : esc(u.yourPick(savedReason || "—"))) : ""}</span>
                 </div>
               </div>
             ` : ""}
@@ -1964,31 +2401,32 @@
       function renderExplainDrill(mod, drill, dState) {
         const response = dState.response || "";
         const revealed = Boolean(dState.revealed);
+        const u = t();
 
         return `
           <div class="card drill-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <span class="badge c-harf">تدريب التعليل والشرح</span>
-              ${dState.completed ? `<span class="badge c-raf">✓ مُتْقَن</span>` : `<span class="badge">تقييم ذاتي</span>`}
+              <span class="badge c-harf">${esc(u.explainBadge)}</span>
+              ${dState.completed ? `<span class="badge c-raf">${esc(u.masteredBadge)}</span>` : `<span class="badge">${esc(u.selfGradeBadge)}</span>`}
             </div>
             <div class="${textDirClass(drill.prompt)}" style="font-weight:600;">${esc(drill.prompt)}</div>
             <textarea
-              class="field-textarea ar"
-              placeholder="اكتب إجابتك هنا قبل إظهار الإجابة النموذجية…"
+              class="field-textarea ${u.textCls}"
+              placeholder="${esc(u.explainPlaceholder)}"
               data-explain-input="${esc(drill.id)}"
             >${esc(response)}</textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
               <button class="btn btn-accent" data-reveal-explain="${esc(drill.id)}" type="button">
-                ${revealed ? "الإجابة النموذجية ظاهرة" : "إظهار الإجابة النموذجية"}
+                ${revealed ? esc(u.revealShown) : esc(u.revealBtn)}
               </button>
             </div>
             ${revealed ? `
-              <div class="feedback-box feedback-ok ar">
-                <div style="font-weight:700;margin-bottom:4px;">الإجابة النموذجية</div>
+              <div class="feedback-box feedback-ok ${u.textCls}">
+                <div style="font-weight:700;margin-bottom:4px;">${esc(u.modelAnswerTitle)}</div>
                 <div class="${textDirClass(drill.answer)}">${esc(drill.answer)}</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-                  <button class="btn btn-primary btn-sm" data-grade-explain="${esc(drill.id)}" data-grade="pass" type="button">أَتْقَنْتُهُ ✓</button>
-                  <button class="btn btn-sm" data-grade-explain="${esc(drill.id)}" data-grade="retry" type="button">مراجعة مجدداً ↺</button>
+                  <button class="btn btn-primary btn-sm" data-grade-explain="${esc(drill.id)}" data-grade="pass" type="button">${esc(u.gradePass)}</button>
+                  <button class="btn btn-sm" data-grade-explain="${esc(drill.id)}" data-grade="retry" type="button">${esc(u.gradeRetry)}</button>
                 </div>
               </div>
             ` : ""}
@@ -1999,6 +2437,7 @@
       function renderDrillsTab(mod) {
         const ms = getModState(mod.id);
         const drills = mod.tabs.drills || [];
+        const u = t();
         return `
           <div class="stack">
             ${drills.map((d) => {
@@ -2006,7 +2445,7 @@
               if (d.type === "classify") return renderClassifyDrill(mod, d, dState);
               if (d.type === "irab") return renderIrabDrill(mod, d, dState);
               if (d.type === "explain") return renderExplainDrill(mod, d, dState);
-              return `<div class="card ar">نوع تدريب غير مدعوم: ${esc(d.type)}</div>`;
+              return `<div class="card ${u.textCls}">${esc(u.unsupportedDrill)}${esc(d.type)}</div>`;
             }).join("")}
           </div>
         `;
@@ -2019,10 +2458,14 @@
       }
 
       function renderModuleView(mod) {
+        const u = t();
+        const isKy = getLang() === "ky";
         const ms = getModState(mod.id);
         const prog = calcModuleProgress(mod);
         const availableMods = manifest.modules.filter((m) => m.available && loadedModules.has(m.id));
         const pulledCount = getPulledReviewItems(mod).length;
+        const metaRec = manifest.modules.find((m) => m.id === mod.id);
+        const modKyTitle = (mod.title && mod.title.ky) || (metaRec && metaRec.title && metaRec.title.ky) || "";
 
         let tabContent = "";
         if (appState.activeTab === "models") tabContent = renderModelsTab(mod);
@@ -2032,21 +2475,21 @@
         return `
           <section class="card module-head">
             <div class="module-nav-row">
-              <button class="btn btn-sm" id="backDashboardBtn" type="button">→ لوحة التقدم</button>
+              <button class="btn btn-sm" id="backDashboardBtn" type="button">${esc(u.backDash)}</button>
               <select class="field-select" id="moduleSwitcher" style="width:auto;min-width:210px;padding:6px 10px;">
                 ${availableMods.map((m) => `
-                  <option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>الوحدة ${m.number}: ${esc(m.title.ar)}</option>
+                  <option value="${esc(m.id)}" ${m.id === mod.id ? "selected" : ""}>${isKy ? `${m.number}-сабак: ${esc(m.title.ky || m.title.ar)}` : `الوحدة ${m.number}: ${esc(m.title.ar)}`}</option>
                 `).join("")}
               </select>
               ${pulledCount > 0 ? `
-                <button class="btn btn-sm btn-accent" id="openReviewBtn" type="button">↻ مراجعة تراكمية (${pulledCount})</button>
+                <button class="btn btn-sm btn-accent" id="openReviewBtn" type="button">${esc(u.reviewBtn(pulledCount))}</button>
               ` : ""}
-              <button class="btn btn-sm" id="toggleNotesBtn" type="button">📝 ملاحظات الدرس</button>
+              <button class="btn btn-sm" id="toggleNotesBtn" type="button">${esc(u.notesBtn)}</button>
             </div>
             <div style="display:flex;align-items:center;gap:14px;">
               <div>
                 <h1 class="ar" style="margin:0;font-size:1.55rem;">${esc(mod.title.ar)}</h1>
-                <div class="ar muted" style="font-size:0.86rem;">المرحلة ${mod.phase} · الوحدة ${mod.number} · <span class="en-inline">${esc(mod.title.en)}</span></div>
+                <div class="${u.textCls} muted" style="font-size:0.86rem;">${esc(u.moduleMetaLine(mod.phase, mod.number, modKyTitle))}</div>
               </div>
               ${renderRing(prog.pct, 60, 5.5)}
             </div>
@@ -2055,13 +2498,13 @@
           ${notesDrawerOpen ? `
             <section class="card notes-panel">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <span class="ar" style="font-weight:700;font-size:1.1rem;">مُلَاحَظَاتُ الدَّرْسِ (الوحدة ${mod.number})</span>
-                <span class="muted ar" style="font-size:0.78rem;">تُحفظ تلقائيًا في المتصفح</span>
+                <span class="${u.textCls}" style="font-weight:700;font-size:1.08rem;">${esc(u.notesTitle(mod.number))}</span>
+                <span class="muted ${u.textCls}" style="font-size:0.78rem;">${esc(u.notesAutoSave)}</span>
               </div>
               <textarea
-                class="field-textarea ar"
+                class="field-textarea ${u.textCls}"
                 id="moduleNotesInput"
-                placeholder="اكتب ملاحظاتك أو أسئلتك أو فوائد الشيخ لهذه الوحدة…"
+                placeholder="${esc(u.notesPlaceholder)}"
               >${esc(ms.notes)}</textarea>
             </section>
           ` : ""}
@@ -2070,8 +2513,8 @@
 
           <section class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <h2 class="ar" style="margin:0;font-size:1.18rem;">خُطَّةُ الْجَلَسَاتِ (٣ × ٤٥ دقيقة)</h2>
-              <span class="badge">${prog.sessionsDone} / ${(mod.sessions || []).length} جلسات مكتملة</span>
+              <h2 class="${u.textCls}" style="margin:0;font-size:1.15rem;">${esc(u.sessionsPlanTitle)}</h2>
+              <span class="badge">${esc(u.sessionsPlanBadge(prog.sessionsDone, (mod.sessions || []).length))}</span>
             </div>
             <div class="sessions-grid">
               ${(mod.sessions || []).map((s, idx) => {
@@ -2079,8 +2522,8 @@
                 return `
                   <label class="session-item ${done ? "done" : ""}">
                     <input type="checkbox" data-session-id="${esc(s.id)}" ${done ? "checked" : ""} />
-                    <div class="ar" style="flex:1;">
-                      <div style="font-weight:700;font-size:0.88rem;">الجلسة ${idx + 1} · ${s.minutes} دقيقة</div>
+                    <div class="${u.textCls}" style="flex:1;">
+                      <div style="font-weight:700;font-size:0.88rem;">${esc(u.sessionRowTitle(idx + 1, s.minutes))}</div>
                       <div class="muted ${textDirClass(s.label)}" style="font-size:0.84rem;margin-top:2px;">${esc(s.label)}</div>
                     </div>
                   </label>
@@ -2088,20 +2531,20 @@
               }).join("")}
             </div>
             <div class="timer-bar">
-              <span class="ar muted">مؤقت التركيز (٤٥ دقيقة): <span class="timer-readout" id="timerDisplay">${formatClock(timerState.secondsLeft)}</span></span>
+              <span class="${u.textCls} muted">${esc(u.timerLabel)} <span class="timer-readout" id="timerDisplay">${formatClock(timerState.secondsLeft)}</span></span>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-sm" id="timerToggleBtn" type="button">${timerState.running ? "⏸ إيقاف مؤقت" : "▶ ابدأ ٤٥ دقيقة"}</button>
-                <button class="btn btn-sm" id="timerResetBtn" type="button">↺ إعادة ضبط</button>
+                <button class="btn btn-sm" id="timerToggleBtn" type="button">${timerState.running ? esc(u.timerPause) : esc(u.timerStart)}</button>
+                <button class="btn btn-sm" id="timerResetBtn" type="button">${esc(u.timerReset)}</button>
               </div>
             </div>
           </section>
 
           ${renderLegend()}
 
-          <nav class="tabs-bar" aria-label="أقسام الوحدة">
-            <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">القاعدة</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">النموذج الإعرابي</button>
-            <button type="button" class="tab-btn ${appState.activeTab === "drills" ? "active" : ""}" data-tab="drills">التدريبات</button>
+          <nav class="tabs-bar" aria-label="${esc(u.tabsAria)}">
+            <button type="button" class="tab-btn ${appState.activeTab === "rule" ? "active" : ""}" data-tab="rule">${esc(u.tabRule)}</button>
+            <button type="button" class="tab-btn ${appState.activeTab === "models" ? "active" : ""}" data-tab="models">${esc(u.tabModels)}</button>
+            <button type="button" class="tab-btn ${appState.activeTab === "drills" ? "active" : ""}" data-tab="drills">${esc(u.tabDrills)}</button>
           </nav>
 
           ${tabContent}
@@ -2109,15 +2552,16 @@
       }
 
       function render() {
-        applyTheme();
+        applyChrome();
+        const u = t();
         const root = document.getElementById("appRoot");
         if (!root) return;
 
         if (loadError) {
           root.innerHTML = `
             ${renderServerBanner()}
-            <div class="card ar">
-              <h2 style="margin-top:0;">تعذّر تحميل ملفات الوحدات (JSON)</h2>
+            <div class="card ${u.textCls}">
+              <h2 style="margin-top:0;">${esc(u.loadErrTitle)}</h2>
               <p class="en">${esc(loadError)}</p>
             </div>
           `;
@@ -2126,7 +2570,7 @@
         }
 
         if (!manifest) {
-          root.innerHTML = `<div class="card ar">جارٍ تحميل فهرس المنهج…</div>`;
+          root.innerHTML = `<div class="card ${u.textCls}">${esc(u.loadingManifest)}</div>`;
           return;
         }
 
@@ -2467,6 +2911,27 @@
         }
       }
 
+      async function loadModulesForLang(lang) {
+        const targetLang = lang === "ar" ? "ar" : "ky";
+        const cache = loadedModulesByLang[targetLang];
+        if (cache.size === 0 && manifest) {
+          const avail = (manifest.modules || []).filter((m) => m.available);
+          await Promise.all(
+            avail.map(async (meta) => {
+              const langPath = targetLang === "ky" ? `data/modules/ky/${meta.id}.json` : meta.path;
+              let res = await fetch(langPath, { cache: "no-store" });
+              if (!res.ok && targetLang === "ky") {
+                res = await fetch(meta.path, { cache: "no-store" });
+              }
+              if (!res.ok) throw new Error(`HTTP ${res.status} loading ${langPath}`);
+              const modJson = await res.json();
+              cache.set(modJson.id, modJson);
+            })
+          );
+        }
+        loadedModules = cache;
+      }
+
       function setupGlobalControls() {
         document.getElementById("goHomeBtn").onclick = () => {
           appState.activeView = "dashboard";
@@ -2474,10 +2939,26 @@
           render();
         };
 
+        document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+          btn.onclick = async () => {
+            const nextLang = btn.getAttribute("data-set-lang");
+            if (nextLang !== "ky" && nextLang !== "ar") return;
+            if (appState.lang === nextLang) return;
+            appState.lang = nextLang;
+            saveState();
+            try {
+              await loadModulesForLang(nextLang);
+            } catch (err) {
+              loadError = err && err.message ? err.message : String(err);
+            }
+            render();
+          };
+        });
+
         document.getElementById("themeToggleBtn").onclick = () => {
           appState.theme = appState.theme === "dark" ? "light" : "dark";
           saveState();
-          applyTheme();
+          applyChrome();
         };
 
         document.getElementById("exportBtn").onclick = () => {
@@ -2504,18 +2985,20 @@
             const parsed = JSON.parse(await file.text());
             const importedState = parsed && parsed.state ? parsed.state : parsed;
             if (!importedState || typeof importedState !== "object" || typeof importedState.modules !== "object") {
-              alert("بنية ملف JSON غير صالحة.");
+              alert(t().invalidJson);
               return;
             }
             appState = {
               ...structuredClone(DEFAULT_STATE),
               ...importedState,
+              lang: importedState.lang === "ar" ? "ar" : "ky",
               modules: importedState.modules
             };
+            await loadModulesForLang(appState.lang);
             saveState();
             render();
           } catch (err) {
-            alert("فشل استيراد ملف JSON: " + err.message);
+            alert(t().importFailed + err.message);
           } finally {
             importInput.value = "";
           }
@@ -2524,11 +3007,10 @@
         const resetAllBtn = document.getElementById("resetAllBtn");
         if (resetAllBtn) {
           resetAllBtn.onclick = () => {
-            const ok = window.confirm(
-              "هل تريد تصفير جميع بيانات التقدم والإجابات المحفوظة والملاحظات من المتصفح؟\nلا يمكن التراجع عن هذه الخطوة (يمكنك تصدير نسخة JSON أولًا)."
-            );
+            const ok = window.confirm(t().resetConfirm);
             if (!ok) return;
             const currentTheme = appState.theme;
+            const currentLang = getLang();
             try {
               localStorage.removeItem(STORAGE_KEY);
             } catch (err) {
@@ -2544,7 +3026,8 @@
             notesDrawerOpen = false;
             appState = {
               ...structuredClone(DEFAULT_STATE),
-              theme: currentTheme
+              theme: currentTheme,
+              lang: currentLang
             };
             saveState();
             render();
@@ -2554,21 +3037,12 @@
 
       async function init() {
         setupGlobalControls();
-        applyTheme();
+        applyChrome();
         try {
           const mRes = await fetch("data/modules/manifest.json", { cache: "no-store" });
           if (!mRes.ok) throw new Error(`HTTP ${mRes.status} loading data/modules/manifest.json`);
           manifest = await mRes.json();
-
-          const avail = (manifest.modules || []).filter((m) => m.available);
-          await Promise.all(
-            avail.map(async (meta) => {
-              const res = await fetch(meta.path, { cache: "no-store" });
-              if (!res.ok) throw new Error(`HTTP ${res.status} loading ${meta.path}`);
-              const modJson = await res.json();
-              loadedModules.set(modJson.id, modJson);
-            })
-          );
+          await loadModulesForLang(getLang());
         } catch (err) {
           loadError = err && err.message ? err.message : String(err);
         }

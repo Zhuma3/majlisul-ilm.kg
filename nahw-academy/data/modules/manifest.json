@@ -5,6 +5,7 @@
       "phase": 1,
       "title": {
         "ar": "الْمُقَدِّمَاتُ وَالْإِعْرَابُ",
+        "ky": "Негиздер жана Иъраб",
         "en": "Foundations & Inflection"
       }
     },
@@ -12,21 +13,24 @@
       "phase": 2,
       "title": {
         "ar": "الْأَفْعَالُ وَالْمَرْفُوعَاتُ",
+        "ky": "Этиштер жана Марфуат (Рафъ абалы)",
         "en": "Verbs & The Nominatives"
       }
     },
     {
       "phase": 3,
       "title": {
-        "ar": "التَّوَابِعُ وَالْمَنْصُوبَاتُ ١",
-        "en": "The Follower Cases & Accusatives I"
+        "ar": "الْمَنْصُوبَاتُ",
+        "ky": "Мансубат (Насб абалындагы сөздөр)",
+        "en": "The Accusatives (Mansubat)"
       }
     },
     {
       "phase": 4,
       "title": {
-        "ar": "الْمَنْصُوبَاتُ ٢ وَالْمَخْفُوضَاتُ",
-        "en": "Accusatives II & Genitives"
+        "ar": "الْمَخْفُوضَاتُ وَالتَّوَابِعُ وَالتَّطْبِيقُ",
+        "ky": "Махфудат, Тавабиъ жана Жалпы талдоо",
+        "en": "Genitives, Followers & Capstone"
       }
     }
   ],
@@ -39,6 +43,7 @@
       "path": "data/modules/m01.json",
       "title": {
         "ar": "بَابُ الْكَلَامِ وَأَقْسَامِهِ",
+        "ky": "Калам (сүйлөм) жана сөз түркүмдөрү",
         "en": "Speech & Word Classification"
       }
     },
@@ -50,6 +55,7 @@
       "path": "data/modules/m02.json",
       "title": {
         "ar": "بَابُ الْإِعْرَابِ",
+        "ky": "Иъраб жана анын төрт түрү",
         "en": "Inflection & Its Four Categories"
       }
     },
@@ -61,6 +67,7 @@
       "path": "data/modules/m03.json",
       "title": {
         "ar": "بَابُ مَعْرِفَةِ عَلَامَاتِ الْإِعْرَابِ",
+        "ky": "Иъраб белгилерин таануу",
         "en": "Signs of Inflection"
       }
     },
@@ -72,6 +79,7 @@
       "path": "data/modules/m04.json",
       "title": {
         "ar": "بَابُ الْأَفْعَالِ",
+        "ky": "Этиштер жана алардын өкүмдөрү",
         "en": "Verbs & Their Governing Rules"
       }
     },
@@ -83,6 +91,7 @@
       "path": "data/modules/m05.json",
       "title": {
         "ar": "بَابُ الْفَاعِلِ وَنَائِبِ الْفَاعِلِ",
+        "ky": "Фаил (ээ) жана Наиб фаил (ээнин орун басары)",
         "en": "The Doer & Deputy Doer"
       }
     },
@@ -94,6 +103,7 @@
       "path": "data/modules/m06.json",
       "title": {
         "ar": "بَابُ الْمُبْتَدَإِ وَالْخَبَرِ وَنَوَاسِخِهِمَا",
+        "ky": "Мубтада, Хабар жана Навасих (өзгөртүүчүлөр)",
         "en": "Subject, Predicate & Governing Cancelers"
       }
     },
@@ -105,6 +115,7 @@
       "path": "data/modules/m07.json",
       "title": {
         "ar": "بَابُ الْمَنْصُوبَاتِ ١: الْمَفَاعِيلُ وَالظَّرْفُ",
+        "ky": "Мансубат I: Мафъулдар жана Зарф (бышыктоочтор)",
         "en": "Accusatives I: Objects, Verbal Noun & Adverbs"
       }
     },
@@ -116,6 +127,7 @@
       "path": "data/modules/m08.json",
       "title": {
         "ar": "بَابُ الْحَالِ وَالتَّمْيِيزِ",
+        "ky": "Хал (абал бышыктооч) жана Тамйиз (тактооч)",
         "en": "Accusatives II: Circumstantial Qualifier & Specification"
       }
     },
@@ -127,6 +139,7 @@
       "path": "data/modules/m09.json",
       "title": {
         "ar": "بَابُ الِاسْتِثْنَاءِ وَلَا وَالْمُنَادَى",
+        "ky": "Истисна, «Ла» жана Мунада (каратма сөз)",
         "en": "Accusatives III: Exception, Categorical Negation & Vocative"
       }
     },
@@ -138,6 +151,7 @@
       "path": "data/modules/m10.json",
       "title": {
         "ar": "بَابُ مَخْفُوضَاتِ الْأَسْمَاءِ",
+        "ky": "Махфудат (Жарр / Хафд абалындагы сөздөр)",
         "en": "The Genitive Nouns (Makhfudat)"
       }
     },
@@ -149,6 +163,7 @@
       "path": "data/modules/m11.json",
       "title": {
         "ar": "بَابُ التَّوَابِعِ: النَّعْتُ وَالْعَطْفُ وَالتَّوْكِيدُ وَالْبَدَلُ",
+        "ky": "Тавабиъ (Ээрчиме мүчөлөр): Наът, Атф, Таукид, Бадал",
         "en": "The Four Grammatical Followers (Tawabi')"
       }
     },
@@ -160,6 +175,7 @@
       "path": "data/modules/m12.json",
       "title": {
         "ar": "التَّطْبِيقُ الْإِعْرَابِيُّ: الْفَاتِحَةُ وَحَدِيثُ جِبْرِيلَ وَالتَّشْكِيلُ",
+        "ky": "Жалпы практика: Фатиха сүрөсү, Жебирейил хадиси жана ташкил",
         "en": "Capstone: Al-Fatihah, Hadith Jibril & Tashkil Practice"
       }
     }
