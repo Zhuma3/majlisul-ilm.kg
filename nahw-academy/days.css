@@ -1,4 +1,4 @@
-/* Разделы «30 дней», «Манхадж» и «Лайфхаки». Цвета и карточки берутся из index.html */
+/* Разделы «30 шагов», «Манхадж» и «Фаваид». Цвета и карточки берутся из index.html */
 .nd-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elev); }
 .nd-nav button { min-height: 44px; padding: 6px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-soft); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
 .nd-nav button:hover { background: var(--bg-card-hover); }
@@ -90,7 +90,7 @@ html:not([dir="rtl"]) .nd-ex-s { text-align: left; }
 .nd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .nd-done-msg { color: var(--raf); font-weight: 700; }
 
-/* Манхадж и лайфхаки */
+/* Манхадж и фаваид */
 .nd-levels { list-style: none; margin: 0; padding: 0; }
 .nd-levels li { position: relative; display: flex; gap: 14px; padding-bottom: 22px; }
 .nd-levels li:last-child { padding-bottom: 0; }
