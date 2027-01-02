@@ -17,14 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Scheherazade+New:wght@400;500;600;700&family=Golos+Text:wght@400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&family=Golos+Text:wght@400..700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
       --font-ar: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
       --font-matn: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
-      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-en: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
       --raf: #10b981;
@@ -71,93 +70,79 @@
     }
 
     html[data-theme="dark"] {
-      --bg: #141416;
-      --bg-elev: #19191D;
-      --bg-card: #1D1D21;
-      --bg-card-hover: #25252B;
-      --bg-subtle: #26262B;
-      --border: rgba(212, 163, 89, 0.22);
-      --border-strong: rgba(212, 163, 89, 0.38);
-      --text: #F4EFE6;
-      --text-muted: #9E9990;
-      --text-soft: #D9D3C7;
-      --accent: #D4A359;
-      --accent-2: #D4A359;
-      --accent-gold: #E5B971;
-      --gold: #D4A359;
-      --gold-ink: #E5B971;
-      --cta: #D4A359;
-      --cta-hover: #E5B971;
-      --cta-text: #141416;
-      --plate: rgba(212, 163, 89, 0.10);
-      --plate-ink: #E5B971;
+      --bg: #0c1311;
+      --bg-elev: #111c18;
+      --bg-card: #15221e;
+      --bg-card-hover: #1b2c27;
+      --bg-subtle: #101916;
+      --border: rgba(196, 214, 205, 0.11);
+      --border-strong: rgba(196, 214, 205, 0.22);
+      --text: #eeeae0;
+      --text-muted: #8f9f97;
+      --text-soft: #c9d0c8;
+      --accent: #d6b46c;
+      --accent-2: #2e8b6f;
+      --accent-gold: #d6b46c;
       --danger: #dc7582;
-      --success: #52c49c;
-      --ring-track: #2D2C32;
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+      --success: #4ebd95;
+      --ring-track: #1f312b;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
 
       --raf: #52c49c;
-      --raf-bg: rgba(82, 196, 156, 0.12);
-      --raf-border: rgba(82, 196, 156, 0.36);
+      --raf-bg: rgba(82, 196, 156, 0.11);
+      --raf-border: rgba(82, 196, 156, 0.34);
 
-      --nasb: #E5B971;
-      --nasb-bg: rgba(229, 185, 113, 0.13);
-      --nasb-border: rgba(229, 185, 113, 0.38);
+      --nasb: #e2b262;
+      --nasb-bg: rgba(226, 178, 98, 0.11);
+      --nasb-border: rgba(226, 178, 98, 0.34);
 
       --khafd: #6eb7d4;
-      --khafd-bg: rgba(110, 183, 212, 0.12);
-      --khafd-border: rgba(110, 183, 212, 0.36);
+      --khafd-bg: rgba(110, 183, 212, 0.11);
+      --khafd-border: rgba(110, 183, 212, 0.34);
 
       --jazm: #de7d8a;
-      --jazm-bg: rgba(222, 125, 138, 0.12);
-      --jazm-border: rgba(222, 125, 138, 0.36);
+      --jazm-bg: rgba(222, 125, 138, 0.11);
+      --jazm-border: rgba(222, 125, 138, 0.34);
 
       --ism: #52b8a8;
-      --ism-bg: rgba(82, 184, 168, 0.12);
-      --ism-border: rgba(82, 184, 168, 0.36);
+      --ism-bg: rgba(82, 184, 168, 0.11);
+      --ism-border: rgba(82, 184, 168, 0.34);
 
       --fil: #df9a6b;
-      --fil-bg: rgba(223, 154, 107, 0.12);
-      --fil-border: rgba(223, 154, 107, 0.36);
+      --fil-bg: rgba(223, 154, 107, 0.11);
+      --fil-border: rgba(223, 154, 107, 0.34);
 
       --harf: #ae98de;
-      --harf-bg: rgba(174, 152, 222, 0.12);
-      --harf-border: rgba(174, 152, 222, 0.36);
+      --harf-bg: rgba(174, 152, 222, 0.11);
+      --harf-border: rgba(174, 152, 222, 0.34);
     }
 
     html[data-theme="light"] {
-      --bg: #F6F5F0;
-      --bg-elev: #FFFFFF;
-      --bg-card: #FFFFFF;
-      --bg-card-hover: #FAF9F5;
-      --bg-subtle: #EFECE6;
-      --border: rgba(30, 30, 36, 0.09);
-      --border-strong: rgba(30, 30, 36, 0.18);
-      --text: #1E1E24;
-      --text-muted: #6F6E77;
-      --text-soft: #3D3C45;
-      --accent: #E25D52;
-      --accent-2: #242730;
-      --accent-gold: #B6833A;
-      --gold: #B6833A;
-      --gold-ink: #9A6B29;
-      --cta: #242730;
-      --cta-hover: #353946;
-      --cta-text: #FFFFFF;
-      --plate: rgba(226, 93, 82, 0.08);
-      --plate-ink: #242730;
-      --danger: #d9434e;
-      --success: #0d8a65;
-      --ring-track: #E5E2DA;
-      --shadow: 0 12px 32px rgba(30, 30, 36, 0.07);
+      --bg: #faf5ec;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f6faf8;
+      --bg-subtle: #f3ede2;
+      --border: #e9e1d3;
+      --border-strong: #cfc5b2;
+      --text: #22313a;
+      --text-muted: #5c6a70;
+      --text-soft: #3b4a52;
+      --accent: #0f766e;
+      --accent-2: #0f8573;
+      --accent-gold: #b45309;
+      --danger: #e11d48;
+      --success: #059669;
+      --ring-track: #dcefe9;
+      --shadow: 0 8px 22px rgba(92, 74, 40, 0.09);
 
-      --raf-ink: #0a6e51;
-      --nasb-ink: #92560c;
-      --khafd-ink: #175c8c;
-      --jazm-ink: #b82f3f;
-      --ism-ink: #0d5d56;
-      --fil-ink: #9c4512;
-      --harf-ink: #5a3ca8;
+      --raf-ink: #036b4e;
+      --nasb-ink: #854d0e;
+      --khafd-ink: #0369a1;
+      --jazm-ink: #be123c;
+      --ism-ink: #0b5f59;
+      --fil-ink: #a83407;
+      --harf-ink: #6d28d9;
     }
 
     * {
@@ -176,7 +161,7 @@
 
     html[data-theme="dark"] body {
       background:
-        radial-gradient(ellipse 80% 38% at 50% -10%, rgba(212, 163, 89, 0.08), transparent 72%),
+        radial-gradient(ellipse 85% 42% at 50% -8%, rgba(46, 139, 111, 0.14), transparent 72%),
         var(--bg);
     }
 
@@ -285,9 +270,9 @@
     .topbar {
       position: relative;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23d4a359' stroke-opacity='.18'%3E%3Cpath d='M36 12 43 19H53V29L60 36 53 43V53H43L36 60 29 53H19V43L12 36 19 29V19H29ZM36 0V12M36 60V72M0 36H12M60 36H72M53 19 72 0M19 19 0 0M19 53 0 72M53 53 72 72'/%3E%3C/svg%3E") center top,
-        linear-gradient(160deg, #19191D, #22232A 60%, #141416);
-      border-bottom: 1px solid var(--gold);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23e0b65c' stroke-opacity='.24'%3E%3Cpath d='M36 12 43 19H53V29L60 36 53 43V53H43L36 60 29 53H19V43L12 36 19 29V19H29ZM36 0V12M36 60V72M0 36H12M60 36H72M53 19 72 0M19 19 0 0M19 53 0 72M53 53 72 72'/%3E%3C/svg%3E") center top,
+        linear-gradient(160deg, #0b3d32, #0f5c49 60%, #0a4437);
+      border-bottom: 1px solid #c79a3f;
     }
 
     .greet {
@@ -320,10 +305,10 @@
       align-items: center;
       gap: 6px;
       padding: 4px 11px 4px 7px;
-      border: 1px solid rgba(212, 163, 89, 0.45);
+      border: 1px solid rgba(224, 182, 92, 0.6);
       border-radius: 999px;
-      background: #1D1D21;
-      color: #E5B971;
+      background: #0a3a30;
+      color: #f3d48c;
       font-size: 0.82rem;
       font-weight: 600;
     }
@@ -373,16 +358,10 @@
       justify-self: start;
       width: 50px;
       min-height: 44px;
-      border: 1px solid rgba(212, 163, 89, 0.45);
+      border: 1px solid rgba(224, 182, 92, 0.6);
       border-radius: 14px;
-      background: #1D1D21;
-      color: #E5B971;
-    }
-
-    .site-home:hover,
-    .lang-menu > summary:hover {
-      background: #26262B;
-      border-color: rgba(229, 185, 113, 0.75);
+      background: #0a3a30;
+      color: #f3d48c;
     }
 
     .site-home:focus-visible,
@@ -449,10 +428,10 @@
       min-width: 50px;
       min-height: 44px;
       padding: 0 8px;
-      border: 1px solid rgba(212, 163, 89, 0.45);
+      border: 1px solid rgba(224, 182, 92, 0.6);
       border-radius: 14px;
-      background: #1D1D21;
-      color: #E5B971;
+      background: #0a3a30;
+      color: #f3d48c;
       font-size: 0.84rem;
       font-weight: 600;
       list-style: none;
@@ -755,12 +734,12 @@
       justify-items: center;
       gap: 10px;
       padding: 26px 34px;
-      border: 1px solid var(--gold);
+      border: 1px solid #c79a3f;
       border-radius: 24px;
-      background: var(--cta);
-      color: var(--cta-text);
+      background: #0f5c49;
+      color: #fff;
       font-size: 1.15rem;
-      box-shadow: var(--shadow);
+      box-shadow: 0 18px 50px rgba(6, 28, 23, 0.4);
       animation: cel-pop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
     }
 
@@ -1231,7 +1210,7 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" href="days.css?v=9" />
+  <link rel="stylesheet" href="days.css?v=10" />
 </head>
 <body>
   <header class="topbar">
